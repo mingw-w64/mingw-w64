@@ -5,12 +5,10 @@ This library provides POSIX threading APIs for mingw-w64.
 ## Supported Windows Versions
 
 The `winpthreads` library can run on any Windows NT system starting with
-Windows NT 3.1; see configuration details below.
+Windows NT 3.1. Additionally, when configured with Win9x support, it can also
+run on any Win9x system (Win95/Win98/WinME).
 
-When configured with Win9x support, `winpthreads` can be loaded on all Win9x
-systems, however it is not functional on Win9x in its current state.
-
-Support for Win9x is in progress.
+See configuration details below.
 
 ### Windows NT
 
