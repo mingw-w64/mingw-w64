@@ -61,7 +61,7 @@ sem_init (sem_t *sem, int pshared, unsigned int value)
       free (sv);
       return sem_result (ENOSPC);
     }
-  if ((sv->s = CreateSemaphore (NULL, 0, SEM_VALUE_MAX, NULL)) == NULL)
+  if ((sv->s = winpthreads_create_semaphore (0, 0, SEM_VALUE_MAX)) == NULL)
     {
       pthread_mutex_destroy (&sv->vlock);
       free (sv);

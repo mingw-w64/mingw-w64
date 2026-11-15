@@ -647,7 +647,7 @@ static int WinpthreadsNormalMutexInit (WinpthreadsMutex **wMutex, const Winpthre
     return ENOMEM;
   }
 
-  mutex->Event = CreateEventW (NULL, FALSE, FALSE, NULL);
+  mutex->Event = winpthreads_create_event (0);
 
   /**
    * The pthread_mutex_init() function shall fail if:
@@ -754,7 +754,7 @@ static int WinpthreadsErrorCheckMutexInit (WinpthreadsMutex **wMutex, const Winp
     return ENOMEM;
   }
 
-  mutex->Event = CreateEventW (NULL, FALSE, FALSE, NULL);
+  mutex->Event = winpthreads_create_event (0);
 
   /**
    * The pthread_mutex_init() function shall fail if:
@@ -886,7 +886,7 @@ static int WinpthreadsRecursiveMutexInit (WinpthreadsMutex **wMutex, const Winpt
     return ENOMEM;
   }
 
-  mutex->Event = CreateEventW (NULL, FALSE, FALSE, NULL);
+  mutex->Event = winpthreads_create_event (0);
 
   /**
    * The pthread_mutex_init() function shall fail if:
@@ -1077,7 +1077,7 @@ static int WinpthreadsErrorCheckRobustMutexInit (WinpthreadsMutex **wMutex, cons
     return ENOMEM;
   }
 
-  mutex->Mutex = CreateMutexW (NULL, FALSE, NULL);
+  mutex->Mutex = winpthreads_create_mutex (0);
 
   /**
    * The pthread_mutex_init() function shall fail if:
@@ -1351,7 +1351,7 @@ static int WinpthreadsRecursiveRobustMutexInit (WinpthreadsMutex **wMutex, const
     return ENOMEM;
   }
 
-  mutex->Mutex = CreateMutexW (NULL, FALSE, NULL);
+  mutex->Mutex = winpthreads_create_mutex (0);
 
   /**
    * The pthread_mutex_init() function shall fail if:

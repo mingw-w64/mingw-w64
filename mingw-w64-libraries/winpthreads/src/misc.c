@@ -37,6 +37,21 @@
 typedef BOOL (WINAPI *FuncGetHandleInformation) (HANDLE, LPDWORD);
 
 /**
+ * Function type corresponding to `CreateEventExA`.
+ */
+typedef HANDLE (WINAPI *FuncCreateEventExA) (LPSECURITY_ATTRIBUTES, LPCSTR, DWORD, DWORD);
+
+/**
+ * Function type corresponding to `CreateMutexExA`.
+ */
+typedef HANDLE (WINAPI *FuncCreateMutexExA) (LPSECURITY_ATTRIBUTES, LPCSTR, DWORD, DWORD);
+
+/**
+ * Function type corresponding to `CreateSemaphoreExA`.
+ */
+typedef HANDLE (WINAPI *FuncCreateSemaphoreExA) (LPSECURITY_ATTRIBUTES, LONG, LONG, LPCSTR, DWORD, DWORD);
+
+/**
  * Function type corresponding to `WaitOnAddress`.
  */
 typedef BOOL (WINAPI *FuncWaitOnAddress) (VOID volatile *, VOID *, SIZE_T, DWORD);
@@ -64,6 +79,26 @@ static BOOL WINAPI WinpthreadsGetHandleInformation (HANDLE handle, LPDWORD flags
 }
 #endif
 
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+/**
+ * Replacement for `CreateEventExA`;
+ * a simple wrapper around `CreateEventA`.
+ */
+static HANDLE WINAPI WinpthreadsCreateEventExA (LPSECURITY_ATTRIBUTES, LPCSTR, DWORD, DWORD);
+
+/**
+ * Replacement for `CreateMutexExA`;
+ * a simple wrapper around `CreateMutexA`.
+ */
+static HANDLE WINAPI WinpthreadsCreateMutexExA (LPSECURITY_ATTRIBUTES, LPCSTR, DWORD, DWORD);
+
+/**
+ * Replacement for `CreateSemaphoreExA`;
+ * a simple wrapper around `CreateSemaphoreA`.
+ */
+static HANDLE WINAPI WinpthreadsCreateSemaphoreExA (LPSECURITY_ATTRIBUTES, LONG, LONG, LPCSTR, DWORD, DWORD);
+#endif
+
 #if WINPTHREADS_WINNT <= WINPTHREADS_WINNT_WIN10
 /**
  * Replacement for `SetThreadDescription`;
@@ -87,6 +122,20 @@ static struct {
    */
   FuncGetHandleInformation PtrGetHandleInformation;
 #endif
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+  /**
+   * Function `CreateEventExA` is available since Windows Vista.
+   */
+  FuncCreateEventExA PtrCreateEventExA;
+  /**
+   * Function `CreateMutexExA` is available since Windows Vista.
+   */
+  FuncCreateMutexExA PtrCreateMutexExA;
+  /**
+   * Function `CreateSemaphoreExA` is available since Windows Vista.
+   */
+  FuncCreateSemaphoreExA PtrCreateSemaphoreExA;
+#endif
   /**
    * Functions `WaitOnAddress`, `WakeByAddressSingle` and `WakeByAddressAll`
    * are available since Windows 8.
@@ -102,10 +151,22 @@ static struct {
    */
   FuncSetThreadDescription PtrSetThreadDescription;
 #endif
-} WinpthreadsApi;
+} WinpthreadsApi = {
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+  .PtrCreateEventExA     = WinpthreadsCreateEventExA,
+  .PtrCreateMutexExA     = WinpthreadsCreateMutexExA,
+  .PtrCreateSemaphoreExA = WinpthreadsCreateSemaphoreExA,
+#endif
+};
 
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_NT_3_5
 #define GetHandleInformation WinpthreadsApi.PtrGetHandleInformation
+#endif
+
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+#define CreateEventExA     WinpthreadsApi.PtrCreateEventExA
+#define CreateMutexExA     WinpthreadsApi.PtrCreateMutexExA
+#define CreateSemaphoreExA WinpthreadsApi.PtrCreateSemaphoreExA
 #endif
 
 #if !WINPTHREADS_DEFAULT_FEATURE_WAIT_ON_ADDRESS
@@ -118,6 +179,27 @@ static struct {
 #define SetThreadDescription WinpthreadsApi.PtrSetThreadDescription
 #endif
 #endif /* RUNTIME_CHECKS */
+
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+static HANDLE WINAPI WinpthreadsCreateEventExA (LPSECURITY_ATTRIBUTES securityAttributes, LPCSTR name, DWORD flags, DWORD desiredAccess) {
+  BOOL manualReset = !!(flags & CREATE_EVENT_MANUAL_RESET);
+  BOOL initialSet  = !!(flags & CREATE_EVENT_INITIAL_SET);
+  return CreateEventA (securityAttributes, manualReset, initialSet, name);
+  UNREFERENCED_PARAMETER (desiredAccess);
+}
+
+static HANDLE WINAPI WinpthreadsCreateMutexExA (LPSECURITY_ATTRIBUTES securityAttributes, LPCSTR name, DWORD flags, DWORD desiredAccess) {
+  BOOL initialOwner = !!(flags & CREATE_MUTEX_INITIAL_OWNER);
+  return CreateMutexA (securityAttributes, initialOwner, name);
+  UNREFERENCED_PARAMETER (desiredAccess);
+}
+
+static HANDLE WINAPI WinpthreadsCreateSemaphoreExA (LPSECURITY_ATTRIBUTES securityAttributes, LONG initialCount, LONG maximumCount, LPCSTR name, DWORD flags, DWORD desiredAccess) {
+  return CreateSemaphoreA (securityAttributes, initialCount, maximumCount, name);
+  UNREFERENCED_PARAMETER (flags);
+  UNREFERENCED_PARAMETER (desiredAccess);
+}
+#endif
 
 /**
  * Function type corresponding to `winpthreads_tls`.
@@ -296,6 +378,11 @@ static void winpthreads_init (void)
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_NT_3_5
   FuncGetHandleInformation ptrGetHandleInformation = NULL;
 #endif
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+  FuncCreateEventExA     ptrCreateEventExA     = NULL;
+  FuncCreateMutexExA     ptrCreateMutexExA     = NULL;
+  FuncCreateSemaphoreExA ptrCreateSemaphoreExA = NULL;
+#endif
 #if !WINPTHREADS_DEFAULT_FEATURE_WAIT_ON_ADDRESS
   FuncWaitOnAddress ptrWaitOnAddress       = NULL;
   FuncWakeByAddress ptrWakeByAddressSingle = NULL;
@@ -308,6 +395,11 @@ static void winpthreads_init (void)
   if (kernel32 != NULL) {
 #if WINPTHREADS_WINNT < WINPTHREADS_WINNT_NT_3_5
     ptrGetHandleInformation = (FuncGetHandleInformation) (UINT_PTR) GetProcAddress (kernel32, "GetHandleInformation");
+#endif
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+    ptrCreateEventExA     = (FuncCreateEventExA) (UINT_PTR) GetProcAddress (kernel32, "CreateEventExA");
+    ptrCreateMutexExA     = (FuncCreateMutexExA) (UINT_PTR) GetProcAddress (kernel32, "CreateMutexExA");
+    ptrCreateSemaphoreExA = (FuncCreateSemaphoreExA) (UINT_PTR) GetProcAddress (kernel32, "CreateSemaphoreExA");
 #endif
 #if WINPTHREADS_WINNT <= WINPTHREADS_WINNT_WIN10
     ptrSetThreadDescription = (FuncSetThreadDescription) (UINT_PTR) GetProcAddress (kernel32, "SetThreadDescription");
@@ -337,6 +429,20 @@ static void winpthreads_init (void)
     WinpthreadsApi.PtrGetHandleInformation = ptrGetHandleInformation;
   } else {
     WinpthreadsApi.PtrGetHandleInformation = WinpthreadsGetHandleInformation;
+  }
+#endif
+
+#if WINPTHREADS_WINNT < WINPTHREADS_WINNT_VISTA
+  if (ptrCreateEventExA != NULL) {
+    WinpthreadsApi.PtrCreateEventExA = ptrCreateEventExA;
+  }
+
+  if (ptrCreateMutexExA != NULL) {
+    WinpthreadsApi.PtrCreateMutexExA = ptrCreateMutexExA;
+  }
+
+  if (ptrCreateSemaphoreExA != NULL) {
+    WinpthreadsApi.PtrCreateSemaphoreExA = ptrCreateSemaphoreExA;
   }
 #endif
 
@@ -445,6 +551,21 @@ int winpthreads_platform (void) {
 
 unsigned winpthreads_features (void) {
   return WinpthreadsImpl.Features;
+}
+
+void *winpthreads_create_event (int flags) {
+  DWORD accessRights = STANDARD_RIGHTS_ALL | EVENT_MODIFY_STATE;
+  return CreateEventExA (NULL, NULL, flags, accessRights);
+}
+
+void *winpthreads_create_mutex (int flags) {
+  DWORD accessRights = STANDARD_RIGHTS_ALL | MUTEX_MODIFY_STATE;
+  return CreateMutexExA (NULL, NULL, flags, accessRights);
+}
+
+void *winpthreads_create_semaphore (int flags, int initialCount, int maximumCount) {
+  DWORD accessRights = STANDARD_RIGHTS_ALL | SEMAPHORE_MODIFY_STATE;
+  return CreateSemaphoreExA (NULL, initialCount, maximumCount, NULL, flags, accessRights);
 }
 
 int winpthreads_wait_on_address (void *address, void *compareAddress, size_t addressSize, unsigned timeout) {

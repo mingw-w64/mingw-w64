@@ -148,20 +148,14 @@ pthread_cond_init (pthread_cond_t *c, const pthread_condattr_t *a)
   _c->waiters_count_gone_ = 0;
   _c->waiters_count_unblock_ = 0;
 
-  _c->sema_q = CreateSemaphore (NULL,       /* no security */
-      0,          /* initially 0 */
-      0x7fffffff, /* max count */
-      NULL);      /* unnamed  */
+  _c->sema_q = winpthreads_create_semaphore (0, 0, SEM_VALUE_MAX);
 
   if (_c->sema_q == NULL) {
     r = EAGAIN;
     goto fail_sema_q;
   }
 
-  _c->sema_b =  CreateSemaphore (NULL,       /* no security */
-      0,          /* initially 0 */
-      0x7fffffff, /* max count */
-      NULL);
+  _c->sema_b = winpthreads_create_semaphore (0, 0, SEM_VALUE_MAX);
 
   if (_c->sema_b == NULL) {
     r = EAGAIN;

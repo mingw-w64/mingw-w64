@@ -189,7 +189,7 @@ int pthread_spin_init (pthread_spinlock_t *lock, int pshared)
 
   wSpinlock->State    = Unlocked;
   wSpinlock->ThreadId = THREAD_ID_NO_OWNER;
-  wSpinlock->Event    = CreateEventW (NULL, FALSE, FALSE, NULL);
+  wSpinlock->Event    = winpthreads_create_event (0);
 
   /**
    * The pthread_spin_init() function shall fail if:

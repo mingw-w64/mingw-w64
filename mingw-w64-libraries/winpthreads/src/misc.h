@@ -371,6 +371,30 @@ unsigned winpthreads_features (void);
 #define WINPTHREADS_CHECK_FEATURES(bits) WINPTHREADS_TEST_FEATURES (winpthreads_features (), bits)
 
 /**
+ * Portability wrapper for `CreateEvent[Ex]` functions.
+ *
+ * The `flags` argument can be any combination of `CREATE_EVENT_*` flags
+ * that can be passed to `CreateEventEx`.
+ */
+void *winpthreads_create_event (int flags);
+
+/**
+ * Portability wrapper for `CreateMutex[Ex]` functions.
+ *
+ * The `flags` argument can be any combination of `CREATE_MUTEX_*` flags
+ * that can be passed to `CreateMutexEx`.
+ */
+void *winpthreads_create_mutex (int flags);
+
+/**
+ * Portability wrapper for `CreateSemaphore[Ex]` functions.
+ *
+ * The `flags` argument must be zero; currently, `CreateSemaphoreEx` does not
+ * support any flags.
+ */
+void *winpthreads_create_semaphore (int flags, int initialCount, int maximumCount);
+
+/**
  * Portability wrapper for `WaitOnAddress`.
  */
 int winpthreads_wait_on_address (void *address, void *compareAddress, size_t addressSize, unsigned timeout);

@@ -892,7 +892,7 @@ __pthread_self_lite (void)
 
   t->p_state = PTHREAD_DEFAULT_ATTR /*| PTHREAD_CREATE_DETACHED*/;
   t->tid = GetCurrentThreadId();
-  t->evStart = CreateEvent (NULL, 1, 0, NULL);
+  t->evStart = winpthreads_create_event (CREATE_EVENT_MANUAL_RESET);
   t->p_clock = PTHREAD_MUTEX_INITIALIZER;
   t->spin_keys = PTHREAD_SPINLOCK_INITIALIZER;
   t->sched_pol = SCHED_OTHER;
@@ -1479,7 +1479,7 @@ pthread_create (pthread_t *th, const pthread_attr_t *attr, void *(* func)(void *
   /* We retry it here a few times, as events are a limited resource ... */
   do
     {
-      tv->evStart = CreateEvent (NULL, 1, 0, NULL);
+      tv->evStart = winpthreads_create_event (CREATE_EVENT_MANUAL_RESET);
       if (tv->evStart != NULL)
 	break;
       Sleep ((!redo ? 0 : 20));
