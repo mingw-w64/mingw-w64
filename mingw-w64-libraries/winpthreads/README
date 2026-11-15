@@ -40,15 +40,17 @@ Default and allowed values for `--with-winnt` option are target-dependent:
 
 ### Win9x
 
-You can define `WINPTHREADS_WIN9X` macro to non-zero value in order to build
-`winpthreads` with Win9x support.  
-This macro is only meaningful for x86 and is ignored on other targets.
+You can use `--enable-win9x` option to enable or disable Win9x support in
+`winpthreads`.
 
-This macro can be defined to non-zero value only when value passed to
-`--with-winnt` option is `winxp` or lower.
+The following conditions must be met in order to enable this option:
 
-By default, it is enabled with mingw-w64 (if the above condition is true) and
-disabled with MSVC.
+1. It is only supported for x86 targets.
+2. The value of `--with-winnt` option must be at most `winxp`;
+   any higher value will result in configuration error.
+
+By default, Win9x support is enabled when configuring for x86 targets with
+`--with-winnt` set to `winxp` or lower, and disabled otherwise.
 
 ## Linking Against Winpthreads
 

@@ -154,14 +154,6 @@
 #define WINPTHREADS_WINNT WINPTHREADS_WINNT_NT_3_1
 #endif
 
-/**
- * Enable Win9x support if not disabled explicitly, and minimal Windows version
- * to be supported is not greater than Windows XP x64.
- */
-#if !defined(WINPTHREADS_WIN9X) && WINPTHREADS_WINNT <= WINPTHREADS_WINNT_2003
-#define WINPTHREADS_WIN9X 1
-#endif
-
 #endif /* mingw-w64 */
 
 #if defined(WINPTHREADS_WIN9X) && WINPTHREADS_WIN9X && WINPTHREADS_WINNT > WINPTHREADS_WINNT_2003
@@ -182,8 +174,8 @@
 #define WINPTHREADS_WINNT WINPTHREADS_WINNT_2003
 #endif
 
-#ifdef WINPTHREADS_WIN9X
-#undef WINPTHREADS_WIN9X
+#if defined(WINPTHREADS_WIN9X) && WINPTHREADS_WIN9X
+#error Win9x support can only be enabled for x86 targets
 #endif
 
 /**
@@ -199,8 +191,8 @@
 #define WINPTHREADS_WINNT WINPTHREADS_WINNT_WIN8
 #endif
 
-#ifdef WINPTHREADS_WIN9X
-#undef WINPTHREADS_WIN9X
+#if defined(WINPTHREADS_WIN9X) && WINPTHREADS_WIN9X
+#error Win9x support can only be enabled for x86 targets
 #endif
 
 /**
@@ -216,8 +208,8 @@
 #define WINPTHREADS_WINNT WINPTHREADS_WINNT_WIN10
 #endif
 
-#ifdef WINPTHREADS_WIN9X
-#undef WINPTHREADS_WIN9X
+#if defined(WINPTHREADS_WIN9X) && WINPTHREADS_WIN9X
+#error Win9x support can only be enabled for x86 targets
 #endif
 
 #else  /* unknown arch */

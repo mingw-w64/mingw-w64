@@ -101,13 +101,81 @@ dnl       else
   )]
 )
 
+AC_ARG_ENABLE(
+  [win9x],
+  [AS_HELP_STRING(
+    [--enable-win9x],
+    [Enable Win9x support (default=auto)]
+  )],
+dnl then
+  [AS_CASE(
+    [$enableval],
+      [yes | no | auto],
+        [:],
+dnl   default
+        [AC_MSG_ERROR([Invalid value '$enableval' passed to --enable-win9x option])]
+  )],
+dnl else
+  [enable_win9x=auto]
+)
+
+AS_IF(
+  [test $enable_win9x = auto],
+    [AS_IF(
+      [test $winpthreads_host = x86],
+        [AS_CASE(
+          [$with_winnt],
+            [winxp | win2000 | nt4.0 | nt3.51 | nt3.5 | nt3.1],
+              [enable_win9x=yes],
+dnl         default
+              [enable_win9x=no]
+        )],
+dnl   else
+        [enable_win9x=no]
+    )]
+)
+
 # Major and minor subsystem versions corresponding to --with-winnt option
+#
+# When --enable-win9x is also enabled, we must ensure that set subsystem
+# version is compatible with Win9x systems:
+#
+# Windows 95: 4.0
+# Windows 98: 4.10
+# Windows ME: 4.10
+
+# NOTE: real version of Windows Me is 4.90, however this value cannot be set
+#   as subsystem version; WinME cannot load binaries with subsystem version
+#   set to values higher than 4.10.
+#
+# So, with --enable-win9x, the logic for choosing subsystem version is
+# MIN($with_winnt, 4.0).
 subsystem_major=
 subsystem_minor=
 
 # `WINPTHREADS_WINNT_*` value corresponding to --with-winnt option;
 # see misc.h for valid values
 winpthreads_winnt=
+
+# Value to define `WINPTHREADS_WIN9X` to
+winpthreads_win9x=0
+
+AS_IF(
+  [test $enable_win9x = yes],
+    # Win9x only supports x86
+    [AS_IF(
+      [test $winpthreads_host != x86],
+        [AC_MSG_ERROR([Option --enable-win9x is only supported for i?86 hosts])]
+    )]
+    [AS_CASE(
+      [$with_winnt],
+        [winxp | win2000 | nt4.0 | nt3.51 | nt3.5 | nt3.1],
+          [:],
+dnl     default
+          [AC_MSG_ERROR([Option --enable-win9x can only be used when --with-winnt is set to one of: nt3.1, nt3.5, nt3.51, nt4.0, win2000 or winxp])]
+    )]
+    [winpthreads_win9x=1]
+)
 
 AS_CASE(
   [$with_winnt],
@@ -175,8 +243,14 @@ dnl     default
       [AS_CASE(
         [$winpthreads_host],
           [x86],
-            [subsystem_major=5]
-            [subsystem_minor=1]
+            [AS_IF(
+              [test $enable_win9x = yes],
+                [subsystem_major=4]
+                [subsystem_minor=0],
+dnl           else
+                [subsystem_major=5]
+                [subsystem_minor=1]
+            )]
             [winpthreads_winnt=WINPTHREADS_WINNT_XP],
           [x64],
             [subsystem_major=5]
@@ -188,8 +262,14 @@ dnl       default
     [win2000],
       [AS_IF(
         [test $winpthreads_host = x86],
-          [subsystem_major=5]
-          [subsystem_minor=0]
+          [AS_IF(
+            [test $enable_win9x = yes],
+              [subsystem_major=4]
+              [subsystem_minor=0],
+dnl         else
+              [subsystem_major=5]
+              [subsystem_minor=0]
+          )]
           [winpthreads_winnt=WINPTHREADS_WINNT_2000],
 dnl     else
           [AC_MSG_ERROR([Windows 2000 does not support running '$host_cpu' binaries])]
@@ -235,6 +315,11 @@ dnl     else
 AC_DEFINE_UNQUOTED(
   [WINPTHREADS_WINNT], [$winpthreads_winnt],
   [Minimal Windows NT version to be supported by the library]
+)
+
+AC_DEFINE_UNQUOTED(
+  [WINPTHREADS_WIN9X], [$winpthreads_win9x],
+  [Whether to enable code for Win9x support]
 )
 
 dnl Global compiler and linker flags. We handle compiler-specific flags in
