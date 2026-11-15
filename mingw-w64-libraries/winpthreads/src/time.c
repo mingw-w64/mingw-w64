@@ -476,7 +476,7 @@ void winpthreads_time_init (void) {
   if (GetSystemTimeAdjustment (&timeAdjustment, &timeIncrement, &isTimeAdjustmentDisabled)) {
     WinpthreadsTimeImpl.SystemClock.Resolution = (long) (timeIncrement * 100);
   } else {
-    if (1) {
+    if (WINPTHREADS_PLATFORM_WINNT) {
       WinpthreadsTimeImpl.SystemClock.Resolution = 15L * POW10_6;
 #if WINPTHREADS_WIN9X
     } else {
@@ -585,6 +585,24 @@ static void WinpthreadsGetSystemTime (struct _timespec64 *ts, FuncGetSystemTimeA
     .LowPart  = fileTime.dwLowDateTime
   };
   value.QuadPart -= DELTA_EPOCH_IN_100NS;
+
+  /**
+   * Win9x:
+   *
+   * Resolution of the system clock is 55ms. For some reason, values returned
+   * by `GetSystemTimeAsFileTime` rounded down to the nearest multiple of 10ms;
+   * this has an effect that only each second time value is a multiple of 55ms.
+   *
+   * Round up returned time value to the resolution of the system clock.
+   */
+  if (WINPTHREADS_PLATFORM_WIN9X) {
+    long systemClockResolution = WinpthreadsTimeImpl.SystemClock.Resolution / 100;
+
+    if ((value.QuadPart % systemClockResolution) != 0) {
+      value.QuadPart -= (value.QuadPart % systemClockResolution);
+      value.QuadPart += systemClockResolution;
+    }
+  }
 
   ts->tv_sec  = (__time64_t) (value.QuadPart / POW10_7);
   ts->tv_nsec = (long) ((value.QuadPart % POW10_7) * 100);
