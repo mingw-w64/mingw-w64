@@ -492,17 +492,72 @@ void winpthreads_time_init (void) {
    * of the system clock.
    *
    * Win9x systems use Programmable Interval Timer (PIT), whose resolution can
-   * be changed by setting [386Ehn].MinTimeSlice option in system.ini.
+   * be changed by setting [386Enh].MinTimeSlice option in system.ini.
    *
    * On Win9x, resolution of the system timer is equivalent to that of the PIT;
-   * note that this is _not_ the value of [386Ehn].MinTimeSlice option.
+   * note that this is _not_ the value of [386Enh].MinTimeSlice option.
    *
-   * TODO: add logic to handle Win9x.
+   * Note that [386Enh].MinTimeSlice option can also be set on Win32s and
+   * DOS-based Windows 3.x systems. However, setting it does not affect
+   * resolution of the system timer, which is always ~55ms on those systems.
    */
-  if (1) {
+  if (WINPTHREADS_PLATFORM_WINNT) {
     WinpthreadsTimeImpl.SystemTimer.Resolution = WinpthreadsTimeImpl.SystemClock.Resolution;
 #if WINPTHREADS_WIN9X
   } else {
+    /**
+     * In order to calculate resolution of the system timer:
+     *
+     * 1. Obtain [386Enh].MinTimeSlice option from system.ini;
+     *  if this option is not set, the system acts as if it was set to 16.
+     *
+     *  An important detail regarding value of [386Enh].MinTimeSlice option
+     *  is that if it is 0 or greater than 250, the system behaves as if it
+     *  is set to default value of 16.
+     *
+     * 2. Multiply value obtained in step 1 by frequency of the PIT, which is
+     *  1.193182MHz; Windows uses integer value 1193 in its calculations.
+     *
+     * 3. Round down result from step 2 to the nearest power of two.
+     *
+     *  Here, we obtain the configured PIT interrupt interval.
+     *
+     *  If minTimeSlice >= 54, the system uses value of 65535 as
+     *  the interrupt interval.
+     *
+     * 4. Divide results from step 3 by _real_ PIT frequency.
+     *
+     * Taking into account rounding from step 2 and limited range of valid
+     * values for [386Enh].MinTimeSlice, we can simply calculate approximate
+     * value for each significant range:
+     *
+     * 0:      13.731 400 ms
+     * 1:       0.858 209 ms
+     * 2-3:     1.716 420 ms
+     * 4-6:     3.432 840 ms
+     * 7-13:    6.865 680 ms
+     * 14-27:  13.731 400 ms
+     * 28-53:  27.462 700 ms
+     * 54-250: 54.924 600 ms
+     * >= 251: 13.731 400 ms
+     */
+    UINT minTimeSlice = GetPrivateProfileIntA ("386Enh", "MinTimeSlice", 16, "system.ini");
+
+    if (likely (minTimeSlice >= 14 && minTimeSlice <= 27) || minTimeSlice == 0 || minTimeSlice >= 251) {
+      WinpthreadsTimeImpl.SystemTimer.Resolution = 13 * POW10_6 + 731 * POW10_3 + 400;
+    } else if (minTimeSlice == 1) {
+      WinpthreadsTimeImpl.SystemTimer.Resolution = 0 * POW10_6 + 858 * POW10_3 + 209;
+    } else if (minTimeSlice >= 2 && minTimeSlice <= 3) {
+      WinpthreadsTimeImpl.SystemTimer.Resolution = 1 * POW10_6 + 716 * POW10_3 + 420;
+    } else if (minTimeSlice >= 4 && minTimeSlice <= 6) {
+      WinpthreadsTimeImpl.SystemTimer.Resolution = 3 * POW10_6 + 432 * POW10_3 + 840;
+    } else if (minTimeSlice >= 7 && minTimeSlice <= 13) {
+      WinpthreadsTimeImpl.SystemTimer.Resolution = 6 * POW10_6 + 865 * POW10_3 + 680;
+    } else if (minTimeSlice >= 28 && minTimeSlice <= 53) {
+      WinpthreadsTimeImpl.SystemTimer.Resolution = 27 * POW10_6 + 462 * POW10_3 + 700;
+    } else if (minTimeSlice >= 54) {
+      WinpthreadsTimeImpl.SystemTimer.Resolution = 54 * POW10_6 + 924 * POW10_3 + 600;
+    }
 #endif
   }
 
@@ -670,6 +725,13 @@ static int WinpthreadsTimeImplRealtimePrecise (struct _timespec64 *time, struct 
 }
 
 static int WinpthreadsTimeImplMonotonicFromTickCount (struct _timespec64 *time, struct _timespec64 *res) {
+  /**
+   * We always use system timer resolution in calculations, so fetch it now.
+   */
+  struct _timespec64 systemTimerResolution;
+
+  WinpthreadsGetSystemTimerResolution (&systemTimerResolution);
+
   if (time != NULL) {
     /**
      * Functions `GetTickCount*` return time in milliseconds.
@@ -677,20 +739,47 @@ static int WinpthreadsTimeImplMonotonicFromTickCount (struct _timespec64 *time, 
      * In order to return more precise time, round up returned time value
      * to the resolution of the system timer.
      */
-    unsigned __int64 tickCountAsFileTime   = GetTickCount64 () * POW10_4;
-    unsigned __int64 systemTimerResolution = WinpthreadsTimeImpl.SystemTimer.Resolution / 100;
+    unsigned __int64 tickCount = GetTickCount64 ();
 
-    if ((tickCountAsFileTime % systemTimerResolution) != 0) {
-      tickCountAsFileTime -= (tickCountAsFileTime % systemTimerResolution);
-      tickCountAsFileTime += systemTimerResolution;
+    /**
+     * On Windows NT, the system timer resolution is obtained from
+     * a `FILETIME` value, so we can use it directly in our calculations.
+     *
+     * On Win9x, we calculate system timer resolution from system settings
+     * and PIT frequency, so the resolution may not be exactly representable
+     * as a `FILETIME` value.
+     */
+    if (WINPTHREADS_PLATFORM_WINNT) {
+      unsigned __int64 tickCountAsFileTime             = tickCount * POW10_4;
+      unsigned __int64 systemTimerResolutionAsFileTime =
+        systemTimerResolution.tv_sec * POW10_7 + systemTimerResolution.tv_nsec / 100;
+
+      if ((tickCountAsFileTime % systemTimerResolutionAsFileTime) != 0) {
+        tickCountAsFileTime -= (tickCountAsFileTime % systemTimerResolutionAsFileTime);
+        tickCountAsFileTime += systemTimerResolutionAsFileTime;
+      }
+
+      time->tv_sec  = (__time64_t) (tickCountAsFileTime / POW10_7);
+      time->tv_nsec = (long) ((tickCountAsFileTime % POW10_7) * 100);
+    } else {
+      /**
+       * On Win9x, which lacks `GetTickCount64`, we use `GetTickCount` which
+       * wraps around to zero every ~49 days. Since the maximum value
+       * `tickCount` can be is `UINT_MAX`, when converted to nanoseconds,
+       * it always fits into 64-bit unsigned integer; this guarantees that
+       * function `winpthreads_timespec_round` will always properly round it.
+       */
+      const struct _timespec64 tickCountAsTs = {
+        .tv_sec  = (__time64_t) (tickCount / POW10_3),
+        .tv_nsec = (long) ((tickCount % POW10_3) * POW10_6)
+      };
+
+      winpthreads_timespec_round (&tickCountAsTs, &systemTimerResolution, time);
     }
-
-    time->tv_sec  = (__time64_t) (tickCountAsFileTime / POW10_7);
-    time->tv_nsec = (long) ((tickCountAsFileTime % POW10_7) * 100);
   }
 
   if (res != NULL) {
-    WinpthreadsGetSystemTimerResolution (res);
+    *res = systemTimerResolution;
   }
 
   return 0;
