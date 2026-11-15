@@ -194,6 +194,19 @@ fail:
  */
 static struct {
   /**
+   * Platform the code is running on.
+   *
+   * Set to one of the following values:
+   *
+   * - `VER_PLATFORM_WIN32_NT`; the code is running on Windows NT
+   * - `VER_PLATFORM_WIN32_WINDOWS`; the code is running on Windows 9x
+   * - `VER_PLATFORM_WIN32s`; the code is running on Win32s (not supported)
+   *
+   * If the library is built with `WINPTHREADS_WIN9X` defined to zero,
+   * it is always set to `VER_PLATFORM_WIN32_NT`.
+   */
+  int Platform;
+  /**
    * Combination of `WINPTHREADS_FEATURE_*` bits describing features
    * available at runtime.
    */
@@ -217,6 +230,7 @@ static struct {
   FuncWinpthreadsSetThreadDescriptionAnsi PtrWinpthreadsSetThreadDescriptionAnsi;
 #endif
 } WinpthreadsImpl = {
+  .Platform = VER_PLATFORM_WIN32_NT,
   .Features = WINPTHREADS_DEFAULT_FEATURES,
   .TlsIndex = TLS_OUT_OF_INDEXES,
   .PtrWinpthreadsTls = WinpthreadsTlsInit,
@@ -247,6 +261,27 @@ static void __cdecl winpthreads_fini (void) {
 
 static void winpthreads_init (void)
 {
+#if WINPTHREADS_WIN9X
+  /**
+   * Check the platform we are running on.
+   *
+   * The high bit of the high word is set for DOS-based Windows systems,
+   * that is, Win9x and Win32s.
+   *
+   * In order to distinguish Win9x from Win32s we check the major version,
+   * which is stored in the low byte of the low word.
+   */
+  DWORD version = GetVersion ();
+
+  if (version & 0x80000000U) {
+    if (LOBYTE (LOWORD (version)) >= 4) {
+      WinpthreadsImpl.Platform = VER_PLATFORM_WIN32_WINDOWS;
+    } else {
+      WinpthreadsImpl.Platform = VER_PLATFORM_WIN32s;
+    }
+  }
+#endif
+
   /**
    * Allocate TLS index if not allocated yet.
    */
@@ -403,6 +438,10 @@ static unsigned WinpthreadsTls (void) {
 #else
 #define SetThreadDescriptionAnsi WinpthreadsImpl.PtrWinpthreadsSetThreadDescriptionAnsi
 #endif
+
+int winpthreads_platform (void) {
+  return WinpthreadsImpl.Platform;
+}
 
 unsigned winpthreads_features (void) {
   return WinpthreadsImpl.Features;

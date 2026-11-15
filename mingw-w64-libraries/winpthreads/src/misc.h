@@ -276,6 +276,45 @@
 #endif
 
 /**
+ * Returns a value describing the platform the code is running on:
+ *
+ * - `VER_PLATFORM_WIN32_NT`; the code is running on Windows NT
+ * - `VER_PLATFORM_WIN32_WINDOWS`; the code is running on Windows 9x
+ * - `VER_PLATFORM_WIN32s`; the code is running on Win32s (not supported)
+ *
+ * If the library is built with `WINPTHREADS_WIN9X` defined to zero,
+ * this function always returns `VER_PLATFORM_WIN32_NT`.
+ *
+ * NOTE: do not call this function directly and instead use
+ *  `WINPTHREADS_PLATFORM_*` macros defined below.
+ */
+int winpthreads_platform (void);
+
+/**
+ * Check if code is running on Windows NT.
+ *
+ * If the library is built with `WINPTHREADS_WIN9X` defined to zero,
+ * this macro evaluates to non-zero constant at compilation time.
+ */
+#if WINPTHREADS_WIN9X
+#define WINPTHREADS_PLATFORM_WINNT (winpthreads_platform () == VER_PLATFORM_WIN32_NT)
+#else
+#define WINPTHREADS_PLATFORM_WINNT (1)
+#endif
+
+/**
+ * Check if code is running on Windows 9x.
+ *
+ * If the library is built with `WINPTHREADS_WIN9X` defined to zero,
+ * this macro evaluates to zero constant at compilation time.
+ */
+#if WINPTHREADS_WIN9X
+#define WINPTHREADS_PLATFORM_WIN9X (winpthreads_platform () == VER_PLATFORM_WIN32_WINDOWS)
+#else
+#define WINPTHREADS_PLATFORM_WIN9X (0)
+#endif
+
+/**
  * Set when `WaitOnAddress` and `WakeByAddress*` functions are available.
  */
 #define WINPTHREADS_FEATURE_WAIT_ON_ADDRESS 0x01U
