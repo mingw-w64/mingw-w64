@@ -186,9 +186,9 @@ __tmainCRTStartup (void)
 	_fpreset ();
 
 	if (__mingw_app_type)
-	  __set_app_type (_GUI_APP);
+	  __set_app_type (_crt_gui_app);
 	else
-	  __set_app_type (_CONSOLE_APP);
+	  __set_app_type (_crt_console_app);
 
 	*__p__fmode () = _fmode;
 	*__p__commode () = _commode;

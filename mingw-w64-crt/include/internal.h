@@ -33,9 +33,6 @@ extern "C" {
   _CRTIMP int __cdecl __getmainargs(int * _Argc, char *** _Argv, char ***_Env, int _DoWildCard, _startupinfo *_StartInfo);
   _CRTIMP int __cdecl __wgetmainargs(int * _Argc, wchar_t ***_Argv, wchar_t ***_Env, int _DoWildCard, _startupinfo *_StartInfo);
 
-#define _CONSOLE_APP 1
-#define _GUI_APP 2
-
   typedef enum __enative_startup_state {
     __uninitialized = 0, __initializing, __initialized
   } __enative_startup_state;
