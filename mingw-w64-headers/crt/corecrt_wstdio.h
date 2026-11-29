@@ -669,14 +669,12 @@ int swprintf (wchar_t *__stream, const wchar_t *__format, ...) __MINGW_ASM_CALL(
   _CRTIMP wint_t __cdecl _ungetwc_nolock(wint_t _Ch,FILE *_File);
 #endif
 
-#undef _CRT_GETPUTWCHAR_NOINLINE
-
-#if !defined(__cplusplus) || defined(_CRT_GETPUTWCHAR_NOINLINE) || defined (__CRT__NO_INLINE)
+#if !defined(__cplusplus) || defined (__CRT__NO_INLINE)
 #define getwchar() fgetwc(stdin)
-#define putwchar(_c) fputwc((_c),stdout)
+#define putwchar(_c) fputwc(_c, stdout)
 #else
-  __CRT_INLINE wint_t __cdecl getwchar() {return (fgetwc(stdin)); }
-  __CRT_INLINE wint_t __cdecl putwchar(wchar_t _C) {return (fputwc(_C,stdout)); }
+  __CRT_INLINE wint_t __cdecl getwchar() { return fgetwc(stdin); }
+  __CRT_INLINE wint_t __cdecl putwchar(wchar_t _C) { return fputwc(_C, stdout); }
 #endif
 
 #define getwc(_stm) fgetwc(_stm)
