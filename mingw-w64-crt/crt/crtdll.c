@@ -50,21 +50,8 @@ WINBOOL WINAPI _CRT_INIT (HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved)
     }
   if (dwReason == DLL_PROCESS_ATTACH)
     {
-      void *lock_free = NULL;
-      void *fiberid = ((PNT_TIB)NtCurrentTeb ())->StackBase;
-      BOOL nested = FALSE;
       int ret = 0;
-      
-      while ((lock_free = InterlockedCompareExchangePointer (&__native_startup_lock,
-							     fiberid, NULL)) != 0)
-	{
-	  if (lock_free == fiberid)
-	    {
-	      nested = TRUE;
-	      break;
-	    }
-	  Sleep(1000);
-	}
+
       if (__native_startup_state != __uninitialized)
 	{
 	  ret = 1;
@@ -73,7 +60,7 @@ WINBOOL WINAPI _CRT_INIT (HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved)
       else
 	{
 	  __native_startup_state = __initializing;
-	  
+
 	  _pei386_runtime_relocator ();
 	  if (__w64_mingwthr_callback_ptr != NULL)
 	    __w64_mingwthr_callback_ptr (hDllHandle, dwReason, lpreserved);
@@ -100,10 +87,6 @@ WINBOOL WINAPI _CRT_INIT (HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved)
 	  __native_startup_state = __initialized;
 	}
 i__leave:
-      if (! nested)
-	{
-	  (void) InterlockedExchangePointer (&__native_startup_lock, NULL);
-	}
       if (ret != 0)
 	{
 	  if (__mingw_cxa_tls_callback_ptr != NULL)
@@ -118,23 +101,9 @@ i__leave:
     }
   else if (dwReason == DLL_PROCESS_DETACH)
     {
-      void *lock_free = NULL;
-      void *fiberid = ((PNT_TIB)NtCurrentTeb ())->StackBase;
-      BOOL nested = FALSE;
-      BOOL failed = FALSE;
-
-      while ((lock_free = InterlockedCompareExchangePointer (&__native_startup_lock, fiberid, NULL)) != 0)
-	{
-	  if (lock_free == fiberid)
-	    {
-	      nested = TRUE;
-	      break;
-	    }
-	  Sleep(1000);
-	}
       if (__native_startup_state != __initialized)
 	{
-	  failed = TRUE;
+	  return FALSE;
 	}
       else
 	{
@@ -147,14 +116,6 @@ i__leave:
 	  __mingw_dll_do_global_dtors ();
 
 	  __native_startup_state = __uninitialized;
-	}
-      if (! nested)
-	{
-	  (void) InterlockedExchangePointer (&__native_startup_lock, NULL);
-	}
-      if (failed)
-	{
-	  return FALSE;
 	}
     }
   else if (dwReason == DLL_THREAD_DETACH)

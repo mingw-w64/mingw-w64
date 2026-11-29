@@ -38,7 +38,6 @@ extern "C" {
   } __enative_startup_state;
 
   extern volatile __enative_startup_state __native_startup_state;
-  extern void *volatile __native_startup_lock;
 
   _CRTIMP void __cdecl __set_app_type (int);
 
