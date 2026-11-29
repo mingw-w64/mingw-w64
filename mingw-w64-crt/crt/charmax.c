@@ -12,8 +12,6 @@ __declspec(dllimport) int __lconv_init (void);
 
 int __mingw_initcharmax = 0;
 
-int _charmax = 255;
-
 static int my_lconv_init(void)
 {
   return __lconv_init();
