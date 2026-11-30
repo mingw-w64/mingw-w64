@@ -39,6 +39,10 @@ int (__cdecl *const __mingw_dll_atexit_table_func_ptr)(int) __attribute__((commo
 
 static int __proc_attached = 0;
 
+static volatile enum {
+  __uninitialized = 0, __initializing, __initialized
+} __native_startup_state = __uninitialized;
+
 WINBOOL WINAPI _CRT_INIT (HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved)
 {
   if (dwReason == DLL_PROCESS_DETACH)

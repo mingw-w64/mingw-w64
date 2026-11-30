@@ -33,12 +33,6 @@ extern "C" {
   _CRTIMP int __cdecl __getmainargs(int * _Argc, char *** _Argv, char ***_Env, int _DoWildCard, _startupinfo *_StartInfo);
   _CRTIMP int __cdecl __wgetmainargs(int * _Argc, wchar_t ***_Argv, wchar_t ***_Env, int _DoWildCard, _startupinfo *_StartInfo);
 
-  typedef enum __enative_startup_state {
-    __uninitialized = 0, __initializing, __initialized
-  } __enative_startup_state;
-
-  extern volatile __enative_startup_state __native_startup_state;
-
   _CRTIMP void __cdecl __set_app_type (int);
 
   typedef LONG NTSTATUS;
