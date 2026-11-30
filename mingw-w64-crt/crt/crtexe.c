@@ -57,7 +57,7 @@ const PIMAGE_TLS_CALLBACK __dyn_tls_init_callback __attribute__((common)); /* te
 
 void (__cdecl *const __mingw_register_thread_local_exe_atexit_callback_ptr)(void) __attribute__((common)); /* tentative */
 
-extern int __mingw_app_type;
+static int __mingw_app_type;
 
 extern void __main(void);
 extern void _pei386_runtime_relocator (void);

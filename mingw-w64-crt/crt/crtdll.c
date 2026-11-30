@@ -39,8 +39,6 @@ int (__cdecl *const __mingw_dll_atexit_table_func_ptr)(int) __attribute__((commo
 
 static int __proc_attached = 0;
 
-extern int __mingw_app_type;
-
 WINBOOL WINAPI _CRT_INIT (HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved)
 {
   if (dwReason == DLL_PROCESS_DETACH)
@@ -184,9 +182,6 @@ WINBOOL WINAPI
 DllMainCRTStartup (HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved)
 {
   WINBOOL retcode = TRUE;
-
-  if (dwReason == DLL_PROCESS_ATTACH)
-    __mingw_app_type = 0;
 
   if (dwReason == DLL_PROCESS_DETACH && __proc_attached <= 0)
     return FALSE;
