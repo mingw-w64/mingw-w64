@@ -158,18 +158,22 @@ _CRT_END_C_HEADER
 #endif
 #if defined(__i386__) /* i386 _setjmp and _setjmp3 functions always store SEH registration frame for unwind */
 #  define setjmp(BUF) _setjmp3((BUF), 2, NULL /*UnwindFunc*/, -1 /*TryLevel*/)
-#elif defined(__x86_64__) && !defined(__arm64ec__) /* amd64 requires current stack pointer address */
+#elif defined(__x86_64__) && !defined(__arm64ec__) /* amd64 requires current frame pointer */
 #  if defined(_INC_SETJMPEX)
-#    if (defined(__GNUC__) && __GNUC__ >= 14) || (defined(__clang__) && __clang_major__ >= 22)
-#      define setjmp(BUF) _setjmpex((BUF), __builtin_stack_address())
+#    if (__MINGW_GCC_VERSION >= 40702) || defined(__clang__)
+#      define setjmp(BUF) _setjmpex((BUF), __builtin_frame_address(0))
 #    else
-#      define setjmp(BUF) _setjmpex((BUF), __MINGW_EXTENSION ({ register void *__mingw_rsp __asm__("rsp"); __asm__("" : "=r"(__mingw_rsp)); __mingw_rsp; }))
+       /* Older GCC lacks __builtin_frame_address - pass NULL instead, which
+        * makes it not unwind the stack but just jump to the target. */
+#      define setjmp(BUF) _setjmpex((BUF), NULL)
 #    endif
 #  elif defined(__SEH__) && !defined(__USE_MINGW_SETJMP_NON_SEH)
-#    if (defined(__GNUC__) && __GNUC__ >= 14) || (defined(__clang__) && __clang_major__ >= 22)
-#      define setjmp(BUF) _setjmp((BUF), __builtin_stack_address())
+#    if (__MINGW_GCC_VERSION >= 40702) || defined(__clang__)
+#      define setjmp(BUF) _setjmp((BUF), __builtin_frame_address(0))
 #    else
-#      define setjmp(BUF) _setjmp((BUF), __MINGW_EXTENSION ({ register void *__mingw_rsp __asm__("rsp"); __asm__("" : "=r"(__mingw_rsp)); __mingw_rsp; }))
+       /* Older GCC lacks __builtin_frame_address - pass NULL instead, which
+        * makes it not unwind the stack but just jump to the target. */
+#      define setjmp(BUF) _setjmpex((BUF), NULL)
 #    endif
 #  else
 #    define setjmp(BUF) _setjmp((BUF), NULL)
