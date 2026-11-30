@@ -820,22 +820,21 @@ lib32_libmingw32_a_LIBADD =
 am__lib32_libmingw32_a_SOURCES_DIST = include/internal.h \
 	include/sect_attribs.h crt/seh_signal_dispatcher.h \
 	crt/mingw_dll_ctors_dtors.c crt/crtexewin.c crt/dll_argv.c \
-	crt/gccmain.c crt/natstart.c crt/pseudo-reloc-list.c \
-	crt/wildcard.c crt/charmax.c crt/ucrtexewin.c crt/dllargv.c \
-	crt/_newmode.c crt/tlssup.c crt/xncommod.c crt/cinitexe.c \
-	crt/merr.c crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
-	crt/mingw_helpers.c crt/pseudo-reloc.c crt/udll_argv.c \
-	crt/xtxtmode.c crt/crtdll_atexit_register.c \
-	crt/tls_exe_atexit_callback.c crt/tlsdyn.c crt/tlsdtor.c \
-	crt/tlsthrd_register.c crt/tls_atexit_register.c crt/tlsthrd.c \
-	crt/tlsmthread.c crt/tlsmcrt.c crt/cxa_atexit.c \
-	crt/cxa_thread_atexit.c crt/tls_atexit.c
+	crt/gccmain.c crt/pseudo-reloc-list.c crt/wildcard.c \
+	crt/charmax.c crt/ucrtexewin.c crt/dllargv.c crt/_newmode.c \
+	crt/tlssup.c crt/xncommod.c crt/cinitexe.c crt/merr.c \
+	crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
+	crt/pseudo-reloc.c crt/udll_argv.c crt/xtxtmode.c \
+	crt/crtdll_atexit_register.c crt/tls_exe_atexit_callback.c \
+	crt/tlsdyn.c crt/tlsdtor.c crt/tlsthrd_register.c \
+	crt/tls_atexit_register.c crt/tlsthrd.c crt/tlsmthread.c \
+	crt/tlsmcrt.c crt/cxa_atexit.c crt/cxa_thread_atexit.c \
+	crt/tls_atexit.c
 am__objects_31 =  \
 	crt/lib32_libmingw32_a-mingw_dll_ctors_dtors.$(OBJEXT) \
 	crt/lib32_libmingw32_a-crtexewin.$(OBJEXT) \
 	crt/lib32_libmingw32_a-dll_argv.$(OBJEXT) \
 	crt/lib32_libmingw32_a-gccmain.$(OBJEXT) \
-	crt/lib32_libmingw32_a-natstart.$(OBJEXT) \
 	crt/lib32_libmingw32_a-pseudo-reloc-list.$(OBJEXT) \
 	crt/lib32_libmingw32_a-wildcard.$(OBJEXT) \
 	crt/lib32_libmingw32_a-charmax.$(OBJEXT) \
@@ -849,7 +848,6 @@ am__objects_31 =  \
 	crt/lib32_libmingw32_a-udllargc.$(OBJEXT) \
 	crt/lib32_libmingw32_a-xthdloc.$(OBJEXT) \
 	crt/lib32_libmingw32_a-mingw_custom.$(OBJEXT) \
-	crt/lib32_libmingw32_a-mingw_helpers.$(OBJEXT) \
 	crt/lib32_libmingw32_a-pseudo-reloc.$(OBJEXT) \
 	crt/lib32_libmingw32_a-udll_argv.$(OBJEXT) \
 	crt/lib32_libmingw32_a-xtxtmode.$(OBJEXT) \
@@ -3910,22 +3908,21 @@ lib64_libmingw32_a_LIBADD =
 am__lib64_libmingw32_a_SOURCES_DIST = include/internal.h \
 	include/sect_attribs.h crt/seh_signal_dispatcher.h \
 	crt/mingw_dll_ctors_dtors.c crt/crtexewin.c crt/dll_argv.c \
-	crt/gccmain.c crt/natstart.c crt/pseudo-reloc-list.c \
-	crt/wildcard.c crt/charmax.c crt/ucrtexewin.c crt/dllargv.c \
-	crt/_newmode.c crt/tlssup.c crt/xncommod.c crt/cinitexe.c \
-	crt/merr.c crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
-	crt/mingw_helpers.c crt/pseudo-reloc.c crt/udll_argv.c \
-	crt/xtxtmode.c crt/crtdll_atexit_register.c \
-	crt/tls_exe_atexit_callback.c crt/tlsdyn.c crt/tlsdtor.c \
-	crt/tlsthrd_register.c crt/tls_atexit_register.c crt/tlsthrd.c \
-	crt/tlsmthread.c crt/tlsmcrt.c crt/cxa_atexit.c \
-	crt/cxa_thread_atexit.c crt/tls_atexit.c
+	crt/gccmain.c crt/pseudo-reloc-list.c crt/wildcard.c \
+	crt/charmax.c crt/ucrtexewin.c crt/dllargv.c crt/_newmode.c \
+	crt/tlssup.c crt/xncommod.c crt/cinitexe.c crt/merr.c \
+	crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
+	crt/pseudo-reloc.c crt/udll_argv.c crt/xtxtmode.c \
+	crt/crtdll_atexit_register.c crt/tls_exe_atexit_callback.c \
+	crt/tlsdyn.c crt/tlsdtor.c crt/tlsthrd_register.c \
+	crt/tls_atexit_register.c crt/tlsthrd.c crt/tlsmthread.c \
+	crt/tlsmcrt.c crt/cxa_atexit.c crt/cxa_thread_atexit.c \
+	crt/tls_atexit.c
 am__objects_188 =  \
 	crt/lib64_libmingw32_a-mingw_dll_ctors_dtors.$(OBJEXT) \
 	crt/lib64_libmingw32_a-crtexewin.$(OBJEXT) \
 	crt/lib64_libmingw32_a-dll_argv.$(OBJEXT) \
 	crt/lib64_libmingw32_a-gccmain.$(OBJEXT) \
-	crt/lib64_libmingw32_a-natstart.$(OBJEXT) \
 	crt/lib64_libmingw32_a-pseudo-reloc-list.$(OBJEXT) \
 	crt/lib64_libmingw32_a-wildcard.$(OBJEXT) \
 	crt/lib64_libmingw32_a-charmax.$(OBJEXT) \
@@ -3939,7 +3936,6 @@ am__objects_188 =  \
 	crt/lib64_libmingw32_a-udllargc.$(OBJEXT) \
 	crt/lib64_libmingw32_a-xthdloc.$(OBJEXT) \
 	crt/lib64_libmingw32_a-mingw_custom.$(OBJEXT) \
-	crt/lib64_libmingw32_a-mingw_helpers.$(OBJEXT) \
 	crt/lib64_libmingw32_a-pseudo-reloc.$(OBJEXT) \
 	crt/lib64_libmingw32_a-udll_argv.$(OBJEXT) \
 	crt/lib64_libmingw32_a-xtxtmode.$(OBJEXT) \
@@ -5780,22 +5776,21 @@ libarm32_libmingw32_a_LIBADD =
 am__libarm32_libmingw32_a_SOURCES_DIST = include/internal.h \
 	include/sect_attribs.h crt/seh_signal_dispatcher.h \
 	crt/mingw_dll_ctors_dtors.c crt/crtexewin.c crt/dll_argv.c \
-	crt/gccmain.c crt/natstart.c crt/pseudo-reloc-list.c \
-	crt/wildcard.c crt/charmax.c crt/ucrtexewin.c crt/dllargv.c \
-	crt/_newmode.c crt/tlssup.c crt/xncommod.c crt/cinitexe.c \
-	crt/merr.c crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
-	crt/mingw_helpers.c crt/pseudo-reloc.c crt/udll_argv.c \
-	crt/xtxtmode.c crt/crtdll_atexit_register.c \
-	crt/tls_exe_atexit_callback.c crt/tlsdyn.c crt/tlsdtor.c \
-	crt/tlsthrd_register.c crt/tls_atexit_register.c crt/tlsthrd.c \
-	crt/tlsmthread.c crt/tlsmcrt.c crt/cxa_atexit.c \
-	crt/cxa_thread_atexit.c crt/tls_atexit.c
+	crt/gccmain.c crt/pseudo-reloc-list.c crt/wildcard.c \
+	crt/charmax.c crt/ucrtexewin.c crt/dllargv.c crt/_newmode.c \
+	crt/tlssup.c crt/xncommod.c crt/cinitexe.c crt/merr.c \
+	crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
+	crt/pseudo-reloc.c crt/udll_argv.c crt/xtxtmode.c \
+	crt/crtdll_atexit_register.c crt/tls_exe_atexit_callback.c \
+	crt/tlsdyn.c crt/tlsdtor.c crt/tlsthrd_register.c \
+	crt/tls_atexit_register.c crt/tlsthrd.c crt/tlsmthread.c \
+	crt/tlsmcrt.c crt/cxa_atexit.c crt/cxa_thread_atexit.c \
+	crt/tls_atexit.c
 am__objects_281 =  \
 	crt/libarm32_libmingw32_a-mingw_dll_ctors_dtors.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-crtexewin.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-dll_argv.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-gccmain.$(OBJEXT) \
-	crt/libarm32_libmingw32_a-natstart.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-pseudo-reloc-list.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-wildcard.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-charmax.$(OBJEXT) \
@@ -5809,7 +5804,6 @@ am__objects_281 =  \
 	crt/libarm32_libmingw32_a-udllargc.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-xthdloc.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-mingw_custom.$(OBJEXT) \
-	crt/libarm32_libmingw32_a-mingw_helpers.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-pseudo-reloc.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-udll_argv.$(OBJEXT) \
 	crt/libarm32_libmingw32_a-xtxtmode.$(OBJEXT) \
@@ -7310,22 +7304,21 @@ libarm64_libmingw32_a_LIBADD =
 am__libarm64_libmingw32_a_SOURCES_DIST = include/internal.h \
 	include/sect_attribs.h crt/seh_signal_dispatcher.h \
 	crt/mingw_dll_ctors_dtors.c crt/crtexewin.c crt/dll_argv.c \
-	crt/gccmain.c crt/natstart.c crt/pseudo-reloc-list.c \
-	crt/wildcard.c crt/charmax.c crt/ucrtexewin.c crt/dllargv.c \
-	crt/_newmode.c crt/tlssup.c crt/xncommod.c crt/cinitexe.c \
-	crt/merr.c crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
-	crt/mingw_helpers.c crt/pseudo-reloc.c crt/udll_argv.c \
-	crt/xtxtmode.c crt/crtdll_atexit_register.c \
-	crt/tls_exe_atexit_callback.c crt/tlsdyn.c crt/tlsdtor.c \
-	crt/tlsthrd_register.c crt/tls_atexit_register.c crt/tlsthrd.c \
-	crt/tlsmthread.c crt/tlsmcrt.c crt/cxa_atexit.c \
-	crt/cxa_thread_atexit.c crt/tls_atexit.c
+	crt/gccmain.c crt/pseudo-reloc-list.c crt/wildcard.c \
+	crt/charmax.c crt/ucrtexewin.c crt/dllargv.c crt/_newmode.c \
+	crt/tlssup.c crt/xncommod.c crt/cinitexe.c crt/merr.c \
+	crt/udllargc.c crt/xthdloc.c crt/mingw_custom.c \
+	crt/pseudo-reloc.c crt/udll_argv.c crt/xtxtmode.c \
+	crt/crtdll_atexit_register.c crt/tls_exe_atexit_callback.c \
+	crt/tlsdyn.c crt/tlsdtor.c crt/tlsthrd_register.c \
+	crt/tls_atexit_register.c crt/tlsthrd.c crt/tlsmthread.c \
+	crt/tlsmcrt.c crt/cxa_atexit.c crt/cxa_thread_atexit.c \
+	crt/tls_atexit.c
 am__objects_346 =  \
 	crt/libarm64_libmingw32_a-mingw_dll_ctors_dtors.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-crtexewin.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-dll_argv.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-gccmain.$(OBJEXT) \
-	crt/libarm64_libmingw32_a-natstart.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-pseudo-reloc-list.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-wildcard.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-charmax.$(OBJEXT) \
@@ -7339,7 +7332,6 @@ am__objects_346 =  \
 	crt/libarm64_libmingw32_a-udllargc.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-xthdloc.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-mingw_custom.$(OBJEXT) \
-	crt/libarm64_libmingw32_a-mingw_helpers.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-pseudo-reloc.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-udll_argv.$(OBJEXT) \
 	crt/libarm64_libmingw32_a-xtxtmode.$(OBJEXT) \
@@ -8759,8 +8751,6 @@ am__depfiles_remade = ./$(DEPDIR)/lib32_libm_a-_libm_dummy.Po \
 	crt/$(DEPDIR)/lib32_libmingw32_a-merr.Po \
 	crt/$(DEPDIR)/lib32_libmingw32_a-mingw_custom.Po \
 	crt/$(DEPDIR)/lib32_libmingw32_a-mingw_dll_ctors_dtors.Po \
-	crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Po \
-	crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Po \
 	crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc-list.Po \
 	crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc.Po \
 	crt/$(DEPDIR)/lib32_libmingw32_a-tls_atexit.Po \
@@ -8795,8 +8785,6 @@ am__depfiles_remade = ./$(DEPDIR)/lib32_libm_a-_libm_dummy.Po \
 	crt/$(DEPDIR)/lib64_libmingw32_a-merr.Po \
 	crt/$(DEPDIR)/lib64_libmingw32_a-mingw_custom.Po \
 	crt/$(DEPDIR)/lib64_libmingw32_a-mingw_dll_ctors_dtors.Po \
-	crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Po \
-	crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Po \
 	crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc-list.Po \
 	crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc.Po \
 	crt/$(DEPDIR)/lib64_libmingw32_a-tls_atexit.Po \
@@ -8831,8 +8819,6 @@ am__depfiles_remade = ./$(DEPDIR)/lib32_libm_a-_libm_dummy.Po \
 	crt/$(DEPDIR)/libarm32_libmingw32_a-merr.Po \
 	crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_custom.Po \
 	crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_dll_ctors_dtors.Po \
-	crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Po \
-	crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Po \
 	crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc-list.Po \
 	crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc.Po \
 	crt/$(DEPDIR)/libarm32_libmingw32_a-tls_atexit.Po \
@@ -8866,8 +8852,6 @@ am__depfiles_remade = ./$(DEPDIR)/lib32_libm_a-_libm_dummy.Po \
 	crt/$(DEPDIR)/libarm64_libmingw32_a-merr.Po \
 	crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_custom.Po \
 	crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_dll_ctors_dtors.Po \
-	crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Po \
-	crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Po \
 	crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc-list.Po \
 	crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc.Po \
 	crt/$(DEPDIR)/libarm64_libmingw32_a-tls_atexit.Po \
@@ -14130,10 +14114,10 @@ src_libntoskrnl = libsrc/memcmp.c
 src_libdloadhelper = libsrc/dloadhelper.c misc/delay-f.c
 src_libmingw32 = include/internal.h include/sect_attribs.h crt/seh_signal_dispatcher.h \
   crt/mingw_dll_ctors_dtors.c \
-  crt/crtexewin.c     crt/dll_argv.c  crt/gccmain.c     crt/natstart.c  crt/pseudo-reloc-list.c  crt/wildcard.c \
+  crt/crtexewin.c     crt/dll_argv.c  crt/gccmain.c     crt/pseudo-reloc-list.c  crt/wildcard.c \
   crt/charmax.c       crt/ucrtexewin.c crt/dllargv.c    crt/_newmode.c  crt/tlssup.c             crt/xncommod.c \
   crt/cinitexe.c      crt/merr.c      crt/udllargc.c    crt/xthdloc.c \
-  crt/mingw_custom.c  crt/mingw_helpers.c  \
+  crt/mingw_custom.c  \
   crt/pseudo-reloc.c  crt/udll_argv.c      \
   crt/xtxtmode.c      \
   crt/crtdll_atexit_register.c \
@@ -18415,8 +18399,6 @@ crt/lib32_libmingw32_a-dll_argv.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib32_libmingw32_a-gccmain.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
-crt/lib32_libmingw32_a-natstart.$(OBJEXT): crt/$(am__dirstamp) \
-	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib32_libmingw32_a-pseudo-reloc-list.$(OBJEXT):  \
 	crt/$(am__dirstamp) crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib32_libmingw32_a-wildcard.$(OBJEXT): crt/$(am__dirstamp) \
@@ -18442,8 +18424,6 @@ crt/lib32_libmingw32_a-udllargc.$(OBJEXT): crt/$(am__dirstamp) \
 crt/lib32_libmingw32_a-xthdloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib32_libmingw32_a-mingw_custom.$(OBJEXT): crt/$(am__dirstamp) \
-	crt/$(DEPDIR)/$(am__dirstamp)
-crt/lib32_libmingw32_a-mingw_helpers.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib32_libmingw32_a-pseudo-reloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
@@ -22601,8 +22581,6 @@ crt/lib64_libmingw32_a-dll_argv.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib64_libmingw32_a-gccmain.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
-crt/lib64_libmingw32_a-natstart.$(OBJEXT): crt/$(am__dirstamp) \
-	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib64_libmingw32_a-pseudo-reloc-list.$(OBJEXT):  \
 	crt/$(am__dirstamp) crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib64_libmingw32_a-wildcard.$(OBJEXT): crt/$(am__dirstamp) \
@@ -22628,8 +22606,6 @@ crt/lib64_libmingw32_a-udllargc.$(OBJEXT): crt/$(am__dirstamp) \
 crt/lib64_libmingw32_a-xthdloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib64_libmingw32_a-mingw_custom.$(OBJEXT): crt/$(am__dirstamp) \
-	crt/$(DEPDIR)/$(am__dirstamp)
-crt/lib64_libmingw32_a-mingw_helpers.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/lib64_libmingw32_a-pseudo-reloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
@@ -25097,8 +25073,6 @@ crt/libarm32_libmingw32_a-dll_argv.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm32_libmingw32_a-gccmain.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
-crt/libarm32_libmingw32_a-natstart.$(OBJEXT): crt/$(am__dirstamp) \
-	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm32_libmingw32_a-pseudo-reloc-list.$(OBJEXT):  \
 	crt/$(am__dirstamp) crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm32_libmingw32_a-wildcard.$(OBJEXT): crt/$(am__dirstamp) \
@@ -25125,8 +25099,6 @@ crt/libarm32_libmingw32_a-xthdloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm32_libmingw32_a-mingw_custom.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
-crt/libarm32_libmingw32_a-mingw_helpers.$(OBJEXT):  \
-	crt/$(am__dirstamp) crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm32_libmingw32_a-pseudo-reloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm32_libmingw32_a-udll_argv.$(OBJEXT): crt/$(am__dirstamp) \
@@ -27196,8 +27168,6 @@ crt/libarm64_libmingw32_a-dll_argv.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm64_libmingw32_a-gccmain.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
-crt/libarm64_libmingw32_a-natstart.$(OBJEXT): crt/$(am__dirstamp) \
-	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm64_libmingw32_a-pseudo-reloc-list.$(OBJEXT):  \
 	crt/$(am__dirstamp) crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm64_libmingw32_a-wildcard.$(OBJEXT): crt/$(am__dirstamp) \
@@ -27224,8 +27194,6 @@ crt/libarm64_libmingw32_a-xthdloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm64_libmingw32_a-mingw_custom.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
-crt/libarm64_libmingw32_a-mingw_helpers.$(OBJEXT):  \
-	crt/$(am__dirstamp) crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm64_libmingw32_a-pseudo-reloc.$(OBJEXT): crt/$(am__dirstamp) \
 	crt/$(DEPDIR)/$(am__dirstamp)
 crt/libarm64_libmingw32_a-udll_argv.$(OBJEXT): crt/$(am__dirstamp) \
@@ -29151,8 +29119,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-merr.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-mingw_custom.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-mingw_dll_ctors_dtors.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc-list.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib32_libmingw32_a-tls_atexit.Po@am__quote@ # am--include-marker
@@ -29187,8 +29153,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-merr.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-mingw_custom.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-mingw_dll_ctors_dtors.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc-list.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/lib64_libmingw32_a-tls_atexit.Po@am__quote@ # am--include-marker
@@ -29223,8 +29187,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-merr.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_custom.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_dll_ctors_dtors.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc-list.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm32_libmingw32_a-tls_atexit.Po@am__quote@ # am--include-marker
@@ -29258,8 +29220,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-merr.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_custom.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_dll_ctors_dtors.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc-list.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crt/$(DEPDIR)/libarm64_libmingw32_a-tls_atexit.Po@am__quote@ # am--include-marker
@@ -39463,20 +39423,6 @@ crt/lib32_libmingw32_a-gccmain.obj: crt/gccmain.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib32_libmingw32_a-gccmain.obj `if test -f 'crt/gccmain.c'; then $(CYGPATH_W) 'crt/gccmain.c'; else $(CYGPATH_W) '$(srcdir)/crt/gccmain.c'; fi`
 
-crt/lib32_libmingw32_a-natstart.o: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib32_libmingw32_a-natstart.o -MD -MP -MF crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Tpo -c -o crt/lib32_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/lib32_libmingw32_a-natstart.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib32_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-
-crt/lib32_libmingw32_a-natstart.obj: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib32_libmingw32_a-natstart.obj -MD -MP -MF crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Tpo -c -o crt/lib32_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/lib32_libmingw32_a-natstart.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib32_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-
 crt/lib32_libmingw32_a-pseudo-reloc-list.o: crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib32_libmingw32_a-pseudo-reloc-list.o -MD -MP -MF crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc-list.Tpo -c -o crt/lib32_libmingw32_a-pseudo-reloc-list.o `test -f 'crt/pseudo-reloc-list.c' || echo '$(srcdir)/'`crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc-list.Tpo crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc-list.Po
@@ -39658,20 +39604,6 @@ crt/lib32_libmingw32_a-mingw_custom.obj: crt/mingw_custom.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_custom.c' object='crt/lib32_libmingw32_a-mingw_custom.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib32_libmingw32_a-mingw_custom.obj `if test -f 'crt/mingw_custom.c'; then $(CYGPATH_W) 'crt/mingw_custom.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_custom.c'; fi`
-
-crt/lib32_libmingw32_a-mingw_helpers.o: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib32_libmingw32_a-mingw_helpers.o -MD -MP -MF crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Tpo -c -o crt/lib32_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/lib32_libmingw32_a-mingw_helpers.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib32_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-
-crt/lib32_libmingw32_a-mingw_helpers.obj: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib32_libmingw32_a-mingw_helpers.obj -MD -MP -MF crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Tpo -c -o crt/lib32_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/lib32_libmingw32_a-mingw_helpers.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib32_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
 
 crt/lib32_libmingw32_a-pseudo-reloc.o: crt/pseudo-reloc.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib32_libmingw32_a-pseudo-reloc.o -MD -MP -MF crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc.Tpo -c -o crt/lib32_libmingw32_a-pseudo-reloc.o `test -f 'crt/pseudo-reloc.c' || echo '$(srcdir)/'`crt/pseudo-reloc.c
@@ -65391,20 +65323,6 @@ crt/lib64_libmingw32_a-gccmain.obj: crt/gccmain.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib64_libmingw32_a-gccmain.obj `if test -f 'crt/gccmain.c'; then $(CYGPATH_W) 'crt/gccmain.c'; else $(CYGPATH_W) '$(srcdir)/crt/gccmain.c'; fi`
 
-crt/lib64_libmingw32_a-natstart.o: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib64_libmingw32_a-natstart.o -MD -MP -MF crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Tpo -c -o crt/lib64_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/lib64_libmingw32_a-natstart.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib64_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-
-crt/lib64_libmingw32_a-natstart.obj: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib64_libmingw32_a-natstart.obj -MD -MP -MF crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Tpo -c -o crt/lib64_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/lib64_libmingw32_a-natstart.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib64_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-
 crt/lib64_libmingw32_a-pseudo-reloc-list.o: crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib64_libmingw32_a-pseudo-reloc-list.o -MD -MP -MF crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc-list.Tpo -c -o crt/lib64_libmingw32_a-pseudo-reloc-list.o `test -f 'crt/pseudo-reloc-list.c' || echo '$(srcdir)/'`crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc-list.Tpo crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc-list.Po
@@ -65586,20 +65504,6 @@ crt/lib64_libmingw32_a-mingw_custom.obj: crt/mingw_custom.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_custom.c' object='crt/lib64_libmingw32_a-mingw_custom.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib64_libmingw32_a-mingw_custom.obj `if test -f 'crt/mingw_custom.c'; then $(CYGPATH_W) 'crt/mingw_custom.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_custom.c'; fi`
-
-crt/lib64_libmingw32_a-mingw_helpers.o: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib64_libmingw32_a-mingw_helpers.o -MD -MP -MF crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Tpo -c -o crt/lib64_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/lib64_libmingw32_a-mingw_helpers.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib64_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-
-crt/lib64_libmingw32_a-mingw_helpers.obj: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib64_libmingw32_a-mingw_helpers.obj -MD -MP -MF crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Tpo -c -o crt/lib64_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/lib64_libmingw32_a-mingw_helpers.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/lib64_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
 
 crt/lib64_libmingw32_a-pseudo-reloc.o: crt/pseudo-reloc.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(lib64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/lib64_libmingw32_a-pseudo-reloc.o -MD -MP -MF crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc.Tpo -c -o crt/lib64_libmingw32_a-pseudo-reloc.o `test -f 'crt/pseudo-reloc.c' || echo '$(srcdir)/'`crt/pseudo-reloc.c
@@ -80273,20 +80177,6 @@ crt/libarm32_libmingw32_a-gccmain.obj: crt/gccmain.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm32_libmingw32_a-gccmain.obj `if test -f 'crt/gccmain.c'; then $(CYGPATH_W) 'crt/gccmain.c'; else $(CYGPATH_W) '$(srcdir)/crt/gccmain.c'; fi`
 
-crt/libarm32_libmingw32_a-natstart.o: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm32_libmingw32_a-natstart.o -MD -MP -MF crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Tpo -c -o crt/libarm32_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/libarm32_libmingw32_a-natstart.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm32_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-
-crt/libarm32_libmingw32_a-natstart.obj: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm32_libmingw32_a-natstart.obj -MD -MP -MF crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Tpo -c -o crt/libarm32_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/libarm32_libmingw32_a-natstart.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm32_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-
 crt/libarm32_libmingw32_a-pseudo-reloc-list.o: crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm32_libmingw32_a-pseudo-reloc-list.o -MD -MP -MF crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc-list.Tpo -c -o crt/libarm32_libmingw32_a-pseudo-reloc-list.o `test -f 'crt/pseudo-reloc-list.c' || echo '$(srcdir)/'`crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc-list.Tpo crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc-list.Po
@@ -80468,20 +80358,6 @@ crt/libarm32_libmingw32_a-mingw_custom.obj: crt/mingw_custom.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_custom.c' object='crt/libarm32_libmingw32_a-mingw_custom.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm32_libmingw32_a-mingw_custom.obj `if test -f 'crt/mingw_custom.c'; then $(CYGPATH_W) 'crt/mingw_custom.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_custom.c'; fi`
-
-crt/libarm32_libmingw32_a-mingw_helpers.o: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm32_libmingw32_a-mingw_helpers.o -MD -MP -MF crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Tpo -c -o crt/libarm32_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/libarm32_libmingw32_a-mingw_helpers.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm32_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-
-crt/libarm32_libmingw32_a-mingw_helpers.obj: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm32_libmingw32_a-mingw_helpers.obj -MD -MP -MF crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Tpo -c -o crt/libarm32_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/libarm32_libmingw32_a-mingw_helpers.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm32_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
 
 crt/libarm32_libmingw32_a-pseudo-reloc.o: crt/pseudo-reloc.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm32_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm32_libmingw32_a-pseudo-reloc.o -MD -MP -MF crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc.Tpo -c -o crt/libarm32_libmingw32_a-pseudo-reloc.o `test -f 'crt/pseudo-reloc.c' || echo '$(srcdir)/'`crt/pseudo-reloc.c
@@ -92677,20 +92553,6 @@ crt/libarm64_libmingw32_a-gccmain.obj: crt/gccmain.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm64_libmingw32_a-gccmain.obj `if test -f 'crt/gccmain.c'; then $(CYGPATH_W) 'crt/gccmain.c'; else $(CYGPATH_W) '$(srcdir)/crt/gccmain.c'; fi`
 
-crt/libarm64_libmingw32_a-natstart.o: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm64_libmingw32_a-natstart.o -MD -MP -MF crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Tpo -c -o crt/libarm64_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/libarm64_libmingw32_a-natstart.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm64_libmingw32_a-natstart.o `test -f 'crt/natstart.c' || echo '$(srcdir)/'`crt/natstart.c
-
-crt/libarm64_libmingw32_a-natstart.obj: crt/natstart.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm64_libmingw32_a-natstart.obj -MD -MP -MF crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Tpo -c -o crt/libarm64_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Tpo crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/natstart.c' object='crt/libarm64_libmingw32_a-natstart.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm64_libmingw32_a-natstart.obj `if test -f 'crt/natstart.c'; then $(CYGPATH_W) 'crt/natstart.c'; else $(CYGPATH_W) '$(srcdir)/crt/natstart.c'; fi`
-
 crt/libarm64_libmingw32_a-pseudo-reloc-list.o: crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm64_libmingw32_a-pseudo-reloc-list.o -MD -MP -MF crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc-list.Tpo -c -o crt/libarm64_libmingw32_a-pseudo-reloc-list.o `test -f 'crt/pseudo-reloc-list.c' || echo '$(srcdir)/'`crt/pseudo-reloc-list.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc-list.Tpo crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc-list.Po
@@ -92872,20 +92734,6 @@ crt/libarm64_libmingw32_a-mingw_custom.obj: crt/mingw_custom.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_custom.c' object='crt/libarm64_libmingw32_a-mingw_custom.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm64_libmingw32_a-mingw_custom.obj `if test -f 'crt/mingw_custom.c'; then $(CYGPATH_W) 'crt/mingw_custom.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_custom.c'; fi`
-
-crt/libarm64_libmingw32_a-mingw_helpers.o: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm64_libmingw32_a-mingw_helpers.o -MD -MP -MF crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Tpo -c -o crt/libarm64_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/libarm64_libmingw32_a-mingw_helpers.o' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm64_libmingw32_a-mingw_helpers.o `test -f 'crt/mingw_helpers.c' || echo '$(srcdir)/'`crt/mingw_helpers.c
-
-crt/libarm64_libmingw32_a-mingw_helpers.obj: crt/mingw_helpers.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm64_libmingw32_a-mingw_helpers.obj -MD -MP -MF crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Tpo -c -o crt/libarm64_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Tpo crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Po
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='crt/mingw_helpers.c' object='crt/libarm64_libmingw32_a-mingw_helpers.obj' libtool=no @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crt/libarm64_libmingw32_a-mingw_helpers.obj `if test -f 'crt/mingw_helpers.c'; then $(CYGPATH_W) 'crt/mingw_helpers.c'; else $(CYGPATH_W) '$(srcdir)/crt/mingw_helpers.c'; fi`
 
 crt/libarm64_libmingw32_a-pseudo-reloc.o: crt/pseudo-reloc.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarm64_libmingw32_a_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crt/libarm64_libmingw32_a-pseudo-reloc.o -MD -MP -MF crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc.Tpo -c -o crt/libarm64_libmingw32_a-pseudo-reloc.o `test -f 'crt/pseudo-reloc.c' || echo '$(srcdir)/'`crt/pseudo-reloc.c
@@ -103810,8 +103658,6 @@ distclean: distclean-recursive
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-tls_atexit.Po
@@ -103846,8 +103692,6 @@ distclean: distclean-recursive
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-tls_atexit.Po
@@ -103882,8 +103726,6 @@ distclean: distclean-recursive
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-tls_atexit.Po
@@ -103917,8 +103759,6 @@ distclean: distclean-recursive
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-tls_atexit.Po
@@ -108797,8 +108637,6 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/lib32_libmingw32_a-tls_atexit.Po
@@ -108833,8 +108671,6 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/lib64_libmingw32_a-tls_atexit.Po
@@ -108869,8 +108705,6 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/libarm32_libmingw32_a-tls_atexit.Po
@@ -108904,8 +108738,6 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-merr.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_custom.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_dll_ctors_dtors.Po
-	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-mingw_helpers.Po
-	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-natstart.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc-list.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-pseudo-reloc.Po
 	-rm -f crt/$(DEPDIR)/libarm64_libmingw32_a-tls_atexit.Po
