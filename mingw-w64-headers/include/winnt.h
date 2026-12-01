@@ -406,6 +406,12 @@ extern "C" {
   typedef SHORT *PSHORT;
   typedef LONG *PLONG;
 
+#ifndef _BOOLEAN_
+#define _BOOLEAN_
+  typedef BYTE BOOLEAN;
+#endif
+  typedef BOOLEAN *PBOOLEAN;
+
 #ifndef ___GROUP_AFFINITY_DEFINED
 #define ___GROUP_AFFINITY_DEFINED
 typedef struct _GROUP_AFFINITY {
@@ -582,6 +588,353 @@ typedef LONG RTL_REFERENCE_COUNT32, *PRTL_REFERENCE_COUNT32;
   extern "C" {
 #endif
 
+/* ReadNoFence */
+
+FORCEINLINE CHAR
+ReadNoFence8 (const volatile CHAR *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE SHORT
+ReadNoFence16 (const volatile SHORT *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE LONG
+ReadNoFence (const volatile LONG *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE LONG64
+ReadNoFence64 (const volatile LONG64 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+/* WriteNoFence */
+
+FORCEINLINE void
+WriteNoFence8 (volatile CHAR *ptr, CHAR value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteNoFence16 (volatile SHORT *ptr, SHORT value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteNoFence (volatile LONG *ptr, LONG value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteNoFence64 (volatile LONG64 *ptr, LONG64 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+/* ReadAcquire */
+
+FORCEINLINE CHAR
+ReadAcquire8 (const volatile CHAR *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE SHORT
+ReadAcquire16 (const volatile SHORT *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE LONG
+ReadAcquire (const volatile LONG *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE LONG64
+ReadAcquire64 (const volatile LONG64 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+/* WriteRelease */
+
+FORCEINLINE void
+WriteRelease8 (volatile CHAR *ptr, CHAR value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+FORCEINLINE void
+WriteRelease16 (volatile SHORT *ptr, SHORT value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+FORCEINLINE void
+WriteRelease (volatile LONG *ptr, LONG value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+FORCEINLINE void
+WriteRelease64 (volatile LONG64 *ptr, LONG64 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* Boolean */
+
+FORCEINLINE BOOLEAN
+ReadBooleanNoFence (const volatile BOOLEAN *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteBooleanNoFence (volatile BOOLEAN *ptr, BOOLEAN value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE BOOLEAN
+ReadBooleanAcquire (const volatile BOOLEAN *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WriteBooleanRelease (volatile BOOLEAN *ptr, BOOLEAN value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* UChar */
+
+FORCEINLINE BYTE
+ReadUCharNoFence (const volatile BYTE *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteUCharNoFence (volatile BYTE *ptr, BYTE value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE BYTE
+ReadUCharAcquire (const volatile BYTE *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WriteUCharRelease (volatile BYTE *ptr, BYTE value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* UShort */
+
+FORCEINLINE WORD
+ReadUShortNoFence (const volatile WORD *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteUShortNoFence (volatile WORD *ptr, WORD value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE WORD
+ReadUShortAcquire (const volatile WORD *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WriteUShortRelease (volatile WORD *ptr, WORD value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* Int32 */
+
+FORCEINLINE INT32
+ReadInt32NoFence (const volatile INT32 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteInt32NoFence (volatile INT32 *ptr, INT32 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE INT32
+ReadInt32Acquire (const volatile INT32 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WriteInt32Release (volatile INT32 *ptr, INT32 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* UInt32 */
+
+FORCEINLINE UINT32
+ReadUInt32NoFence (const volatile UINT32 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteUInt32NoFence (volatile UINT32 *ptr, UINT32 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE UINT32
+ReadUInt32Acquire (const volatile UINT32 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WriteUInt32Release (volatile UINT32 *ptr, UINT32 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* ULong */
+
+FORCEINLINE DWORD
+ReadULongNoFence (const volatile DWORD *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteULongNoFence (volatile DWORD *ptr, DWORD value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE DWORD
+ReadULongAcquire (const volatile DWORD *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WriteULongRelease (volatile DWORD *ptr, DWORD value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* ULong64 */
+
+FORCEINLINE DWORD64
+ReadULong64NoFence (const volatile DWORD64 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WriteULong64NoFence (volatile DWORD64 *ptr, DWORD64 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE DWORD64
+ReadULong64Acquire (const volatile DWORD64 *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WriteULong64Release (volatile DWORD64 *ptr, DWORD64 value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* Pointer */
+
+FORCEINLINE PVOID
+ReadPointerNoFence (const volatile PVOID *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE void
+WritePointerNoFence (volatile PVOID *ptr, PVOID value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELAXED);
+}
+
+FORCEINLINE PVOID
+ReadPointerAcquire (const volatile PVOID *ptr)
+{
+  return __atomic_load_n (ptr, __ATOMIC_ACQUIRE);
+}
+
+FORCEINLINE void
+WritePointerRelease (volatile PVOID *ptr, PVOID value)
+{
+  __atomic_store_n (ptr, value, __ATOMIC_RELEASE);
+}
+
+/* LongPtr */
+
+#ifdef _WIN64
+#define ReadLongPtrNoFence ReadNoFence64
+#define WriteLongPtrNoFence WriteNoFence64
+#define ReadLongPtrAcquire ReadAcquire64
+#define WriteLongPtrRelease WriteRelease64
+#else
+#define ReadLongPtrNoFence ReadNoFence
+#define WriteLongPtrNoFence WriteNoFence
+#define ReadLongPtrAcquire ReadAcquire
+#define WriteLongPtrRelease WriteRelease
+#endif
+
+/* ULongPtr */
+
+#ifdef _WIN64
+#define ReadULongPtrNoFence ReadULong64NoFence
+#define WriteULongPtrNoFence WriteULong64NoFence
+#define ReadULongPtrAcquire ReadULong64Acquire
+#define WriteULongPtrRelease WriteULong64Release
+#else
+#define ReadULongPtrNoFence ReadULongNoFence
+#define WriteULongPtrNoFence WriteULongNoFence
+#define ReadULongPtrAcquire ReadULongAcquire
+#define WriteULongPtrRelease WriteULongRelease
+#endif
+
+/* SizeT */
+
+#define ReadSizeTNoFence ReadULongPtrNoFence
+#define WriteSizeTNoFence WriteULongPtrNoFence
+#define ReadSizeTAcquire ReadULongPtrAcquire
+#define WriteSizeTRelease WriteULongPtrRelease
+
 #ifdef __x86_64
 
 #define RotateLeft8 _rotl8
@@ -625,12 +978,6 @@ typedef LONG RTL_REFERENCE_COUNT32, *PRTL_REFERENCE_COUNT32;
 #define UNICODE_NULL ((WCHAR)0)
 #define UNICODE_STRING_MAX_BYTES ((WORD) 65534)
 #define UNICODE_STRING_MAX_CHARS (32767)
-
-#ifndef _BOOLEAN_
-#define _BOOLEAN_
-  typedef BYTE BOOLEAN;
-#endif
-  typedef BOOLEAN *PBOOLEAN;
 
 #ifndef _LIST_ENTRY_DEFINED
 #define _LIST_ENTRY_DEFINED
