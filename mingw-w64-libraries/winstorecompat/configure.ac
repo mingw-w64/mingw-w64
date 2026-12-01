@@ -10,6 +10,7 @@ AM_INIT_AUTOMAKE([foreign subdir-objects])
 AM_MAINTAINER_MODE
 
 # Checks for programs.
+AC_NO_EXECUTABLES
 AC_PROG_CC
 AC_PROG_RANLIB
 AC_CHECK_TOOLS([AR], [ar], [:])
