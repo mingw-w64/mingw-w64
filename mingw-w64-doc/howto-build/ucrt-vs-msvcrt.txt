@@ -46,17 +46,17 @@ its introduction. It offers a more modern approach compared to msvcrt.dll and
 provides better standard compatibility out of the box, reducing overhead on the
 mingw-w64 side.
 
-Windows 10 and newer systems have UCRT automatically preinstalled.
+Windows 10 / Server 2016 and newer systems have UCRT automatically preinstalled.
 
 Windows Vista / Server 2008, Windows 7 / Server 2008 R2, Windows 8 / Server 2012
 and Windows 8.1 / Server 2012 R2 systems include UCRT libraries in KB2999226
 system update, which is available at website:
-https://support.microsoft.com/help/2999226
+https://support.microsoft.com/en-us/help/2999226
 
 For Windows XP and Windows Server 2003, the UCRT libraries are provided via
-a Visual Studio redistributable package. The latest compatible
-version for these systems is the Visual Studio 2019 16.7 redistributable
-package, it contains UCRT version 14.27.29114.0 and is available at:
+a Visual C++ redistributable package. The latest compatible version for these
+systems is the Visual C++ 2015-2019 Redistributable 14.27.29114.0 package from
+October 26, 2020; it contains UCRT version 10.0.10586.15 and is available at:
 32-bit: https://download.visualstudio.microsoft.com/download/pr/56f631e5-4252-4f28-8ecc-257c7bf412b8/D305BAA965C9CD1B44EBCD53635EE9ECC6D85B54210E2764C8836F4E9DEFA345/VC_redist.x86.exe
 64-bit: https://download.visualstudio.microsoft.com/download/pr/722d59e4-0671-477e-b9b1-b8da7d4bd60b/591CBE3A269AFBCC025681B968A29CD191DF3C6204712CBDC9BA1CB632BA6068/VC_redist.x64.exe
 
