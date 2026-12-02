@@ -173,7 +173,7 @@ _CRT_END_C_HEADER
 #    else
        /* Older GCC lacks __builtin_frame_address - pass NULL instead, which
         * makes it not unwind the stack but just jump to the target. */
-#      define setjmp(BUF) _setjmpex((BUF), NULL)
+#      define setjmp(BUF) _setjmp((BUF), NULL)
 #    endif
 #  else
 #    define setjmp(BUF) _setjmp((BUF), NULL)
