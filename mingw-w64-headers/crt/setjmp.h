@@ -160,21 +160,9 @@ _CRT_END_C_HEADER
 #  define setjmp(BUF) _setjmp3((BUF), 2, NULL /*UnwindFunc*/, -1 /*TryLevel*/)
 #elif defined(__x86_64__) && !defined(__arm64ec__) /* amd64 requires current frame pointer */
 #  if defined(_INC_SETJMPEX)
-#    if (__MINGW_GCC_VERSION >= 40702) || defined(__clang__)
-#      define setjmp(BUF) _setjmpex((BUF), __builtin_frame_address(0))
-#    else
-       /* Older GCC lacks __builtin_frame_address - pass NULL instead, which
-        * makes it not unwind the stack but just jump to the target. */
-#      define setjmp(BUF) _setjmpex((BUF), NULL)
-#    endif
+#    define setjmp(BUF) _setjmpex((BUF), __builtin_frame_address(0))
 #  elif defined(__SEH__) && !defined(__USE_MINGW_SETJMP_NON_SEH)
-#    if (__MINGW_GCC_VERSION >= 40702) || defined(__clang__)
-#      define setjmp(BUF) _setjmp((BUF), __builtin_frame_address(0))
-#    else
-       /* Older GCC lacks __builtin_frame_address - pass NULL instead, which
-        * makes it not unwind the stack but just jump to the target. */
-#      define setjmp(BUF) _setjmp((BUF), NULL)
-#    endif
+#    define setjmp(BUF) _setjmp((BUF), __builtin_frame_address(0))
 #  else
 #    define setjmp(BUF) _setjmp((BUF), NULL)
 #  endif
