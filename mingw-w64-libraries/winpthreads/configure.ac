@@ -352,8 +352,6 @@ AS_IF(
     # MSVC's -Wall enables _all_ warnings, which is too much
     [DEFAULT_WARNINGS='-W3'],
 dnl else
-    # Do not use mingw-w64 stdio functions
-    [CRT_DEFINES="$CRT_DEFINES -D__USE_MINGW_ANSI_STDIO=0"]
     [DEFAULT_WARNINGS='-Wall']
 )
 

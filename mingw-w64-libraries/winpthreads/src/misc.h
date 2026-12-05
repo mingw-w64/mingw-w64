@@ -23,6 +23,11 @@
 #ifndef WIN_PTHREADS_MISC_H
 #define WIN_PTHREADS_MISC_H
 
+/* winpthreads should avoid using mingw-w64's own stdio functions */
+/* Otherwise it'll depend on libgcc on 32-bit targets */
+#undef __USE_MINGW_ANSI_STDIO
+#define __USE_MINGW_ANSI_STDIO 0
+
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
