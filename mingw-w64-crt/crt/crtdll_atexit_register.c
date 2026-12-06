@@ -6,6 +6,7 @@
 
 #include <stdlib.h>
 #include <corecrt_startup.h>
+#include <internal.h>
 
 static _onexit_table_t atexit_table;
 
@@ -24,4 +25,4 @@ static int __cdecl __mingw_dll_atexit_table_func(int execute)
     return _initialize_onexit_table(&atexit_table);
 }
 
-int (__cdecl *const __mingw_dll_atexit_table_func_ptr)(int) = __mingw_dll_atexit_table_func;
+TENTATIVE_DEF __mingw_dll_atexit_table_func_t __mingw_dll_atexit_table_func_ptr = __mingw_dll_atexit_table_func;

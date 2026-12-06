@@ -29,15 +29,15 @@ extern _PVFV __xp_z[];
 
 
 /* TLS initialization hook.  */
-const PIMAGE_TLS_CALLBACK __dyn_tls_init_callback __attribute__((common)); /* tentative */
+TENTATIVE_DECL PIMAGE_TLS_CALLBACK __dyn_tls_init_callback;
 
-void (WINAPI *const __w64_mingwthr_callback_ptr)(HANDLE,DWORD,LPVOID) __attribute__((common)); /* tentative */
+TENTATIVE_DECL PIMAGE_TLS_CALLBACK __w64_mingwthr_callback_ptr;
 const int __w64_mingwthr_callback_caller_provider = 1; /* crtdll.c calls __w64_mingwthr_callback_ptr */
 
-WINBOOL (WINAPI *const __mingw_cxa_tls_callback_ptr)(HANDLE,DWORD,LPVOID) __attribute__((common)); /* tentative */
+TENTATIVE_DECL __mingw_cxa_tls_callback_t __mingw_cxa_tls_callback_ptr;
 const int __mingw_cxa_tls_callback_caller_provider = 1; /* crtdll.c calls __mingw_cxa_tls_callback_ptr */
 
-int (__cdecl *const __mingw_dll_atexit_table_func_ptr)(int) __attribute__((common)); /* tentative */
+TENTATIVE_DECL __mingw_dll_atexit_table_func_t __mingw_dll_atexit_table_func_ptr;
 
 static int __proc_attached = 0;
 
@@ -174,7 +174,7 @@ DllMainCRTStartup (HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved)
 }
 
 /* not available for DLL builds, must be non-tentative to not be overridden */
-void (__cdecl *const __mingw_register_thread_local_exe_atexit_callback_ptr)(void) = NULL;
+TENTATIVE_DEF _PVFV __mingw_register_thread_local_exe_atexit_callback_ptr = NULL;
 extern const uintptr_t __mingw_register_thread_local_exe_atexit_callback_provider __attribute__((alias("__mingw_register_thread_local_exe_atexit_callback_ptr")));
 
 const char __mingw_module_is_dll = 1;

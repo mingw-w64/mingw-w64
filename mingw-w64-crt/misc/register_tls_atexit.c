@@ -30,7 +30,7 @@ static void __cdecl set_atexit_callback(void)
 {
   atexit(run_callback);
 }
-void (__cdecl *__mingw_prepare_thread_local_exe_atexit_callback_ptr)(void) = set_atexit_callback;
+TENTATIVE_DEF _PVFV __mingw_prepare_thread_local_exe_atexit_callback_ptr = set_atexit_callback;
 
 void __cdecl _register_thread_local_exe_atexit_callback(_tls_callback_type cb)
 {

@@ -12,7 +12,7 @@
 #include <internal.h>
 
 const int __mingw_cxa_tls_callback_caller_provider = 1;
-extern WINBOOL (WINAPI *const __mingw_cxa_tls_callback_ptr)(HANDLE,DWORD,LPVOID);
+extern TENTATIVE_DEF __mingw_cxa_tls_callback_t __mingw_cxa_tls_callback_ptr;
 static void WINAPI callback(HANDLE handle, DWORD reason, LPVOID reserved) {
   if (!__mingw_cxa_tls_callback_ptr(handle, reason, reserved))
     _amsg_exit(16); /* _RT_THREAD - not enough space for thread data */

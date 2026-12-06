@@ -16,6 +16,7 @@
 #endif
 #include <windows.h>
 #include <stdlib.h>
+#include <internal.h>
 
 int ___w64_mingwthr_remove_key_dtor (DWORD key);
 int ___w64_mingwthr_add_key_dtor (DWORD key, void (*dtor)(void *));
@@ -166,7 +167,7 @@ __mingw_TLScallback (HANDLE __UNUSED_PARAM(hDllHandle),
       break;
     }
 }
-void (WINAPI *const __w64_mingwthr_callback_ptr)(HANDLE,DWORD,LPVOID) = __mingw_TLScallback;
+TENTATIVE_DEF PIMAGE_TLS_CALLBACK __w64_mingwthr_callback_ptr = __mingw_TLScallback;
 
 /* Force inclusion of code which calls __w64_mingwthr_callback_ptr */
 extern const int __w64_mingwthr_callback_caller_provider;

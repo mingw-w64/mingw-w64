@@ -4,10 +4,11 @@
  * No warranty is given; refer to the file DISCLAIMER.PD within this package.
  */
 
+#include <internal.h>
 #include <process.h>
 
-const _tls_callback_type __dyn_tls_dtor_callback __attribute__((common)); /* tentative */
-const _tls_callback_type __mingw_cxa_atexit_callback_ptr __attribute__((common)); /* tentative */
+TENTATIVE_DECL _tls_callback_type __dyn_tls_dtor_callback;
+TENTATIVE_DECL _tls_callback_type __mingw_cxa_atexit_callback_ptr;
 
 #if defined(__i386__)
 /* We need to make sure that we align the stack to 16 bytes for the sake of SSE */
@@ -26,5 +27,5 @@ static void __cdecl __mingw_register_thread_local_exe_atexit_callback(void)
   _register_thread_local_exe_atexit_callback(tls_exe_atexit_callback);
 }
 
-void (__cdecl *const __mingw_register_thread_local_exe_atexit_callback_ptr)(void) = __mingw_register_thread_local_exe_atexit_callback; /* override tentative */
+TENTATIVE_DEF _PVFV __mingw_register_thread_local_exe_atexit_callback_ptr = __mingw_register_thread_local_exe_atexit_callback;
 extern const uintptr_t __mingw_register_thread_local_exe_atexit_callback_provider __attribute__((alias("__mingw_register_thread_local_exe_atexit_callback_ptr"))); /* nontentative alias */

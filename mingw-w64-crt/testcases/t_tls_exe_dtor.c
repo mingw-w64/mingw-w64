@@ -1,4 +1,6 @@
 #include <assert.h>
+#include <corecrt_startup.h>
+#include "../include/internal.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,7 +19,7 @@ extern int __cdecl __tlregdtor(void (__cdecl*func)(void));
  * mingw-w64 internal symbol only for EXE applications. It is non-NULL if the
  * EXE application is using __tlregdtor.
  */
-void (__cdecl *const __mingw_register_thread_local_exe_atexit_callback_ptr)(void) __attribute__((common)); /* tentative */
+TENTATIVE_DECL _PVFV __mingw_register_thread_local_exe_atexit_callback_ptr;
 
 static int thread_dtor_counter = 0;
 static int process_dtor_counter = 0;

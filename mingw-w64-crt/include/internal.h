@@ -37,6 +37,21 @@ extern "C" {
 
   typedef LONG NTSTATUS;
 
+/* TENTATIVE_DECL: consumer, define a tentative symbol
+ * TENTATIVE_DEF: provider, define a non-tentative symbol that overrides tentative symbols
+ * GCC with -fno-semantic-interposition -O2 will ignore attribute common if symbol is const
+ * See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129336 */
+#ifdef __clang__
+#define TENTATIVE_DECL const __attribute__((common))
+#define TENTATIVE_DEF const
+#else
+#define TENTATIVE_DECL __attribute__((common))
+#define TENTATIVE_DEF
+#endif
+
+typedef WINBOOL (WINAPI *__mingw_cxa_tls_callback_t)(HANDLE, DWORD, LPVOID);
+typedef int (__cdecl *__mingw_dll_atexit_table_func_t)(int);
+
 #if defined(__SSE__)
 # define __mingw_has_sse()  1
 #elif defined(__i386__)

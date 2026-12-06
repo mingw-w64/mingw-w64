@@ -16,6 +16,7 @@
 #include <process.h>
 #include <corecrt_startup.h>
 #include <thread_local.h>
+#include <internal.h>
 
 #define FUNCS_PER_NODE 30
 
@@ -98,7 +99,7 @@ __dyn_tls_dtor (HANDLE hDllHandle __attribute__((unused)), DWORD dwReason, LPVOI
     }
 }
 
-const _tls_callback_type __dyn_tls_dtor_callback = __dyn_tls_dtor;
+TENTATIVE_DEF _tls_callback_type __dyn_tls_dtor_callback = __dyn_tls_dtor;
 static _CRTALLOC(".CRT$XLD") const PIMAGE_TLS_CALLBACK __xl_d = __dyn_tls_dtor;
 
 /* Force inclusion of code which registers __dyn_tls_dtor_callback for EXE builds */

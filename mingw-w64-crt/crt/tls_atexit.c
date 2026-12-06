@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <corecrt_startup.h>
 #include <process.h>
+#include <internal.h>
 
 
 typedef void (__thiscall * dtor_fn)(void*);
@@ -135,7 +136,7 @@ static void WINAPI tls_atexit_callback(HANDLE __UNUSED_PARAM(hDllHandle), DWORD 
     }
   }
 }
-const _tls_callback_type __mingw_cxa_atexit_callback_ptr = tls_atexit_callback;
+TENTATIVE_DEF _tls_callback_type __mingw_cxa_atexit_callback_ptr = tls_atexit_callback;
 
 /* Force inclusion of code which registers __mingw_cxa_atexit_callback_ptr for EXE builds */
 extern const uintptr_t __mingw_register_thread_local_exe_atexit_callback_provider;
@@ -203,7 +204,7 @@ static WINBOOL WINAPI tls_callback(HANDLE hDllHandle, DWORD dwReason, LPVOID __U
   }
   return TRUE;
 }
-WINBOOL (WINAPI *const __mingw_cxa_tls_callback_ptr)(HANDLE,DWORD,LPVOID) = tls_callback;
+TENTATIVE_DEF __mingw_cxa_tls_callback_t __mingw_cxa_tls_callback_ptr = tls_callback;
 
 /* Force inclusion of code which calls __mingw_cxa_tls_callback_ptr */
 extern const int __mingw_cxa_tls_callback_caller_provider;

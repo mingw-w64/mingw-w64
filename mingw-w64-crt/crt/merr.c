@@ -4,9 +4,10 @@
  * No warranty is given; refer to the file DISCLAIMER.PD within this package.
  */
 
+#include <internal.h>
 #include <math.h>
 
-const int __defaultmatherr = 1; /* non-tentative */
+TENTATIVE_DEF int __defaultmatherr = 1;
 
 int __cdecl _matherr(struct _exception *pexcept __attribute__((unused)))
 {
