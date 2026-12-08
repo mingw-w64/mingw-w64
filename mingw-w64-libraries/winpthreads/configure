@@ -809,6 +809,7 @@ with_gnu_ld
 with_sysroot
 enable_libtool_lock
 with_winnt
+enable_win9x
 '
       ac_precious_vars='build_alias
 host_alias
@@ -1472,6 +1473,7 @@ Optional Features:
                           shared library versioning (aka "SONAME") variant to
                           provide on AIX, [default=aix].
   --disable-libtool-lock  avoid locking (might break parallel builds)
+  --enable-win9x          Enable Win9x support (default=auto)
 
 Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
@@ -14617,13 +14619,85 @@ esac
 fi
 
 
+# Check whether --enable-win9x was given.
+if test ${enable_win9x+y}
+then :
+  enableval=$enable_win9x;   case $enableval in #(
+  yes | no | auto) :
+    : ;; #(
+  *) :
+            as_fn_error $? "Invalid value '$enableval' passed to --enable-win9x option" "$LINENO" 5
+   ;;
+esac
+else case e in #(
+  e)   enable_win9x=auto
+ ;;
+esac
+fi
+
+
+if test $enable_win9x = auto
+then :
+  if test $winpthreads_host = x86
+then :
+  case $with_winnt in #(
+  winxp | win2000 | nt4.0 | nt3.51 | nt3.5 | nt3.1) :
+    enable_win9x=yes ;; #(
+  *) :
+                  enable_win9x=no
+         ;;
+esac
+else case e in #(
+  e)         enable_win9x=no
+     ;;
+esac
+fi
+
+fi
+
 # Major and minor subsystem versions corresponding to --with-winnt option
+#
+# When --enable-win9x is also enabled, we must ensure that set subsystem
+# version is compatible with Win9x systems:
+#
+# Windows 95: 4.0
+# Windows 98: 4.10
+# Windows ME: 4.10
+
+# NOTE: real version of Windows Me is 4.90, however this value cannot be set
+#   as subsystem version; WinME cannot load binaries with subsystem version
+#   set to values higher than 4.10.
+#
+# So, with --enable-win9x, the logic for choosing subsystem version is
+# MIN($with_winnt, 4.0).
 subsystem_major=
 subsystem_minor=
 
 # `WINPTHREADS_WINNT_*` value corresponding to --with-winnt option;
 # see misc.h for valid values
 winpthreads_winnt=
+
+# Value to define `WINPTHREADS_WIN9X` to
+winpthreads_win9x=0
+
+if test $enable_win9x = yes
+then :
+  # Win9x only supports x86
+    if test $winpthreads_host != x86
+then :
+  as_fn_error $? "Option --enable-win9x is only supported for i?86 hosts" "$LINENO" 5
+
+fi
+    case $with_winnt in #(
+  winxp | win2000 | nt4.0 | nt3.51 | nt3.5 | nt3.1) :
+    : ;; #(
+  *) :
+              as_fn_error $? "Option --enable-win9x can only be used when --with-winnt is set to one of: nt3.1, nt3.5, nt3.51, nt4.0, win2000 or winxp" "$LINENO" 5
+     ;;
+esac
+    winpthreads_win9x=1
+
+fi
 
 case $with_winnt in #(
   win10) :
@@ -14693,8 +14767,16 @@ esac ;; #(
   winxp) :
     case $winpthreads_host in #(
   x86) :
-    subsystem_major=5
-            subsystem_minor=1
+    if test $enable_win9x = yes
+then :
+  subsystem_major=4
+                subsystem_minor=0
+else case e in #(
+  e)                 subsystem_major=5
+                subsystem_minor=1
+             ;;
+esac
+fi
             winpthreads_winnt=WINPTHREADS_WINNT_XP ;; #(
   x64) :
     subsystem_major=5
@@ -14707,8 +14789,16 @@ esac ;; #(
   win2000) :
     if test $winpthreads_host = x86
 then :
-  subsystem_major=5
-          subsystem_minor=0
+  if test $enable_win9x = yes
+then :
+  subsystem_major=4
+              subsystem_minor=0
+else case e in #(
+  e)               subsystem_major=5
+              subsystem_minor=0
+           ;;
+esac
+fi
           winpthreads_winnt=WINPTHREADS_WINNT_2000
 else case e in #(
   e)           as_fn_error $? "Windows 2000 does not support running '$host_cpu' binaries" "$LINENO" 5
@@ -14766,6 +14856,10 @@ esac
 
 
 printf "%s\n" "#define WINPTHREADS_WINNT $winpthreads_winnt" >>confdefs.h
+
+
+
+printf "%s\n" "#define WINPTHREADS_WIN9X $winpthreads_win9x" >>confdefs.h
 
 
 CRT_DEFINES=

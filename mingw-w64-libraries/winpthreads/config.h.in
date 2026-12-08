@@ -62,6 +62,9 @@
 /* Version number of package */
 #undef VERSION
 
+/* Whether to enable code for Win9x support */
+#undef WINPTHREADS_WIN9X
+
 /* Minimal Windows NT version to be supported by the library */
 #undef WINPTHREADS_WINNT
 
