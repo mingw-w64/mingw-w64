@@ -218,8 +218,9 @@ am__EXEEXT_6 = t__fstat_all$(EXEEXT) t__stat_all$(EXEEXT) \
 	t__sys_errlist$(EXEEXT) t_aligned_alloc$(EXEEXT) \
 	t_ansi_io$(EXEEXT) t_assert$(EXEEXT) t_btowc$(EXEEXT) \
 	t_char16_t$(EXEEXT) t_cpp_dtor_atexit_order$(EXEEXT) \
-	t_ctype$(EXEEXT) t_excpt_gcc_cpp$(EXEEXT) \
-	t_excpt_int_divzero$(EXEEXT) t_excpt_int_divzero_thrd$(EXEEXT) \
+	t_crtxp_callback_order$(EXEEXT) t_ctype$(EXEEXT) \
+	t_excpt_gcc_cpp$(EXEEXT) t_excpt_int_divzero$(EXEEXT) \
+	t_excpt_int_divzero_thrd$(EXEEXT) \
 	t_excpt_int_overflow$(EXEEXT) \
 	t_excpt_int_overflow_thrd$(EXEEXT) t_exp_denormal$(EXEEXT) \
 	t_expm1$(EXEEXT) t_fctptr$(EXEEXT) t_fesetenv$(EXEEXT) \
@@ -562,6 +563,10 @@ t_cpp_dtor_atexit_order_LDADD = $(LDADD)
 t_cpp_dtor_atexit_order_DEPENDENCIES = $(builddir)/libtest.a
 t_cpp_dtor_atexit_order_LINK = $(CXXLD) $(AM_CXXFLAGS) $(CXXFLAGS) \
 	$(t_cpp_dtor_atexit_order_LDFLAGS) $(LDFLAGS) -o $@
+t_crtxp_callback_order_SOURCES = t_crtxp_callback_order.c
+t_crtxp_callback_order_OBJECTS = t_crtxp_callback_order.$(OBJEXT)
+t_crtxp_callback_order_LDADD = $(LDADD)
+t_crtxp_callback_order_DEPENDENCIES = $(builddir)/libtest.a
 t_ctype_SOURCES = t_ctype.c
 t_ctype_OBJECTS = t_ctype.$(OBJEXT)
 t_ctype_LDADD = $(LDADD)
@@ -1437,7 +1442,8 @@ am__depfiles_remade = ./$(DEPDIR)/libtest.Po \
 	./$(DEPDIR)/t_aligned_alloc.Po ./$(DEPDIR)/t_ansi_io.Po \
 	./$(DEPDIR)/t_assert.Po ./$(DEPDIR)/t_btowc.Po \
 	./$(DEPDIR)/t_char16_t.Po \
-	./$(DEPDIR)/t_cpp_dtor_atexit_order.Po ./$(DEPDIR)/t_ctype.Po \
+	./$(DEPDIR)/t_cpp_dtor_atexit_order.Po \
+	./$(DEPDIR)/t_crtxp_callback_order.Po ./$(DEPDIR)/t_ctype.Po \
 	./$(DEPDIR)/t_excpt_gcc_cpp.Po \
 	./$(DEPDIR)/t_excpt_int_divzero.Po \
 	./$(DEPDIR)/t_excpt_int_divzero_thrd.Po \
@@ -1718,15 +1724,16 @@ SOURCES = $(libtest_a_SOURCES) $(tests32_libnewcomplextests_a_SOURCES) \
 	$(tests64_libnewcomplextestsld_a_SOURCES) t__fstat_all.c \
 	t__stat_all.c t__sys_errlist.c t__wstat_all.c \
 	t_aligned_alloc.c t_ansi_io.c t_assert.c t_btowc.c \
-	t_char16_t.c $(t_cpp_dtor_atexit_order_SOURCES) t_ctype.c \
-	t_excpt_gcc_cpp.c t_excpt_int_divzero.c \
-	t_excpt_int_divzero_thrd.c t_excpt_int_overflow.c \
-	t_excpt_int_overflow_thrd.c t_exp_denormal.c t_expm1.c \
-	t_fctptr.c t_fesetenv.c t_fesetenv_fp10.c t_fesetenv_fp4.c \
-	t_fesetenv_fp8.c t_findfirst.c t_float.c t_fmod.c t_format_Z.c \
-	t_format_Z0.c t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c \
-	t_fseeko64.c t_fstat.c t_fstat_f64.c t_fstat_t64.c \
-	t_fstat_t64_f64.c t_global_ctors.c t_imagebase.c t_intrin.c \
+	t_char16_t.c $(t_cpp_dtor_atexit_order_SOURCES) \
+	t_crtxp_callback_order.c t_ctype.c t_excpt_gcc_cpp.c \
+	t_excpt_int_divzero.c t_excpt_int_divzero_thrd.c \
+	t_excpt_int_overflow.c t_excpt_int_overflow_thrd.c \
+	t_exp_denormal.c t_expm1.c t_fctptr.c t_fesetenv.c \
+	t_fesetenv_fp10.c t_fesetenv_fp4.c t_fesetenv_fp8.c \
+	t_findfirst.c t_float.c t_fmod.c t_format_Z.c t_format_Z0.c \
+	t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c t_fseeko64.c \
+	t_fstat.c t_fstat_f64.c t_fstat_t64.c t_fstat_t64_f64.c \
+	t_global_ctors.c t_imagebase.c t_intrin.c \
 	$(t_intrin_cpp_SOURCES) t_intrinc.c $(t_iostream_SOURCES) \
 	$(t_isfine_SOURCES) t_iswctype.c t_ivma.c t_lfs.c \
 	t_longjmp_nounwind.c t_longjmp_unwind.c t_lseeki64.c t_main.c \
@@ -1782,15 +1789,16 @@ DIST_SOURCES = $(libtest_a_SOURCES) \
 	$(am__tests64_libnewcomplextestsld_a_SOURCES_DIST) \
 	t__fstat_all.c t__stat_all.c t__sys_errlist.c t__wstat_all.c \
 	t_aligned_alloc.c t_ansi_io.c t_assert.c t_btowc.c \
-	t_char16_t.c $(t_cpp_dtor_atexit_order_SOURCES) t_ctype.c \
-	t_excpt_gcc_cpp.c t_excpt_int_divzero.c \
-	t_excpt_int_divzero_thrd.c t_excpt_int_overflow.c \
-	t_excpt_int_overflow_thrd.c t_exp_denormal.c t_expm1.c \
-	t_fctptr.c t_fesetenv.c t_fesetenv_fp10.c t_fesetenv_fp4.c \
-	t_fesetenv_fp8.c t_findfirst.c t_float.c t_fmod.c t_format_Z.c \
-	t_format_Z0.c t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c \
-	t_fseeko64.c t_fstat.c t_fstat_f64.c t_fstat_t64.c \
-	t_fstat_t64_f64.c t_global_ctors.c t_imagebase.c t_intrin.c \
+	t_char16_t.c $(t_cpp_dtor_atexit_order_SOURCES) \
+	t_crtxp_callback_order.c t_ctype.c t_excpt_gcc_cpp.c \
+	t_excpt_int_divzero.c t_excpt_int_divzero_thrd.c \
+	t_excpt_int_overflow.c t_excpt_int_overflow_thrd.c \
+	t_exp_denormal.c t_expm1.c t_fctptr.c t_fesetenv.c \
+	t_fesetenv_fp10.c t_fesetenv_fp4.c t_fesetenv_fp8.c \
+	t_findfirst.c t_float.c t_fmod.c t_format_Z.c t_format_Z0.c \
+	t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c t_fseeko64.c \
+	t_fstat.c t_fstat_f64.c t_fstat_t64.c t_fstat_t64_f64.c \
+	t_global_ctors.c t_imagebase.c t_intrin.c \
 	$(t_intrin_cpp_SOURCES) t_intrinc.c $(t_iostream_SOURCES) \
 	$(t_isfine_SOURCES) t_iswctype.c t_ivma.c t_lfs.c \
 	t_longjmp_nounwind.c t_longjmp_unwind.c t_lseeki64.c t_main.c \
@@ -2246,8 +2254,8 @@ testcase_compile_only = t_intrin t_intrin_cpp t_scrnsave t_winmain \
 # An exception is when variants of the same test are grouped together.
 testcase_progs = t__fstat_all t__stat_all t__sys_errlist \
 	t_aligned_alloc t_ansi_io t_assert t_btowc t_char16_t \
-	t_cpp_dtor_atexit_order t_ctype t_excpt_gcc_cpp \
-	t_excpt_int_divzero t_excpt_int_divzero_thrd \
+	t_cpp_dtor_atexit_order t_crtxp_callback_order t_ctype \
+	t_excpt_gcc_cpp t_excpt_int_divzero t_excpt_int_divzero_thrd \
 	t_excpt_int_overflow t_excpt_int_overflow_thrd t_exp_denormal \
 	t_expm1 t_fctptr t_fesetenv t_findfirst t_float t_fmod \
 	t_format_Z t_format_Z0 t_format_Z1 t_fseeki64 \
@@ -2639,6 +2647,7 @@ EXTRA_DIST = \
   t_swprintf_tmpl.h
 
 CLEANFILES = \
+  libcrtxp.dll \
   libglbctors.dll \
   libnoatexit.dll \
   libnontls.dll \
@@ -3048,6 +3057,10 @@ t_char16_t$(EXEEXT): $(t_char16_t_OBJECTS) $(t_char16_t_DEPENDENCIES) $(EXTRA_t_
 t_cpp_dtor_atexit_order$(EXEEXT): $(t_cpp_dtor_atexit_order_OBJECTS) $(t_cpp_dtor_atexit_order_DEPENDENCIES) $(EXTRA_t_cpp_dtor_atexit_order_DEPENDENCIES) 
 	@rm -f t_cpp_dtor_atexit_order$(EXEEXT)
 	$(AM_V_CXXLD)$(t_cpp_dtor_atexit_order_LINK) $(t_cpp_dtor_atexit_order_OBJECTS) $(t_cpp_dtor_atexit_order_LDADD) $(LIBS)
+
+t_crtxp_callback_order$(EXEEXT): $(t_crtxp_callback_order_OBJECTS) $(t_crtxp_callback_order_DEPENDENCIES) $(EXTRA_t_crtxp_callback_order_DEPENDENCIES) 
+	@rm -f t_crtxp_callback_order$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_crtxp_callback_order_OBJECTS) $(t_crtxp_callback_order_LDADD) $(LIBS)
 
 t_ctype$(EXEEXT): $(t_ctype_OBJECTS) $(t_ctype_DEPENDENCIES) $(EXTRA_t_ctype_DEPENDENCIES) 
 	@rm -f t_ctype$(EXEEXT)
@@ -3799,6 +3812,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_btowc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_char16_t.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_cpp_dtor_atexit_order.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_crtxp_callback_order.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_ctype.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_excpt_gcc_cpp.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_excpt_int_divzero.Po@am__quote@ # am--include-marker
@@ -6963,6 +6977,13 @@ t_cpp_dtor_atexit_order.log: t_cpp_dtor_atexit_order$(EXEEXT)
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
 	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_crtxp_callback_order.log: t_crtxp_callback_order$(EXEEXT)
+	@p='t_crtxp_callback_order$(EXEEXT)'; \
+	b='t_crtxp_callback_order'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
 t_ctype.log: t_ctype$(EXEEXT)
 	@p='t_ctype$(EXEEXT)'; \
 	b='t_ctype'; \
@@ -8170,6 +8191,7 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/t_btowc.Po
 	-rm -f ./$(DEPDIR)/t_char16_t.Po
 	-rm -f ./$(DEPDIR)/t_cpp_dtor_atexit_order.Po
+	-rm -f ./$(DEPDIR)/t_crtxp_callback_order.Po
 	-rm -f ./$(DEPDIR)/t_ctype.Po
 	-rm -f ./$(DEPDIR)/t_excpt_gcc_cpp.Po
 	-rm -f ./$(DEPDIR)/t_excpt_int_divzero.Po
@@ -8519,6 +8541,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/t_btowc.Po
 	-rm -f ./$(DEPDIR)/t_char16_t.Po
 	-rm -f ./$(DEPDIR)/t_cpp_dtor_atexit_order.Po
+	-rm -f ./$(DEPDIR)/t_crtxp_callback_order.Po
 	-rm -f ./$(DEPDIR)/t_ctype.Po
 	-rm -f ./$(DEPDIR)/t_excpt_gcc_cpp.Po
 	-rm -f ./$(DEPDIR)/t_excpt_int_divzero.Po
@@ -8847,6 +8870,11 @@ uninstall-am:
 
 .PRECIOUS: Makefile
 
+
+# Used by t_crtxp_callback_order
+libcrtxp.dll: libcrtxp.o
+	$(LINK) -shared -o $@ $^
+t_crtxp_callback_order.exe: libcrtxp.dll
 
 # Used by t_safe_flush
 libprocdetach.dll: libprocdetach.o
