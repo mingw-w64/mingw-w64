@@ -32,6 +32,20 @@
 #include "config.h"
 #endif
 
+#ifdef _WIN32_WINNT
+#undef _WIN32_WINNT
+#endif
+
+/**
+ * We want `_WIN32_WINNT` to be always defined to the latest supported value.
+ *
+ * Instead of using `_WIN32_WINNT` for conditional compilation, we use more
+ * complex mechanism which involves runtime check. As the result, we need
+ * to be able to reference all types and constants which otherwise might be
+ * omitted from Windows headers during preprocessing.
+ */
+#define _WIN32_WINNT 0x0A00
+
 /* Public headers */
 #include <pthread.h>
 #include <pthread_compat.h>
