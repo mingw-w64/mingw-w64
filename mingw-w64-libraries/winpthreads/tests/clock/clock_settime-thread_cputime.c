@@ -45,6 +45,10 @@ int main(void)
   errno = 0;
   error_code = clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts1);
   assert(error_code == 0 || (error_code = errno) == ENOTSUP);
+  if (error_code != 0) {
+    ts1.tv_sec  = 0;
+    ts1.tv_nsec = 0;
+  }
   errno = 0;
   result = clock_settime(CLOCK_THREAD_CPUTIME_ID, &ts1);
   assert(result != 0 && (result = errno) == ENOTSUP);
