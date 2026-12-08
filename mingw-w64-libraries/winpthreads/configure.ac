@@ -58,6 +58,25 @@ dnl else
 )
 AC_MSG_RESULT([$msvc])
 
+AS_IF(
+  [test $msvc = yes],
+    [AC_COMPILE_IFELSE(
+      [AC_LANG_SOURCE(
+        [
+#ifndef _DLL
+building against static CRT
+#endif
+        ])
+      ],
+dnl then
+      [crt_type=shared],
+dnl else
+      [crt_type=static]
+    )],
+dnl else
+    [crt_type=shared]
+)
+
 AC_SUBST([RCFLAGS])
 AM_CONDITIONAL([MSVC], [test x$msvc = xyes])
 
@@ -67,6 +86,25 @@ AM_CONDITIONAL([MSVC], [test x$msvc = xyes])
 # Libtool
 LT_INIT([win32-dll])
 LT_LANG([Windows Resource])
+
+# Unlike mingw-w64, MSVC support linking against static CRT (/MT and /MTd
+# switches); by default, MSVC behaves as if /MT switch is used.
+#
+# Users might forget to add /MD or /MDd switches to CFLAGS and CXXFLAGS when
+# configuring with MSVC-like compilers; since /MT is the default, this will
+# build working DLL, but its internal state (e.g. `errno`) will not be shared
+# with the rest of the process, likely resulting in unexpected behavior.
+#
+# For this reason, we explicitly reject such configuraion, as it is almost
+# never intended.
+AS_IF(
+  [test $crt_type = static][ && ][test $enable_shared = yes],
+    [AC_MSG_WARN([Option --enable-shared is in effect but you are trying to build winpthreads])]
+    [AC_MSG_WARN([against static CRT. If you are configuring with MSVC-like compiler, you])]
+    [AC_MSG_WARN([probably forgot to add -MD switch to CFLAGS and CXXFLAGS. If you intend to])]
+    [AC_MSG_WARN([build winpthreads against static CRT, please use --disable-shared explicitly.])]
+    [AC_MSG_ERROR([Building winpthreads as a DLL against static CRT is not supported.])]
+)
 
 AC_ARG_WITH(
   [winnt],
