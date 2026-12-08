@@ -14884,9 +14884,7 @@ then :
     # MSVC's -Wall enables _all_ warnings, which is too much
     DEFAULT_WARNINGS='-W3'
 else case e in #(
-  e)     # Do not use mingw-w64 stdio functions
-    CRT_DEFINES="$CRT_DEFINES -D__USE_MINGW_ANSI_STDIO=0"
-    DEFAULT_WARNINGS='-Wall'
+  e)     DEFAULT_WARNINGS='-Wall'
  ;;
 esac
 fi
