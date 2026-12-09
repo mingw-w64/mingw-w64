@@ -5020,6 +5020,32 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $msvc" >&5
 printf "%s\n" "$msvc" >&6; }
 
+if test $msvc = yes
+then :
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#ifndef _DLL
+building against static CRT
+#endif
+
+
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+        crt_type=shared
+else case e in #(
+  e)       crt_type=static
+     ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+else case e in #(
+  e)     crt_type=shared
+ ;;
+esac
+fi
+
 
  if test x$msvc = xyes; then
   MSVC_TRUE=
@@ -14581,6 +14607,30 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
 CC=$lt_save_CC
 CFLAGS=$lt_save_CFLAGS
 
+
+# Unlike mingw-w64, MSVC support linking against static CRT (/MT and /MTd
+# switches); by default, MSVC behaves as if /MT switch is used.
+#
+# Users might forget to add /MD or /MDd switches to CFLAGS and CXXFLAGS when
+# configuring with MSVC-like compilers; since /MT is the default, this will
+# build working DLL, but its internal state (e.g. `errno`) will not be shared
+# with the rest of the process, likely resulting in unexpected behavior.
+#
+# For this reason, we explicitly reject such configuraion, as it is almost
+# never intended.
+if test $crt_type = static && test $enable_shared = yes
+then :
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Option --enable-shared is in effect but you are trying to build winpthreads" >&5
+printf "%s\n" "$as_me: WARNING: Option --enable-shared is in effect but you are trying to build winpthreads" >&2;}
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: against static CRT. If you are configuring with MSVC-like compiler, you" >&5
+printf "%s\n" "$as_me: WARNING: against static CRT. If you are configuring with MSVC-like compiler, you" >&2;}
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: probably forgot to add -MD switch to CFLAGS and CXXFLAGS. If you intend to" >&5
+printf "%s\n" "$as_me: WARNING: probably forgot to add -MD switch to CFLAGS and CXXFLAGS. If you intend to" >&2;}
+    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: build winpthreads against static CRT, please use --disable-shared explicitly." >&5
+printf "%s\n" "$as_me: WARNING: build winpthreads against static CRT, please use --disable-shared explicitly." >&2;}
+    as_fn_error $? "Building winpthreads as a DLL against static CRT is not supported." "$LINENO" 5
+
+fi
 
 
 # Check whether --with-winnt was given.
