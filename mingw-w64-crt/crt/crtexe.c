@@ -187,7 +187,7 @@ __tmainCRTStartup (void)
 	 * atexit handler is called as the last one.
 	 */
 	if (atexit (last_atexit_handler) != 0)
-	  _amsg_exit (26); /* _RT_STDIOINIT */
+	  _amsg_exit (24); /* _RT_ONEXIT */
 
 	_pei386_runtime_relocator ();
 	_set_invalid_parameter_handler (__mingw_invalidParameterHandler);
