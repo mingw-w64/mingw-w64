@@ -2603,7 +2603,7 @@ __pformat (int flags, void *dest, int max, const APICHAR *fmt, va_list argv)
     #ifdef __BUILD_WIDEAPI
               if( s && s->Buffer && len != s->Length )
               {
-                if( !(stream.flags & PFORMAT_TO_FILE) )
+                if( !(stream.flags & PFORMAT_TO_FILE) && stream.dest )
                 {
                   /*
                    * Put nul char to the output queue. __pformat is always
