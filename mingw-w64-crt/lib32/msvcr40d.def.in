@@ -1217,7 +1217,7 @@ _ismbslead
 _ismbstrail
 _isnan
 _itoa
-_itow
+; _itow; replaced by emu, CRT version triggers segfault when its radix argument is 2
 _j0
 _j1
 _jn

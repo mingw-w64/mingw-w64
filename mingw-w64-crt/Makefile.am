@@ -657,6 +657,7 @@ src_msvcrt32=\
   stdio/_wfindnext64i32.c \
   stdio/_wstat64.c \
   stdio/_wstat64i32.c \
+  stdlib/_itow.c \
   string/msvcr80pre_wcstok.c
 
 # Files included in libmsvcrt-os.a (for msvcrt.dll) on x86_64
@@ -946,7 +947,6 @@ src_pre_msvcrt20=\
   stdio/fgetws.c \
   stdio/fputws.c \
   stdio/iob_func.c \
-  stdlib/_itow.c \
   stdlib/_ltow.c \
   stdlib/_ultow.c
 
@@ -1011,7 +1011,8 @@ src_pre_msvcr70=\
   stdio/_wstat64.c
 
 src_pre_msvcr71=\
-  misc/_set_purecall_handler.c
+  misc/_set_purecall_handler.c \
+  stdlib/_itow.c
 
 src_pre_msvcr80=\
   ctype/__iswcsym.c \

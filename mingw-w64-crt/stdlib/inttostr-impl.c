@@ -21,6 +21,8 @@
  * - crtdll.dll on Windows NT 3.1/3.5 and Win9x
  * - msvcrt10.dll
  *
+ * Additionally, pre-msvcr71 `_itow` crashes when its `radix` argument is 2.
+ *
  * Before including this file, the following macros must be defined:
  *
  * - INTTOSTR_IMPL_FUNCNAME: function to define, e.g. `_itow`
