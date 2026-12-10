@@ -585,6 +585,8 @@ __MINGW_EXTENSION _CRTIMP errno_t __cdecl _ui64toa_s (unsigned __int64, char *, 
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _itoa_s, int, _Value, char, _Dest, int, _Radix)
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ltoa_s, long, _Value, char, _Dest, int, _Radix)
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ultoa_s, unsigned long, _Value, char, _Dest, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _i64toa_s, __int64, _Value, char, _Dest, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ui64toa_s, unsigned __int64, _Value, char, _Dest, int, _Radix)
 #endif
 
 #ifndef NO_OLDNAMES
