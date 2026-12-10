@@ -134,12 +134,9 @@ _CRT_BEGIN_C_HEADER
 #define _MAX_U64TOSTR_BASE10_COUNT (21)
 #define _MAX_U64TOSTR_BASE16_COUNT (17)
 
-/* These are available since msvcrt20.dll */
-#if __MSVCRT_VERSION__ >= 0x0200
 _CRTIMP wchar_t *__cdecl _itow (int, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP wchar_t *__cdecl _ltow (long, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP wchar_t *__cdecl _ultow (unsigned long, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-#endif
 
 /* These are available since msvcrt.dll */
 #if __MSVCRT_VERSION__ >= 0x0600

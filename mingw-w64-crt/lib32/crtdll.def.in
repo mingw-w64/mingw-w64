@@ -616,9 +616,9 @@ _wtoi
 _wtol
 
 ; This is list of symbols added in Win32s 1.30, available since Windows NT 3.51, but not available in Win9x
-_itow
-_ltow
-_ultow
+; _itow; provided by emu
+; _ltow; provided by emu
+; _ultow; provided by emu
 
 ; This is list of symbols available in all WinNT and Win9x versions, but not available in Win32s
 __argc_dll DATA

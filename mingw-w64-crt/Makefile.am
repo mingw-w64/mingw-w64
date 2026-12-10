@@ -945,7 +945,10 @@ src_pre_msvcrt20=\
   stdio/_wstat32.c \
   stdio/fgetws.c \
   stdio/fputws.c \
-  stdio/iob_func.c
+  stdio/iob_func.c \
+  stdlib/_itow.c \
+  stdlib/_ltow.c \
+  stdlib/_ultow.c
 
 src_pre_msvcrt40=\
   misc/__dstbias.c \
@@ -4669,7 +4672,8 @@ EXTRA_DIST += \
   profile/gcrt0.c \
   profile/COPYING \
   profile/CYGWIN_LICENSE \
-  stdio/scanf2-argcount-template.c
+  stdio/scanf2-argcount-template.c \
+  stdlib/inttostr-impl.c
 
 DISTCHECK_CONFIGURE_FLAGS = --host=$(host_triplet) $(withsys)
 
