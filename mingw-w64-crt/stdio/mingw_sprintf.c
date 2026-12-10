@@ -45,14 +45,13 @@
 #include "mingw_pformat.h"
 
 int __cdecl __sprintf (APICHAR *, const APICHAR *, ...) __MINGW_NOTHROW;
+int __cdecl __vsprintf (APICHAR *, const APICHAR *fmt, va_list) __MINGW_NOTHROW;
 
 int __cdecl __sprintf(APICHAR *buf, const APICHAR *fmt, ...)
 {
   register int retval;
   va_list argv; va_start( argv, fmt );
-  retval = __pformat( PFORMAT_NOLIMIT, buf, 0, fmt, argv );
-  if( retval >= 0 )
-    buf[retval] = '\0';
+  retval = __vsprintf( buf, fmt, argv );
   va_end( argv );
   return retval;
 }
