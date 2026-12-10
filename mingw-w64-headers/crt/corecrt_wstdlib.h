@@ -14,10 +14,6 @@
 
 _CRT_BEGIN_C_HEADER
 
-  _CRTIMP wchar_t *__cdecl _itow(int _Value,wchar_t *_Dest,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-  _CRTIMP wchar_t *__cdecl _ltow(long _Value,wchar_t *_Dest,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-  _CRTIMP wchar_t *__cdecl _ultow(unsigned long _Value,wchar_t *_Dest,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-
   double __cdecl __mingw_wcstod(const wchar_t * __restrict__ _Str,wchar_t ** __restrict__ _EndPtr);
   float __cdecl __mingw_wcstof(const wchar_t * __restrict__ nptr, wchar_t ** __restrict__ endptr);
   long double __cdecl __mingw_wcstold(const wchar_t * __restrict__, wchar_t ** __restrict__);
@@ -57,8 +53,6 @@ _CRT_BEGIN_C_HEADER
   _CRTIMP long __cdecl _wtol(const wchar_t *_Str);
   _CRTIMP long __cdecl _wtol_l(const wchar_t *_Str,_locale_t _Locale);
 
-  __MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _i64tow(__int64 _Val,wchar_t *_DstBuf,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-  __MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _ui64tow(unsigned __int64 _Val,wchar_t *_DstBuf,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64(const wchar_t *_Str);
   __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64_l(const wchar_t *_Str,_locale_t _Locale);
   __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64(const wchar_t *_Str,wchar_t **_EndPtr,int _Radix);
@@ -95,20 +89,8 @@ _CRT_BEGIN_C_HEADER
 #pragma pop_macro("_wdupenv_s")
 #endif
 
-  _CRTIMP errno_t __cdecl _itow_s (int _Val,wchar_t *_DstBuf,size_t _SizeInWords,int _Radix);
-  __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t,_itow_s,int,_Val,wchar_t,_DstBuf,int,_Radix)
-
-  _CRTIMP errno_t __cdecl _ltow_s (long _Val,wchar_t *_DstBuf,size_t _SizeInWords,int _Radix);
-  __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t,_ltow_s,long,_Val,wchar_t,_DstBuf,int,_Radix)
-
-  _CRTIMP errno_t __cdecl _ultow_s (unsigned long _Val,wchar_t *_DstBuf,size_t _SizeInWords,int _Radix);
-  __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t,_ultow_s,unsigned long,_Val,wchar_t,_DstBuf,int,_Radix)
-
   _CRTIMP errno_t __cdecl _wgetenv_s(size_t *_ReturnSize,wchar_t *_DstBuf,size_t _DstSizeInWords,const wchar_t *_VarName);
   __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t,_wgetenv_s,size_t*,_ReturnSize,wchar_t,_DstBuf,const wchar_t*,_VarName)
-
-  _CRTIMP errno_t __cdecl _i64tow_s(__int64 _Val,wchar_t *_DstBuf,size_t _SizeInWords,int _Radix);
-  _CRTIMP errno_t __cdecl _ui64tow_s(unsigned __int64 _Val,wchar_t *_DstBuf,size_t _SizeInWords,int _Radix);
 
   _CRTIMP errno_t __cdecl _wmakepath_s(wchar_t *_PathResult,size_t _SizeInWords,const wchar_t *_Drive,const wchar_t *_Dir,const wchar_t *_Filename,const wchar_t *_Ext);
   __DEFINE_CPP_OVERLOAD_SECURE_FUNC_0_4(errno_t,_wmakepath_s,wchar_t,_PathResult,const wchar_t*,_Drive,const wchar_t*,_Dir,const wchar_t*,_Filename,const wchar_t*,_Ext)
@@ -121,7 +103,36 @@ _CRT_BEGIN_C_HEADER
   _CRTIMP errno_t __cdecl _wsplitpath_s(const wchar_t *_FullPath,wchar_t *_Drive,size_t _DriveSizeInWords,wchar_t *_Dir,size_t _DirSizeInWords,wchar_t *_Filename,size_t _FilenameSizeInWords,wchar_t *_Ext,size_t _ExtSizeInWords);
   __DEFINE_CPP_OVERLOAD_SECURE_FUNC_SPLITPATH(errno_t,_wsplitpath_s,wchar_t,_Dest)
 
+/*******************************************************************************
+ * Microsoft-specific: functions to convert integer values to strings.
+ */
+
+/* These are available since msvcrt20.dll */
+#if __MSVCRT_VERSION__ >= 0x0200
+_CRTIMP wchar_t *__cdecl _itow (int, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+_CRTIMP wchar_t *__cdecl _ltow (long, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+_CRTIMP wchar_t *__cdecl _ultow (unsigned long, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+#endif
+
+/* These are available since msvcrt.dll */
+#if __MSVCRT_VERSION__ >= 0x0600
+__MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _i64tow (__int64, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+__MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _ui64tow (unsigned __int64, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+#endif
+
+/* These are available since msvcr80.dll; they are also available in msvcrt.dll since Vista */
+#if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)
+_CRTIMP errno_t __cdecl _itow_s (int, wchar_t *, size_t, int);
+_CRTIMP errno_t __cdecl _ltow_s (long, wchar_t *, size_t, int);
+_CRTIMP errno_t __cdecl _ultow_s (unsigned long, wchar_t *, size_t, int);
+_CRTIMP errno_t __cdecl _i64tow_s (__int64, wchar_t *, size_t, int);
+_CRTIMP errno_t __cdecl _ui64tow_s (unsigned __int64, wchar_t *, size_t, int);
+
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _itow_s, int, _Val, wchar_t, _DstBuf, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ltow_s, long, _Val, wchar_t, _DstBuf, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ultow_s, unsigned long, _Val, wchar_t, _DstBuf, int, _Radix)
+#endif
+
 _CRT_END_C_HEADER
 
 #endif /* _INC_CORECRT_WSTDLIB */
-
