@@ -1376,7 +1376,7 @@ src_libmingwex=\
   \
   stdio/strtok_r.c \
   stdio/asprintf.c \
-  stdio/mingw_ftruncate64.c      stdio/lltoa.c             stdio/lltow.c \
+  stdio/mingw_ftruncate64.c \
   stdio/__mingw_fix_stat.h stdio/__mingw_fix_stat_finish.c stdio/__mingw_fix_fstat_finish.c \
   stdio/__mingw_fix_stat_path.c stdio/__mingw_fix_wstat_path.c \
   stdio/__mingw_fix_stat_fallback_fd.c stdio/__mingw_fix_wstat_fallback_fd.c \
@@ -1390,9 +1390,12 @@ src_libmingwex=\
   stdio/mingw_vfwscanf.c   stdio/mingw_vswscanf.c    stdio/mingw_vsscanf.c    stdio/mingw_sformat.c     stdio/mingw_swformat.c  \
   \
   stdio/snprintf.c         stdio/snwprintf.c         stdio/truncate.c         stdio/truncate64.c \
-  stdio/ulltoa.c           stdio/ulltow.c            stdio/vasprintf.c \
+  stdio/vasprintf.c \
   stdio/vsnprintf.c        stdio/vsnwprintf.c \
-  stdio/wtoll.c            stdio/mingw_asprintf.c    stdio/mingw_vasprintf.c
+  stdio/wtoll.c            stdio/mingw_asprintf.c    stdio/mingw_vasprintf.c \
+  \
+  stdlib/lltoa.c  stdlib/lltow.c  \
+  stdlib/ulltoa.c stdlib/ulltow.c
 
 # these go into both 32 and 64 bit x86 versions:
 src_libmingwex_x86=\

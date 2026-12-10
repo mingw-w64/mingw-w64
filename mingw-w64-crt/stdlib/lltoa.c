@@ -6,5 +6,6 @@
 #define __CRT__NO_INLINE
 #include <stdlib.h>
 
-wchar_t* lltow(long long _n, wchar_t * _w, int _i)
-	{ return _i64tow (_n, _w, _i); } 
+char *lltoa(long long _n, char *_c, int _i) {
+  return _i64toa (_n, _c, _i);
+}
