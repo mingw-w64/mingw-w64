@@ -125,8 +125,8 @@ __MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _ui64tow (unsigned __int64, wchar_t *
 _CRTIMP errno_t __cdecl _itow_s (int, wchar_t *, size_t, int);
 _CRTIMP errno_t __cdecl _ltow_s (long, wchar_t *, size_t, int);
 _CRTIMP errno_t __cdecl _ultow_s (unsigned long, wchar_t *, size_t, int);
-_CRTIMP errno_t __cdecl _i64tow_s (__int64, wchar_t *, size_t, int);
-_CRTIMP errno_t __cdecl _ui64tow_s (unsigned __int64, wchar_t *, size_t, int);
+__MINGW_EXTENSION _CRTIMP errno_t __cdecl _i64tow_s (__int64, wchar_t *, size_t, int);
+__MINGW_EXTENSION _CRTIMP errno_t __cdecl _ui64tow_s (unsigned __int64, wchar_t *, size_t, int);
 
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _itow_s, int, _Val, wchar_t, _DstBuf, int, _Radix)
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ltow_s, long, _Val, wchar_t, _DstBuf, int, _Radix)
