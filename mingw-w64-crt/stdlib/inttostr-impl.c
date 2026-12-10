@@ -34,6 +34,9 @@
  * - msvcrt20.dll
  * - msvcrt40.dll
  *
+ * In old versions of i386 msvcrt.dll, functions `_i64toa` and `_i64tow`
+ * produce incorrect results for negative input values.
+ *
  * Before including this file, the following macros must be defined:
  *
  * - INTTOSTR_IMPL_FUNCNAME: function to define, e.g. `_itow`

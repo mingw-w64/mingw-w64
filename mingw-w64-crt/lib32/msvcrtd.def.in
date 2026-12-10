@@ -351,8 +351,8 @@ _heapset
 _heapused
 _heapwalk
 _hypot
-_i64toa
-_i64tow
+; _i64toa; replaced by emu, CRT version produces incorrect results for negative values
+; _i64tow; replaced by emu, CRT version produces incorrect results for negative values
 _initterm
 _inp
 _inpd

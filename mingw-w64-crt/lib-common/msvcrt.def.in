@@ -641,8 +641,8 @@ F_X86_ANY(_heapset)
 F_I386(_heapused) ; _heapused is available also in Windows XP x64, but was removed in Windows Vista x64
 _heapwalk
 _hypot
-_i64toa
-_i64tow
+F_NON_I386(_i64toa); replaced by emu on i386, CRT version produces incorrect results for negative values
+F_NON_I386(_i64tow); replaced by emu on i386, CRT version produces incorrect results for negative values
 _initterm
 F_I386(_inp)
 F_I386(_inpd)

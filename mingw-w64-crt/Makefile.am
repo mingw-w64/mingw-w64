@@ -658,6 +658,8 @@ src_msvcrt32=\
   stdio/_wstat64.c \
   stdio/_wstat64i32.c \
   stdlib/_itow.c \
+  stdlib/_i64toa.c \
+  stdlib/_i64tow.c \
   string/msvcr80pre_wcstok.c
 
 # Files included in libmsvcrt-os.a (for msvcrt.dll) on x86_64
@@ -974,8 +976,6 @@ src_pre_msvcrt60=\
   misc/__p__osplatform_emul.c \
   stdio/atoll.c \
   stdio/mingw_dummy__lock.c \
-  stdlib/_i64toa.c \
-  stdlib/_i64tow.c \
   stdlib/_ui64toa.c \
   stdlib/_ui64tow.c
 
@@ -1012,7 +1012,9 @@ src_pre_msvcr70=\
   stdio/_vscwprintf.c \
   stdio/_wfindfirst64.c \
   stdio/_wfindnext64.c \
-  stdio/_wstat64.c
+  stdio/_wstat64.c \
+  stdlib/_i64toa.c \
+  stdlib/_i64tow.c
 
 src_pre_msvcr71=\
   misc/_set_purecall_handler.c \
