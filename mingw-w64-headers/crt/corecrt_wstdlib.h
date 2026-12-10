@@ -107,6 +107,31 @@ _CRT_BEGIN_C_HEADER
  * Microsoft-specific: functions to convert integer values to strings.
  */
 
+#define _MAX_ITOSTR_BASE2_COUNT  (33)
+#define _MAX_ITOSTR_BASE8_COUNT  (12)
+#define _MAX_ITOSTR_BASE10_COUNT (12)
+#define _MAX_ITOSTR_BASE16_COUNT (9)
+
+#define _MAX_LTOSTR_BASE2_COUNT  (33)
+#define _MAX_LTOSTR_BASE8_COUNT  (12)
+#define _MAX_LTOSTR_BASE10_COUNT (12)
+#define _MAX_LTOSTR_BASE16_COUNT (9)
+
+#define _MAX_ULTOSTR_BASE2_COUNT  (33)
+#define _MAX_ULTOSTR_BASE8_COUNT  (12)
+#define _MAX_ULTOSTR_BASE10_COUNT (11)
+#define _MAX_ULTOSTR_BASE16_COUNT (9)
+
+#define _MAX_I64TOSTR_BASE2_COUNT  (65)
+#define _MAX_I64TOSTR_BASE8_COUNT  (23)
+#define _MAX_I64TOSTR_BASE10_COUNT (21)
+#define _MAX_I64TOSTR_BASE16_COUNT (17)
+
+#define _MAX_U64TOSTR_BASE2_COUNT  (65)
+#define _MAX_U64TOSTR_BASE8_COUNT  (23)
+#define _MAX_U64TOSTR_BASE10_COUNT (21)
+#define _MAX_U64TOSTR_BASE16_COUNT (17)
+
 /* These are available since msvcrt20.dll */
 #if __MSVCRT_VERSION__ >= 0x0200
 _CRTIMP wchar_t *__cdecl _itow (int, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
