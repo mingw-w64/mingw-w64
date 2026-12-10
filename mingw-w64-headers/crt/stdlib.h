@@ -276,9 +276,6 @@ _CRTIMP int __cdecl ___mb_cur_max_func(void);
   __MINGW_EXTENSION unsigned __int64 __cdecl _byteswap_uint64(unsigned __int64 _Int64);
   div_t __cdecl div(int _Numerator,int _Denominator);
   char *__cdecl getenv(const char *_VarName) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-  _CRTIMP char *__cdecl _itoa(int _Value,char *_Dest,int _Radix);
-  __MINGW_EXTENSION _CRTIMP char *__cdecl _i64toa(__int64 _Val,char *_DstBuf,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-  __MINGW_EXTENSION _CRTIMP char *__cdecl _ui64toa(unsigned __int64 _Val,char *_DstBuf,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   __MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64(const char *_String);
   __MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64_l(const char *_String,_locale_t _Locale);
   __MINGW_EXTENSION _CRTIMP __int64 __cdecl _strtoi64(const char *_String,char **_EndPtr,int _Radix);
@@ -286,7 +283,6 @@ _CRTIMP int __cdecl ___mb_cur_max_func(void);
   __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64(const char *_String,char **_EndPtr,int _Radix);
   __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64_l(const char *_String,char **_EndPtr,int _Radix,_locale_t _Locale);
   ldiv_t __cdecl ldiv(long _Numerator,long _Denominator);
-  _CRTIMP char *__cdecl _ltoa(long _Value,char *_Dest,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   _CRTIMP int __cdecl mblen(const char *_Ch,size_t _MaxCount);
   _CRTIMP int __cdecl _mblen_l(const char *_Ch,size_t _MaxCount,_locale_t _Locale);
   _CRTIMP size_t __cdecl _mbstrlen(const char *_Str);
@@ -316,18 +312,10 @@ _CRTIMP int __cdecl ___mb_cur_max_func(void);
   _CRTIMP void * __cdecl bsearch_s(const void *_Key,const void *_Base,rsize_t _NumOfElements,rsize_t _SizeOfElements,int (__cdecl * _PtFuncCompare)(void *, const void *, const void *), void *_Context);
   _CRTIMP errno_t __cdecl getenv_s(size_t *_ReturnSize,char *_DstBuf,rsize_t _DstSize,const char *_VarName);
   __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t, getenv_s, size_t *, _ReturnSize, char, _Dest, const char *, _VarName)
-  _CRTIMP errno_t __cdecl _itoa_s(int _Value,char *_DstBuf,size_t _Size,int _Radix);
-  __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t, _itoa_s, int, _Value, char, _Dest, int, _Radix)
-  _CRTIMP errno_t __cdecl _i64toa_s(__int64 _Val,char *_DstBuf,size_t _Size,int _Radix);
-  _CRTIMP errno_t __cdecl _ui64toa_s(unsigned __int64 _Val,char *_DstBuf,size_t _Size,int _Radix);
-  _CRTIMP errno_t __cdecl _ltoa_s(long _Val,char *_DstBuf,size_t _Size,int _Radix);
-  __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t, _ltoa_s, long, _Value, char, _Dest, int, _Radix)
   _CRTIMP errno_t __cdecl mbstowcs_s(size_t *_PtNumOfCharConverted,wchar_t *_DstBuf,size_t _SizeInWords,const char *_SrcBuf,size_t _MaxCount);
   __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_2(errno_t, mbstowcs_s, size_t *, _PtNumOfCharConverted, wchar_t, _Dest, const char *, _Source, size_t, _MaxCount)
   _CRTIMP errno_t __cdecl _mbstowcs_s_l(size_t *_PtNumOfCharConverted,wchar_t *_DstBuf,size_t _SizeInWords,const char *_SrcBuf,size_t _MaxCount,_locale_t _Locale);
   __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_3(errno_t, _mbstowcs_s_l, size_t *, _PtNumOfCharConverted, wchar_t, _Dest, const char *, _Source, size_t, _MaxCount, _locale_t, _Locale)
-  _CRTIMP errno_t __cdecl _ultoa_s(unsigned long _Val,char *_DstBuf,size_t _Size,int _Radix);
-  __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1(errno_t, _ultoa_s, unsigned long, _Value, char, _Dest, int, _Radix)
   _CRTIMP errno_t __cdecl wctomb_s(int *_SizeConverted,char *_MbCh,rsize_t _SizeInBytes,wchar_t _WCh);
   _CRTIMP errno_t __cdecl _wctomb_s_l(int *_SizeConverted,char *_MbCh,size_t _SizeInBytes,wchar_t _WCh,_locale_t _Locale);
   _CRTIMP errno_t __cdecl wcstombs_s(size_t *_PtNumOfCharConverted,char *_Dst,size_t _DstSizeInBytes,const wchar_t *_Src,size_t _MaxCountInBytes);
@@ -377,7 +365,6 @@ float __cdecl __MINGW_NOTHROW strtof(const char * __restrict__ _Str,char ** __re
   _CRTIMP long __cdecl _strtol_l(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,int _Radix,_locale_t _Locale);
   unsigned long __cdecl strtoul(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,int _Radix);
   _CRTIMP unsigned long __cdecl _strtoul_l(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,int _Radix,_locale_t _Locale);
-  _CRTIMP char *__cdecl _ultoa(unsigned long _Value,char *_Dest,int _Radix) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   _CRTIMP int __cdecl wctomb(char *_MbCh,wchar_t _WCh) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   _CRTIMP int __cdecl _wctomb_l(char *_MbCh,wchar_t _WCh,_locale_t _Locale) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   _CRTIMP size_t __cdecl wcstombs(char * __restrict__ _Dest,const wchar_t * __restrict__ _Source,size_t _MaxCount) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
@@ -498,8 +485,6 @@ unsigned long __cdecl _lrotr(unsigned long,int);
   char *__cdecl ecvt(double _Val,int _NumOfDigits,int *_PtDec,int *_PtSign) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
   char *__cdecl fcvt(double _Val,int _NumOfDec,int *_PtDec,int *_PtSign) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
   char *__cdecl gcvt(double _Val,int _NumOfDigits,char *_DstBuf) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
-  char *__cdecl itoa(int _Val,char *_DstBuf,int _Radix) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
-  char *__cdecl ltoa(long _Val,char *_DstBuf,int _Radix) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
   int __cdecl putenv(const char *_EnvString) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
 
 #ifndef _CRT_SWAB_DEFINED
@@ -507,7 +492,6 @@ unsigned long __cdecl _lrotr(unsigned long,int);
   void __cdecl swab(char *_Buf1,char *_Buf2,int _SizeInBytes) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
 #endif
 
-  char *__cdecl ultoa(unsigned long _Val,char *_Dstbuf,int _Radix) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
   onexit_t __cdecl onexit(onexit_t _Func);
 #endif
 #endif
@@ -531,18 +515,10 @@ unsigned long __cdecl _lrotr(unsigned long,int);
 
 #ifndef __STRICT_ANSI__
   __MINGW_EXTENSION long long  __cdecl wtoll (const wchar_t *);
-  __MINGW_EXTENSION char *__cdecl lltoa (long long, char *, int);
-  __MINGW_EXTENSION char *__cdecl ulltoa (unsigned long long , char *, int);
-  __MINGW_EXTENSION wchar_t *__cdecl lltow (long long, wchar_t *, int);
-  __MINGW_EXTENSION wchar_t *__cdecl ulltow (unsigned long long, wchar_t *, int);
 
   /* __CRT_INLINE using non-ansi functions */
 #ifndef __CRT__NO_INLINE
-  __MINGW_EXTENSION __CRT_INLINE char *__cdecl lltoa (long long _n, char * _c, int _i) { return _i64toa (_n, _c, _i); }
-  __MINGW_EXTENSION __CRT_INLINE char *__cdecl ulltoa (unsigned long long _n, char * _c, int _i) { return _ui64toa (_n, _c, _i); }
   __MINGW_EXTENSION __CRT_INLINE long long  __cdecl wtoll (const wchar_t * _w) { return _wtoi64 (_w); }
-  __MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl lltow (long long _n, wchar_t * _w, int _i) { return _i64tow (_n, _w, _i); }
-  __MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl ulltow (unsigned long long _n, wchar_t * _w, int _i) { return _ui64tow (_n, _w, _i); }
 #endif /* !__CRT__NO_INLINE */
 #endif /* (__STRICT_ANSI__)  */
 
@@ -555,6 +531,66 @@ unsigned long __cdecl _lrotr(unsigned long,int);
   _CRTIMP errno_t __cdecl _dupenv_s(char **_PBuffer,size_t *_PBufferSizeInBytes,const char *_VarName);
 #if defined(_DEBUG) && defined(_CRTDBG_MAP_ALLOC)
 #pragma pop_macro("_dupenv_s")
+#endif
+
+/*******************************************************************************
+ * Microsoft-specific: functions to convert integer values to strings.
+ *
+ * Functions `itoa`, `ltoa` and `ultoa` are old names (compatibility aliases)
+ * for `_itoa`, `_ltoa` and `_ultoa` respectively.
+ *
+ * Functions `lltoa`, `ulltoa`, `lltow` and `ulltow` are mingw-w64 extensions.
+ */
+
+_CRTIMP char *__cdecl _itoa (int, char *, int);
+_CRTIMP char *__cdecl _ltoa (long, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+_CRTIMP char *__cdecl _ultoa (unsigned long, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+
+/* These are available since msvcrt.dll */
+#if __MSVCRT_VERSION__ >= 0x0600
+__MINGW_EXTENSION _CRTIMP char *__cdecl _i64toa (__int64, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+__MINGW_EXTENSION _CRTIMP char *__cdecl _ui64toa (unsigned __int64, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+
+#ifndef __STRICT_ANSI__
+__MINGW_EXTENSION char *__cdecl lltoa (long long, char *, int);
+__MINGW_EXTENSION char *__cdecl ulltoa (unsigned long long , char *, int);
+__MINGW_EXTENSION wchar_t *__cdecl lltow (long long, wchar_t *, int);
+__MINGW_EXTENSION wchar_t *__cdecl ulltow (unsigned long long, wchar_t *, int);
+
+#ifndef __CRT__NO_INLINE
+__MINGW_EXTENSION __CRT_INLINE char *__cdecl lltoa (long long _n, char * _c, int _i) {
+  return _i64toa (_n, _c, _i);
+}
+__MINGW_EXTENSION __CRT_INLINE char *__cdecl ulltoa (unsigned long long _n, char * _c, int _i) {
+  return _ui64toa (_n, _c, _i);
+}
+__MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl lltow (long long _n, wchar_t * _w, int _i) {
+  return _i64tow (_n, _w, _i);
+}
+__MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl ulltow (unsigned long long _n, wchar_t * _w, int _i) {
+  return _ui64tow (_n, _w, _i);
+}
+#endif /* __CRT__NO_INLINE */
+#endif /* __STRICT_ANSI__ */
+#endif
+
+/* These are available since msvcr80.dll; they are also available in msvcrt.dll since Vista */
+#if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)
+_CRTIMP errno_t __cdecl _itoa_s (int, char *, size_t, int);
+_CRTIMP errno_t __cdecl _ltoa_s (long, char *, size_t, int);
+_CRTIMP errno_t __cdecl _ultoa_s (unsigned long, char *, size_t, int);
+_CRTIMP errno_t __cdecl _i64toa_s (__int64, char *, size_t, int);
+_CRTIMP errno_t __cdecl _ui64toa_s (unsigned __int64, char *, size_t, int);
+
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _itoa_s, int, _Value, char, _Dest, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ltoa_s, long, _Value, char, _Dest, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ultoa_s, unsigned long, _Value, char, _Dest, int, _Radix)
+#endif
+
+#ifndef NO_OLDNAMES
+char *__cdecl itoa (int, char *, int) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
+char *__cdecl ltoa (long, char *, int) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
+char *__cdecl ultoa (unsigned long, char *, int) __MINGW_ATTRIB_DEPRECATED_MSVC2005;
 #endif
 
 _CRT_END_C_HEADER
