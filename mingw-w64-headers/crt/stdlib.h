@@ -542,7 +542,7 @@ unsigned long __cdecl _lrotr(unsigned long,int);
  * Functions `lltoa`, `ulltoa`, `lltow` and `ulltow` are mingw-w64 extensions.
  */
 
-_CRTIMP char *__cdecl _itoa (int, char *, int);
+_CRTIMP char *__cdecl _itoa (int, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP char *__cdecl _ltoa (long, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP char *__cdecl _ultoa (unsigned long, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 
