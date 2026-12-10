@@ -545,9 +545,6 @@ unsigned long __cdecl _lrotr(unsigned long,int);
 _CRTIMP char *__cdecl _itoa (int, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP char *__cdecl _ltoa (long, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP char *__cdecl _ultoa (unsigned long, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-
-/* These are available since msvcrt.dll */
-#if __MSVCRT_VERSION__ >= 0x0600
 __MINGW_EXTENSION _CRTIMP char *__cdecl _i64toa (__int64, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 __MINGW_EXTENSION _CRTIMP char *__cdecl _ui64toa (unsigned __int64, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 
@@ -564,7 +561,6 @@ __MINGW_EXTENSION __CRT_INLINE char *__cdecl ulltoa (unsigned long long _n, char
 }
 #endif /* __CRT__NO_INLINE */
 #endif /* __STRICT_ANSI__ */
-#endif
 
 /* These are available since msvcr80.dll; they are also available in msvcrt.dll since Vista */
 #if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)

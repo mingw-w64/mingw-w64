@@ -973,7 +973,11 @@ src_pre_msvcrt60=\
   misc/__badioinfo.c \
   misc/__p__osplatform_emul.c \
   stdio/atoll.c \
-  stdio/mingw_dummy__lock.c
+  stdio/mingw_dummy__lock.c \
+  stdlib/_i64toa.c \
+  stdlib/_i64tow.c \
+  stdlib/_ui64toa.c \
+  stdlib/_ui64tow.c
 
 src_pre_msvcr70=\
   ctype/__pctype_func.c \

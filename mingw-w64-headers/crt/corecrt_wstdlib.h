@@ -137,9 +137,6 @@ _CRT_BEGIN_C_HEADER
 _CRTIMP wchar_t *__cdecl _itow (int, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP wchar_t *__cdecl _ltow (long, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 _CRTIMP wchar_t *__cdecl _ultow (unsigned long, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-
-/* These are available since msvcrt.dll */
-#if __MSVCRT_VERSION__ >= 0x0600
 __MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _i64tow (__int64, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 __MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _ui64tow (unsigned __int64, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 
@@ -156,7 +153,6 @@ __MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl ulltow (unsigned long long _n, w
 }
 #endif /* __CRT__NO_INLINE */
 #endif /* __STRICT_ANSI__ */
-#endif
 
 /* These are available since msvcr80.dll; they are also available in msvcrt.dll since Vista */
 #if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)

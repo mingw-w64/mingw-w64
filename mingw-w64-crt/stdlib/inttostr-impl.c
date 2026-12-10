@@ -15,6 +15,10 @@
  * - _itow
  * - _ltow
  * - _ultow
+ * - _i64toa
+ * - _ui64toa
+ * - _i64tow
+ * - _ui64tow
  *
  * Functions `_itow`, `_ltow` and `_ultow` are missing in:
  *
@@ -22,6 +26,13 @@
  * - msvcrt10.dll
  *
  * Additionally, pre-msvcr71 `_itow` crashes when its `radix` argument is 2.
+ *
+ * The 64-bit variants are missing in:
+ *
+ * - crtdll.dll
+ * - msvcrt10.dll
+ * - msvcrt20.dll
+ * - msvcrt40.dll
  *
  * Before including this file, the following macros must be defined:
  *
