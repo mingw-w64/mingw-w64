@@ -131,6 +131,8 @@ __MINGW_EXTENSION _CRTIMP errno_t __cdecl _ui64tow_s (unsigned __int64, wchar_t 
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _itow_s, int, _Val, wchar_t, _DstBuf, int, _Radix)
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ltow_s, long, _Val, wchar_t, _DstBuf, int, _Radix)
 __DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ultow_s, unsigned long, _Val, wchar_t, _DstBuf, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _i64tow_s, __int64, _Val, wchar_t, _DstBuf, int, _Radix)
+__DEFINE_CPP_OVERLOAD_SECURE_FUNC_1_1 (errno_t, _ui64tow_s, unsigned __int64, _Val, wchar_t, _DstBuf, int, _Radix)
 #endif
 
 _CRT_END_C_HEADER
