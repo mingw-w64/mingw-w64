@@ -539,7 +539,7 @@ unsigned long __cdecl _lrotr(unsigned long,int);
  * Functions `itoa`, `ltoa` and `ultoa` are old names (compatibility aliases)
  * for `_itoa`, `_ltoa` and `_ultoa` respectively.
  *
- * Functions `lltoa`, `ulltoa`, `lltow` and `ulltow` are mingw-w64 extensions.
+ * Functions `lltoa` and `ulltoa` are mingw-w64 extensions.
  */
 
 _CRTIMP char *__cdecl _itoa (int, char *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
@@ -554,8 +554,6 @@ __MINGW_EXTENSION _CRTIMP char *__cdecl _ui64toa (unsigned __int64, char *, int)
 #ifndef __STRICT_ANSI__
 __MINGW_EXTENSION char *__cdecl lltoa (long long, char *, int);
 __MINGW_EXTENSION char *__cdecl ulltoa (unsigned long long , char *, int);
-__MINGW_EXTENSION wchar_t *__cdecl lltow (long long, wchar_t *, int);
-__MINGW_EXTENSION wchar_t *__cdecl ulltow (unsigned long long, wchar_t *, int);
 
 #ifndef __CRT__NO_INLINE
 __MINGW_EXTENSION __CRT_INLINE char *__cdecl lltoa (long long _n, char * _c, int _i) {
@@ -563,12 +561,6 @@ __MINGW_EXTENSION __CRT_INLINE char *__cdecl lltoa (long long _n, char * _c, int
 }
 __MINGW_EXTENSION __CRT_INLINE char *__cdecl ulltoa (unsigned long long _n, char * _c, int _i) {
   return _ui64toa (_n, _c, _i);
-}
-__MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl lltow (long long _n, wchar_t * _w, int _i) {
-  return _i64tow (_n, _w, _i);
-}
-__MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl ulltow (unsigned long long _n, wchar_t * _w, int _i) {
-  return _ui64tow (_n, _w, _i);
 }
 #endif /* __CRT__NO_INLINE */
 #endif /* __STRICT_ANSI__ */

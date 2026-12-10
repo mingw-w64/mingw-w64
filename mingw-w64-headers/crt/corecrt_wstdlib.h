@@ -105,6 +105,8 @@ _CRT_BEGIN_C_HEADER
 
 /*******************************************************************************
  * Microsoft-specific: functions to convert integer values to strings.
+ *
+ * Functions `lltow` and `ulltow` are mingw-w64 extensions.
  */
 
 #define _MAX_ITOSTR_BASE2_COUNT  (33)
@@ -143,6 +145,20 @@ _CRTIMP wchar_t *__cdecl _ultow (unsigned long, wchar_t *, int) __MINGW_ATTRIB_D
 #if __MSVCRT_VERSION__ >= 0x0600
 __MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _i64tow (__int64, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 __MINGW_EXTENSION _CRTIMP wchar_t *__cdecl _ui64tow (unsigned __int64, wchar_t *, int) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
+
+#ifndef __STRICT_ANSI__
+__MINGW_EXTENSION wchar_t *__cdecl lltow (long long, wchar_t *, int);
+__MINGW_EXTENSION wchar_t *__cdecl ulltow (unsigned long long, wchar_t *, int);
+
+#ifndef __CRT__NO_INLINE
+__MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl lltow (long long _n, wchar_t * _w, int _i) {
+  return _i64tow (_n, _w, _i);
+}
+__MINGW_EXTENSION __CRT_INLINE wchar_t *__cdecl ulltow (unsigned long long _n, wchar_t * _w, int _i) {
+  return _ui64tow (_n, _w, _i);
+}
+#endif /* __CRT__NO_INLINE */
+#endif /* __STRICT_ANSI__ */
 #endif
 
 /* These are available since msvcr80.dll; they are also available in msvcrt.dll since Vista */
