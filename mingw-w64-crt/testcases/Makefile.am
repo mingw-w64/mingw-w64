@@ -127,6 +127,16 @@ testcase_progs = \
   t_fstat_t64 \
   t_fstat_t64_f64 \
   t_global_ctors \
+  t_itoa \
+  t_itow \
+  t_ltoa \
+  t_ltow \
+  t_ultoa \
+  t_ultow \
+  t_i64toa \
+  t_i64tow \
+  t_ui64toa \
+  t_ui64tow \
   t_imagebase \
   t_intrinc \
   t_isfine \
@@ -334,6 +344,7 @@ XFAIL_TESTS = \
 include complex/Makefile.am
 
 EXTRA_DIST = \
+  t_inttostr-common.c \
   t_snprintf_tmpl.h \
   t_snwprintf_tmpl.h \
   t_stprintf_tmpl.h \
