@@ -51,6 +51,8 @@ static long dtoa_sl[NLOCKS];
 
 #else	/* USE_WIN32_SL */
 
+#include <sect_attribs.h>
+#include <corecrt_startup.h>
 #include <stdlib.h>
 static CRITICAL_SECTION dtoa_CritSec[NLOCKS];
 static long dtoa_CS_init = 0;
@@ -60,7 +62,6 @@ static long dtoa_CS_init = 0;
    3 = deleted
 */
 
-__attribute__((destructor))
 static void dtoa_lock_cleanup (void)
 {
 	long last_CS_init = InterlockedExchange (&dtoa_CS_init,3);
@@ -70,6 +71,7 @@ static void dtoa_lock_cleanup (void)
 			DeleteCriticalSection (&dtoa_CritSec[i]);
 	}
 }
+static _CRTALLOC(".CRT$XPY") const _PVFV dtoa_lock_cleanup_ptr = dtoa_lock_cleanup;
 
 static void dtoa_lock (unsigned int n)
 {
