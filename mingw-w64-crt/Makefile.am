@@ -631,12 +631,8 @@ src_msvcrt32=\
   misc/_get_errno.c \
   misc/_set_errno.c \
   misc/strnlen.c \
-  misc/strtoimax.c \
-  misc/strtoumax.c \
   misc/wassert.c \
   misc/wcsnlen.c \
-  misc/wcstoimax.c \
-  misc/wcstoumax.c \
   secapi/wcstok_s.c \
   stdio/_findfirst64.c \
   stdio/_findfirst64i32.c \
@@ -660,6 +656,10 @@ src_msvcrt32=\
   stdlib/_itow.c \
   stdlib/_i64toa.c \
   stdlib/_i64tow.c \
+  stdlib/_strtoi64.c \
+  stdlib/_strtoui64.c \
+  stdlib/_wcstoi64.c \
+  stdlib/_wcstoui64.c \
   string/msvcr80pre_wcstok.c
 
 # Files included in libmsvcrt-os.a (for msvcrt.dll) on x86_64
@@ -1001,10 +1001,6 @@ src_pre_msvcr70=\
   misc/_utime64.c \
   misc/_wctime64.c \
   misc/_wutime64.c \
-  misc/strtoimax.c \
-  misc/strtoumax.c \
-  misc/wcstoimax.c \
-  misc/wcstoumax.c \
   stdio/_findfirst64.c \
   stdio/_findnext64.c \
   stdio/_fstat64.c \
@@ -1017,7 +1013,11 @@ src_pre_msvcr70=\
   stdio/_wfindnext64.c \
   stdio/_wstat64.c \
   stdlib/_i64toa.c \
-  stdlib/_i64tow.c
+  stdlib/_i64tow.c \
+  stdlib/_strtoi64.c \
+  stdlib/_strtoui64.c \
+  stdlib/_wcstoi64.c \
+  stdlib/_wcstoui64.c
 
 src_pre_msvcr71=\
   misc/_set_purecall_handler.c \
@@ -4685,7 +4685,8 @@ EXTRA_DIST += \
   profile/CYGWIN_LICENSE \
   stdio/scanf2-argcount-template.c \
   stdlib/inttostr-impl.c \
-  stdlib/str10toint-impl.c
+  stdlib/str10toint-impl.c \
+  stdlib/strtoint-impl.c
 
 DISTCHECK_CONFIGURE_FLAGS = --host=$(host_triplet) $(withsys)
 
