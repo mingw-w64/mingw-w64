@@ -345,6 +345,21 @@ _CRTIMP uintmax_t __cdecl strtoumax (const char *__restrict__, char **__restrict
 _CRTIMP intmax_t __cdecl wcstoimax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 _CRTIMP uintmax_t __cdecl wcstoumax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 
+/**
+ * Locale-specific variants; these are Microsoft-specific.
+ *
+ * They are available since msvcr80.dll;
+ * they are also available in msvcrt.dll since Vista.
+ */
+
+#if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)
+_CRTIMP intmax_t __cdecl _strtoimax_l (const char *__restrict__,  char **__restrict__, int, _locale_t);
+_CRTIMP uintmax_t __cdecl _strtoumax_l (const char *__restrict__, char **__restrict__, int, _locale_t);
+
+_CRTIMP intmax_t __cdecl _wcstoimax_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
+_CRTIMP uintmax_t __cdecl _wcstoumax_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
+#endif
+
 _CRT_END_C_HEADER
 
 #endif /* ndef _INTTYPES_H */
