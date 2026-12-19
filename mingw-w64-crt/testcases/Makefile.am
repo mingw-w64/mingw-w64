@@ -99,6 +99,14 @@ testcase_progs = \
   t_aligned_alloc \
   t_ansi_io \
   t_assert \
+  t_atoi \
+  t_wtoi \
+  t_atol \
+  t_wtol \
+  t_atoll \
+  t_wtoll \
+  t_atoi64 \
+  t_wtoi64 \
   t_btowc \
   t_char16_t \
   t_cpp_dtor_atexit_order \
@@ -345,6 +353,7 @@ include complex/Makefile.am
 
 EXTRA_DIST = \
   t_inttostr-common.c \
+  t_str10toint-common.c \
   t_snprintf_tmpl.h \
   t_snwprintf_tmpl.h \
   t_stprintf_tmpl.h \
