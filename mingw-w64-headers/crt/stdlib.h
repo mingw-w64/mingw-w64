@@ -522,21 +522,9 @@ __MINGW_EXTENSION _CRTIMP unsigned long long  __cdecl strtoull (const char *__re
 
 /**
  * Microsoft-specific functions.
- *
- * Function `wtoll` is mingw-w64 extension.
  */
 
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64 (const char *);
-
-#ifndef __STRICT_ANSI__
-__MINGW_EXTENSION long long __cdecl wtoll (const wchar_t *);
-
-#ifndef __CRT__NO_INLINE
-__MINGW_EXTENSION __CRT_INLINE long long __cdecl wtoll (const wchar_t *_w) {
-  return _wtoi64 (_w);
-}
-#endif /* __CRT__NO_INLINE */
-#endif /* __STRICT_ANSI__  */
 
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _strtoi64 (const char *__restrict__, char **__restrict__, int);
 __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64 (const char *__restrict__, char **__restrict__, int);
