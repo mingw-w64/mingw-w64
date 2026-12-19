@@ -975,9 +975,9 @@ src_pre_msvcrt60=\
   misc/__badioinfo.c \
   misc/__p__osplatform_emul.c \
   stdio/mingw_dummy__lock.c \
+  stdlib/_atoi64.c \
   stdlib/_ui64toa.c \
-  stdlib/_ui64tow.c \
-  stdlib/atoll.c
+  stdlib/_ui64tow.c
 
 src_pre_msvcr70=\
   ctype/__pctype_func.c \
@@ -4681,7 +4681,8 @@ EXTRA_DIST += \
   profile/COPYING \
   profile/CYGWIN_LICENSE \
   stdio/scanf2-argcount-template.c \
-  stdlib/inttostr-impl.c
+  stdlib/inttostr-impl.c \
+  stdlib/str10toint-impl.c
 
 DISTCHECK_CONFIGURE_FLAGS = --host=$(host_triplet) $(withsys)
 
