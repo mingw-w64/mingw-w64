@@ -974,10 +974,10 @@ src_pre_msvcrt60=\
   locale/___lc_codepage_func_emul.c \
   misc/__badioinfo.c \
   misc/__p__osplatform_emul.c \
-  stdio/atoll.c \
   stdio/mingw_dummy__lock.c \
   stdlib/_ui64toa.c \
-  stdlib/_ui64tow.c
+  stdlib/_ui64tow.c \
+  stdlib/atoll.c
 
 src_pre_msvcr70=\
   ctype/__pctype_func.c \
@@ -1402,10 +1402,11 @@ src_libmingwex=\
   stdio/snprintf.c         stdio/snwprintf.c         stdio/truncate.c         stdio/truncate64.c \
   stdio/vasprintf.c \
   stdio/vsnprintf.c        stdio/vsnwprintf.c \
-  stdio/wtoll.c            stdio/mingw_asprintf.c    stdio/mingw_vasprintf.c \
+  stdio/mingw_asprintf.c   stdio/mingw_vasprintf.c \
   \
   stdlib/lltoa.c  stdlib/lltow.c  \
-  stdlib/ulltoa.c stdlib/ulltow.c
+  stdlib/ulltoa.c stdlib/ulltow.c \
+  stdlib/wtoll.c
 
 # these go into both 32 and 64 bit x86 versions:
 src_libmingwex_x86=\
