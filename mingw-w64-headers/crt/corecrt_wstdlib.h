@@ -129,10 +129,13 @@ __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64 (const wchar_t *__
 #if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)
 _CRTIMP int __cdecl _wtoi_l (const wchar_t *, _locale_t);
 _CRTIMP long __cdecl _wtol_l (const wchar_t *, _locale_t);
+__MINGW_EXTENSION _CRTIMP long long __cdecl _wtoll_l (const wchar_t *, _locale_t);
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64_l (const wchar_t *, _locale_t);
 
 _CRTIMP long __cdecl _wcstol_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
 _CRTIMP unsigned long __cdecl _wcstoul_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP long long __cdecl _wcstoll_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP unsigned long long __cdecl _wcstoull_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
 __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
 #endif
