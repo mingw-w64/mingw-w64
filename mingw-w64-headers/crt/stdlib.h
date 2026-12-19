@@ -511,14 +511,14 @@ unsigned long __cdecl _lrotr(unsigned long,int);
  * Standard C functions.
  */
 
-int __cdecl atoi (const char *);
-long __cdecl atol (const char *);
-__MINGW_EXTENSION long long  __cdecl atoll (const char *);
+_CRTIMP int __cdecl atoi (const char *);
+_CRTIMP long __cdecl atol (const char *);
+__MINGW_EXTENSION _CRTIMP long long  __cdecl atoll (const char *);
 
-long __cdecl strtol (const char *__restrict__, char **__restrict__, int);
-unsigned long __cdecl strtoul (const char *__restrict__, char **__restrict__, int);
-__MINGW_EXTENSION long long  __cdecl strtoll (const char *__restrict__, char **__restrict, int);
-__MINGW_EXTENSION unsigned long long  __cdecl strtoull (const char *__restrict__, char **__restrict__, int);
+_CRTIMP long __cdecl strtol (const char *__restrict__, char **__restrict__, int);
+_CRTIMP unsigned long __cdecl strtoul (const char *__restrict__, char **__restrict__, int);
+__MINGW_EXTENSION _CRTIMP long long  __cdecl strtoll (const char *__restrict__, char **__restrict, int);
+__MINGW_EXTENSION _CRTIMP unsigned long long  __cdecl strtoull (const char *__restrict__, char **__restrict__, int);
 
 /**
  * Microsoft-specific functions.
