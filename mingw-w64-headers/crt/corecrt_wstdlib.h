@@ -37,10 +37,6 @@ _CRT_BEGIN_C_HEADER
 #endif /* __NO_ISOCEXT */
   _CRTIMP double __cdecl _wcstod_l(const wchar_t * __restrict__ _Str,wchar_t ** __restrict__ _EndPtr,_locale_t _Locale);
   _CRTIMP float __cdecl _wcstof_l(const wchar_t * __restrict__ _Str,wchar_t ** __restrict__ _EndPtr,_locale_t _Locale);
-  long __cdecl wcstol(const wchar_t * __restrict__ _Str,wchar_t ** __restrict__ _EndPtr,int _Radix);
-  _CRTIMP long __cdecl _wcstol_l(const wchar_t * __restrict__ _Str,wchar_t ** __restrict__ _EndPtr,int _Radix,_locale_t _Locale);
-  unsigned long __cdecl wcstoul(const wchar_t * __restrict__ _Str,wchar_t ** __restrict__ _EndPtr,int _Radix);
-  _CRTIMP unsigned long __cdecl _wcstoul_l(const wchar_t * __restrict__ _Str,wchar_t ** __restrict__ _EndPtr,int _Radix,_locale_t _Locale);
   _CRTIMP wchar_t *__cdecl _wgetenv(const wchar_t *_VarName) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
 #ifndef _CRT_WSYSTEM_DEFINED
 #define _CRT_WSYSTEM_DEFINED
@@ -48,17 +44,6 @@ _CRT_BEGIN_C_HEADER
 #endif
   _CRTIMP double __cdecl _wtof(const wchar_t *_Str);
   _CRTIMP double __cdecl _wtof_l(const wchar_t *_Str,_locale_t _Locale);
-  _CRTIMP int __cdecl _wtoi(const wchar_t *_Str);
-  _CRTIMP int __cdecl _wtoi_l(const wchar_t *_Str,_locale_t _Locale);
-  _CRTIMP long __cdecl _wtol(const wchar_t *_Str);
-  _CRTIMP long __cdecl _wtol_l(const wchar_t *_Str,_locale_t _Locale);
-
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64(const wchar_t *_Str);
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64_l(const wchar_t *_Str,_locale_t _Locale);
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64(const wchar_t *_Str,wchar_t **_EndPtr,int _Radix);
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64_l(const wchar_t *_Str,wchar_t **_EndPtr,int _Radix,_locale_t _Locale);
-  __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64(const wchar_t *_Str,wchar_t **_EndPtr,int _Radix);
-  __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64_l(const wchar_t *_Str,wchar_t **_EndPtr,int _Radix,_locale_t _Locale);
 
   _CRTIMP int __cdecl _wputenv(const wchar_t *_EnvString);
 
@@ -102,6 +87,53 @@ _CRT_BEGIN_C_HEADER
 
   _CRTIMP errno_t __cdecl _wsplitpath_s(const wchar_t *_FullPath,wchar_t *_Drive,size_t _DriveSizeInWords,wchar_t *_Dir,size_t _DirSizeInWords,wchar_t *_Filename,size_t _FilenameSizeInWords,wchar_t *_Ext,size_t _ExtSizeInWords);
   __DEFINE_CPP_OVERLOAD_SECURE_FUNC_SPLITPATH(errno_t,_wsplitpath_s,wchar_t,_Dest)
+
+/*******************************************************************************
+ * Functions to convert strings to integer values.
+ */
+
+/**
+ * Standard C functions.
+ */
+
+long __cdecl wcstol (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+unsigned long __cdecl wcstoul (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+
+/**
+ * Microsoft-specific functions.
+ */
+
+/* These are available since msvcrt20.dll */
+#if __MSVCRT_VERSION__ >= 0x0200
+_CRTIMP int __cdecl _wtoi (const wchar_t *);
+_CRTIMP long __cdecl _wtol (const wchar_t *);
+#endif
+
+/* These are available since msvcrt.dll */
+#if __MSVCRT_VERSION__ >= 0x0600
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64 (const wchar_t *);
+#endif
+
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64 (const wchar_t *, wchar_t **, int);
+__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64 (const wchar_t *, wchar_t **, int);
+
+/**
+ * Locale-specific variants; these are Microsoft-specific.
+ *
+ * They are available since msvcr80.dll;
+ * they are also available in msvcrt.dll since Vista.
+ */
+
+#if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)
+_CRTIMP int __cdecl _wtoi_l (const wchar_t *, _locale_t);
+_CRTIMP long __cdecl _wtol_l (const wchar_t *, _locale_t);
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64_l (const wchar_t *, _locale_t);
+
+_CRTIMP long __cdecl _wcstol_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
+_CRTIMP unsigned long __cdecl _wcstoul_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64_l (const wchar_t *, wchar_t **, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64_l (const wchar_t *, wchar_t **, int, _locale_t);
+#endif
 
 /*******************************************************************************
  * Microsoft-specific: functions to convert integer values to strings.
