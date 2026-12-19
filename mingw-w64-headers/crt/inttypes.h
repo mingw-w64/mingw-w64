@@ -15,11 +15,6 @@
 
 _CRT_BEGIN_C_HEADER
 
-typedef struct {
-	intmax_t quot;
-	intmax_t rem;
-	} imaxdiv_t;
-
 /* 7.8.1 Macros for format specifiers
  * 
  * MS runtime does not yet understand C9x standard "ll"
@@ -322,24 +317,33 @@ typedef struct {
 #undef SCNuMAX
 #endif
 
-intmax_t __cdecl imaxabs (intmax_t j);
+/*******************************************************************************
+ * Functions to perform arithmetic operations on integer values.
+ */
+
+typedef struct {
+  intmax_t quot;
+  intmax_t rem;
+} imaxdiv_t;
+
+intmax_t __cdecl imaxabs (intmax_t);
+imaxdiv_t __cdecl imaxdiv (intmax_t, intmax_t);
+
 #ifndef __CRT__NO_INLINE
-__CRT_INLINE intmax_t __cdecl imaxabs (intmax_t j)
-	{return	(j >= 0 ? j : -j);}
+__CRT_INLINE intmax_t __cdecl imaxabs (intmax_t j) {
+  return (j >= 0 ? j : -j);
+}
 #endif
-imaxdiv_t __cdecl imaxdiv (intmax_t numer, intmax_t denom);
 
-/* 7.8.2 Conversion functions for greatest-width integer types */
+/*******************************************************************************
+ * Functions to convert strings to integer values.
+ */
 
-intmax_t __cdecl strtoimax (const char* __restrict__ nptr,
-                            char** __restrict__ endptr, int base);
-uintmax_t __cdecl strtoumax (const char* __restrict__ nptr,
-			     char** __restrict__ endptr, int base);
+intmax_t __cdecl strtoimax (const char *__restrict__,  char **__restrict__, int);
+uintmax_t __cdecl strtoumax (const char *__restrict__, char **__restrict__, int);
 
-intmax_t __cdecl wcstoimax (const wchar_t* __restrict__ nptr,
-                            wchar_t** __restrict__ endptr, int base);
-uintmax_t __cdecl wcstoumax (const wchar_t* __restrict__ nptr,
-			     wchar_t** __restrict__ endptr, int base);
+intmax_t __cdecl wcstoimax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+uintmax_t __cdecl wcstoumax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 
 _CRT_END_C_HEADER
 
