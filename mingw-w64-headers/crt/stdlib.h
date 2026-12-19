@@ -261,10 +261,6 @@ _CRTIMP int __cdecl ___mb_cur_max_func(void);
   double __cdecl atof(const char *_String);
   double __cdecl _atof_l(const char *_String,_locale_t _Locale);
 #endif
-  int __cdecl atoi(const char *_Str);
-  _CRTIMP int __cdecl _atoi_l(const char *_Str,_locale_t _Locale);
-  long __cdecl atol(const char *_Str);
-  _CRTIMP long __cdecl _atol_l(const char *_Str,_locale_t _Locale);
 #ifndef _CRT_ALGO_DEFINED
 #define _CRT_ALGO_DEFINED
   void *__cdecl bsearch(const void *_Key,const void *_Base,size_t _NumOfElements,size_t _SizeOfElements,int (__cdecl *_PtFuncCompare)(const void *,const void *));
@@ -276,12 +272,6 @@ _CRTIMP int __cdecl ___mb_cur_max_func(void);
   __MINGW_EXTENSION unsigned __int64 __cdecl _byteswap_uint64(unsigned __int64 _Int64);
   div_t __cdecl div(int _Numerator,int _Denominator);
   char *__cdecl getenv(const char *_VarName) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64(const char *_String);
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64_l(const char *_String,_locale_t _Locale);
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _strtoi64(const char *_String,char **_EndPtr,int _Radix);
-  __MINGW_EXTENSION _CRTIMP __int64 __cdecl _strtoi64_l(const char *_String,char **_EndPtr,int _Radix,_locale_t _Locale);
-  __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64(const char *_String,char **_EndPtr,int _Radix);
-  __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64_l(const char *_String,char **_EndPtr,int _Radix,_locale_t _Locale);
   ldiv_t __cdecl ldiv(long _Numerator,long _Denominator);
   _CRTIMP int __cdecl mblen(const char *_Ch,size_t _MaxCount);
   _CRTIMP int __cdecl _mblen_l(const char *_Ch,size_t _MaxCount,_locale_t _Locale);
@@ -361,10 +351,6 @@ float __cdecl __MINGW_NOTHROW strtof(const char * __restrict__ _Str,char ** __re
 #endif /* __NO_ISOCEXT */
   _CRTIMP float __cdecl _strtof_l(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,_locale_t _Locale);
   _CRTIMP double __cdecl _strtod_l(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,_locale_t _Locale);
-  long __cdecl strtol(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,int _Radix);
-  _CRTIMP long __cdecl _strtol_l(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,int _Radix,_locale_t _Locale);
-  unsigned long __cdecl strtoul(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,int _Radix);
-  _CRTIMP unsigned long __cdecl _strtoul_l(const char * __restrict__ _Str,char ** __restrict__ _EndPtr,int _Radix,_locale_t _Locale);
   _CRTIMP int __cdecl wctomb(char *_MbCh,wchar_t _WCh) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   _CRTIMP int __cdecl _wctomb_l(char *_MbCh,wchar_t _WCh,_locale_t _Locale) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
   _CRTIMP size_t __cdecl wcstombs(char * __restrict__ _Dest,const wchar_t * __restrict__ _Source,size_t _MaxCount) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
@@ -506,22 +492,6 @@ unsigned long __cdecl _lrotr(unsigned long,int);
 #ifndef __CRT__NO_INLINE
   __MINGW_EXTENSION __CRT_INLINE long long __cdecl llabs(long long _j) { return (_j >= 0 ? _j : -_j); }
 #endif
-
-  __MINGW_EXTENSION long long  __cdecl strtoll(const char * __restrict__, char ** __restrict, int);
-  __MINGW_EXTENSION unsigned long long  __cdecl strtoull(const char * __restrict__, char ** __restrict__, int);
-
-  /* these are stubs for MS _i64 versions */
-  __MINGW_EXTENSION long long  __cdecl atoll (const char *);
-
-#ifndef __STRICT_ANSI__
-  __MINGW_EXTENSION long long  __cdecl wtoll (const wchar_t *);
-
-  /* __CRT_INLINE using non-ansi functions */
-#ifndef __CRT__NO_INLINE
-  __MINGW_EXTENSION __CRT_INLINE long long  __cdecl wtoll (const wchar_t * _w) { return _wtoi64 (_w); }
-#endif /* !__CRT__NO_INLINE */
-#endif /* (__STRICT_ANSI__)  */
-
 #endif /* !__NO_ISOCEXT */
 
 #if defined(_DEBUG) && defined(_CRTDBG_MAP_ALLOC)
@@ -531,6 +501,62 @@ unsigned long __cdecl _lrotr(unsigned long,int);
   _CRTIMP errno_t __cdecl _dupenv_s(char **_PBuffer,size_t *_PBufferSizeInBytes,const char *_VarName);
 #if defined(_DEBUG) && defined(_CRTDBG_MAP_ALLOC)
 #pragma pop_macro("_dupenv_s")
+#endif
+
+/*******************************************************************************
+ * Functions to convert strings to integer values.
+ */
+
+/**
+ * Standard C functions.
+ */
+
+int __cdecl atoi (const char *);
+long __cdecl atol (const char *);
+__MINGW_EXTENSION long long  __cdecl atoll (const char *);
+
+long __cdecl strtol (const char *__restrict__, char **__restrict__, int);
+unsigned long __cdecl strtoul (const char *__restrict__, char **__restrict__, int);
+__MINGW_EXTENSION long long  __cdecl strtoll (const char *__restrict__, char **__restrict, int);
+__MINGW_EXTENSION unsigned long long  __cdecl strtoull (const char *__restrict__, char **__restrict__, int);
+
+/**
+ * Microsoft-specific functions.
+ *
+ * Function `wtoll` is mingw-w64 extension.
+ */
+
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64 (const char *);
+
+#ifndef __STRICT_ANSI__
+__MINGW_EXTENSION long long __cdecl wtoll (const wchar_t *);
+
+#ifndef __CRT__NO_INLINE
+__MINGW_EXTENSION __CRT_INLINE long long __cdecl wtoll (const wchar_t *_w) {
+  return _wtoi64 (_w);
+}
+#endif /* __CRT__NO_INLINE */
+#endif /* __STRICT_ANSI__  */
+
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _strtoi64 (const char *, char **, int);
+__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64 (const char *, char **, int);
+
+/**
+ * Locale-specific variants; these are Microsoft-specific.
+ *
+ * They are available since msvcr80.dll;
+ * they are also available in msvcrt.dll since Vista.
+ */
+
+#if __MSVCRT_VERSION__ >= 0x0800 || (__MSVCRT_VERSION__ == 0x0600 && _WIN32_WINNT >= 0x0600)
+_CRTIMP int __cdecl _atoi_l (const char *, _locale_t);
+_CRTIMP long __cdecl _atol_l (const char *, _locale_t);
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _atoi64_l (const char *, _locale_t);
+
+_CRTIMP long __cdecl _strtol_l (const char *__restrict__, char **__restrict__, int, _locale_t);
+_CRTIMP unsigned long __cdecl _strtoul_l (const char *__restrict__, char **__restrict__, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _strtoi64_l (const char *, char **, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _strtoui64_l (const char *, char **, int, _locale_t);
 #endif
 
 /*******************************************************************************
