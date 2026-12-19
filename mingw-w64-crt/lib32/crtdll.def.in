@@ -612,8 +612,8 @@ _heapmin
 _heapset
 _heapwalk
 _mbctype DATA
-_wtoi
-_wtol
+; _wtoi; provided by emu
+; _wtol; provided by emu
 
 ; This is list of symbols added in Win32s 1.30, available since Windows NT 3.51, but not available in Win9x
 ; _itow; provided by emu

@@ -9,8 +9,15 @@
 /**
  * This file contains common implementation for the following functions:
  *
+ * - _wtoi
+ * - _wtol
  * - _atoi64, atoll
  * - _wtoi64, _wtoll
+ *
+ * Functions `_wtoi` and `_wtol` are missing in:
+ *
+ * - crtdll.dll on Windows NT 3.1
+ * - msvcrt10.dll
  *
  * Functions `_atoi64` and `_wtoi64` are available since msvcrt.dll.
  * Functions `atoll` and `_wtoll` are available since msvcr120.dll.

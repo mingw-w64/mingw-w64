@@ -107,12 +107,8 @@ __MINGW_EXTENSION _CRTIMP unsigned long long __cdecl wcstoull (const wchar_t *__
  * Function `wtoll` is mingw-w64 extension.
  */
 
-/* These are available since msvcrt20.dll */
-#if __MSVCRT_VERSION__ >= 0x0200
 _CRTIMP int __cdecl _wtoi (const wchar_t *);
 _CRTIMP long __cdecl _wtol (const wchar_t *);
-#endif
-
 __MINGW_EXTENSION _CRTIMP long long __cdecl _wtoll (const wchar_t *);
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64 (const wchar_t *);
 
