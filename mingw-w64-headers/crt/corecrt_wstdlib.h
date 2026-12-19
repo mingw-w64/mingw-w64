@@ -116,8 +116,8 @@ _CRTIMP long __cdecl _wtol (const wchar_t *);
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64 (const wchar_t *);
 #endif
 
-__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64 (const wchar_t *, wchar_t **, int);
-__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64 (const wchar_t *, wchar_t **, int);
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64 (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64 (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 
 /**
  * Locale-specific variants; these are Microsoft-specific.
@@ -133,8 +133,8 @@ __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64_l (const wchar_t *, _locale_t)
 
 _CRTIMP long __cdecl _wcstol_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
 _CRTIMP unsigned long __cdecl _wcstoul_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
-__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64_l (const wchar_t *, wchar_t **, int, _locale_t);
-__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64_l (const wchar_t *, wchar_t **, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
+__MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64_l (const wchar_t *__restrict__, wchar_t **__restrict__, int, _locale_t);
 #endif
 
 /*******************************************************************************
