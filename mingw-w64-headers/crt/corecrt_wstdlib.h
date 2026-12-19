@@ -113,8 +113,7 @@ _CRTIMP int __cdecl _wtoi (const wchar_t *);
 _CRTIMP long __cdecl _wtol (const wchar_t *);
 #endif
 
-/* These are available since msvcrt.dll */
-#if __MSVCRT_VERSION__ >= 0x0600
+__MINGW_EXTENSION _CRTIMP long long __cdecl _wtoll (const wchar_t *);
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wtoi64 (const wchar_t *);
 
 #ifndef __STRICT_ANSI__
@@ -126,7 +125,6 @@ __MINGW_EXTENSION __CRT_INLINE long long __cdecl wtoll (const wchar_t *_w) {
 }
 #endif /* __CRT__NO_INLINE */
 #endif /* __STRICT_ANSI__  */
-#endif
 
 __MINGW_EXTENSION _CRTIMP __int64 __cdecl _wcstoi64 (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 __MINGW_EXTENSION _CRTIMP unsigned __int64 __cdecl _wcstoui64 (const wchar_t *__restrict__, wchar_t **__restrict__, int);

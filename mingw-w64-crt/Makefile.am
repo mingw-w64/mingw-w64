@@ -977,7 +977,8 @@ src_pre_msvcrt60=\
   stdio/mingw_dummy__lock.c \
   stdlib/_atoi64.c \
   stdlib/_ui64toa.c \
-  stdlib/_ui64tow.c
+  stdlib/_ui64tow.c \
+  stdlib/_wtoi64.c
 
 src_pre_msvcr70=\
   ctype/__pctype_func.c \

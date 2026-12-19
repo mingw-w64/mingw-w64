@@ -10,12 +10,15 @@
  * This file contains common implementation for the following functions:
  *
  * - _atoi64, atoll
+ * - _wtoi64, _wtoll
  *
- * Function `_atoi64` is available since msvcrt.dll.
- * Function `atoll` is available since msvcr120.dll.
+ * Functions `_atoi64` and `_wtoi64` are available since msvcrt.dll.
+ * Functions `atoll` and `_wtoll` are available since msvcr120.dll.
  *
  * Functions `_atoi64` and `atoll` are equivalent; for CRTs where `_atoi64` is
  * available but `atoll` is not, `atoll` is defined as an alias for `_atoi64`.
+ *
+ * Same applies to `_wtoi64` and `_wtoll`.
  *
  * Before including this file, the following macros must be defined:
  *
