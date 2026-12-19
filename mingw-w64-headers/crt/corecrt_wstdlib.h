@@ -98,6 +98,8 @@ _CRT_BEGIN_C_HEADER
 
 long __cdecl wcstol (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 unsigned long __cdecl wcstoul (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+__MINGW_EXTENSION long long __cdecl wcstoll (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+__MINGW_EXTENSION unsigned long long __cdecl wcstoull (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 
 /**
  * Microsoft-specific functions.
