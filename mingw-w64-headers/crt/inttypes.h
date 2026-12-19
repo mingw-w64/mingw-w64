@@ -326,8 +326,8 @@ typedef struct {
   intmax_t rem;
 } imaxdiv_t;
 
-intmax_t __cdecl imaxabs (intmax_t);
-imaxdiv_t __cdecl imaxdiv (intmax_t, intmax_t);
+_CRTIMP intmax_t __cdecl imaxabs (intmax_t);
+_CRTIMP imaxdiv_t __cdecl imaxdiv (intmax_t, intmax_t);
 
 #ifndef __CRT__NO_INLINE
 __CRT_INLINE intmax_t __cdecl imaxabs (intmax_t j) {
@@ -339,11 +339,11 @@ __CRT_INLINE intmax_t __cdecl imaxabs (intmax_t j) {
  * Functions to convert strings to integer values.
  */
 
-intmax_t __cdecl strtoimax (const char *__restrict__,  char **__restrict__, int);
-uintmax_t __cdecl strtoumax (const char *__restrict__, char **__restrict__, int);
+_CRTIMP intmax_t __cdecl strtoimax (const char *__restrict__,  char **__restrict__, int);
+_CRTIMP uintmax_t __cdecl strtoumax (const char *__restrict__, char **__restrict__, int);
 
-intmax_t __cdecl wcstoimax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
-uintmax_t __cdecl wcstoumax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+_CRTIMP intmax_t __cdecl wcstoimax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
+_CRTIMP uintmax_t __cdecl wcstoumax (const wchar_t *__restrict__, wchar_t **__restrict__, int);
 
 _CRT_END_C_HEADER
 
