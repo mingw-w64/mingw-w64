@@ -2334,4 +2334,5 @@ wscanf
 wscanf_s
 
 #define CRTAPP
+#define NO_SET_APP_TYPE_ALIAS
 #include "crt-aliases.def.in"

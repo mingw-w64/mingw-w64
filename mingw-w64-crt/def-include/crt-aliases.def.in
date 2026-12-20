@@ -560,6 +560,13 @@ F64(_wutime == _wutime64)
 #endif
 #endif
 
+#ifndef UCRTBASE
+; This is list of symbols which are present in UCRT but not in msvcrt
+#ifndef NO_SET_APP_TYPE_ALIAS
+_set_app_type == __set_app_type
+#endif
+#endif
+
 ; This is list of symbols which are present in msvcrt but not in UCRT
 #ifdef UCRTBASE
 __lconv_init == __initialize_lconv_for_unsigned_char

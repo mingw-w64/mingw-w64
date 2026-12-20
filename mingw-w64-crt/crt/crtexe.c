@@ -59,7 +59,7 @@ TENTATIVE_DECL PIMAGE_TLS_CALLBACK __dyn_tls_init_callback;
 
 TENTATIVE_DECL _PVFV __mingw_register_thread_local_exe_atexit_callback_ptr;
 
-static int __mingw_app_type;
+static _crt_app_type app_type = _crt_unknown_app;
 
 extern void __main(void);
 extern void _pei386_runtime_relocator (void);
@@ -132,7 +132,7 @@ __MINGW_ATTRIB_NORETURN int WinMainCRTStartup (void);
 __attribute__((used)) /* required due to GNU LD bug: https://sourceware.org/bugzilla/show_bug.cgi?id=30300 */
 __MINGW_ATTRIB_NORETURN int WinMainCRTStartup (void)
 {
-  __mingw_app_type = 1;
+  app_type = _crt_gui_app;
   __tmainCRTStartup ();
 }
 
@@ -140,7 +140,7 @@ __MINGW_ATTRIB_NORETURN int mainCRTStartup (void);
 __attribute__((used)) /* required due to GNU LD bug: https://sourceware.org/bugzilla/show_bug.cgi?id=30300 */
 __MINGW_ATTRIB_NORETURN int mainCRTStartup (void)
 {
-  __mingw_app_type = 0;
+  app_type = _crt_console_app;
   __tmainCRTStartup ();
 }
 
@@ -193,10 +193,7 @@ __tmainCRTStartup (void)
 	_set_invalid_parameter_handler (__mingw_invalidParameterHandler);
 	_fpreset ();
 
-	if (__mingw_app_type)
-	  __set_app_type (_crt_gui_app);
-	else
-	  __set_app_type (_crt_console_app);
+	_set_app_type (app_type);
 
 	*__p__fmode () = _fmode;
 	*__p__commode () = _commode;
