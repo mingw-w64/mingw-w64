@@ -118,6 +118,7 @@ testcase_progs = \
   t_excpt_int_overflow \
   t_excpt_int_overflow_thrd \
   t_exp_denormal \
+  t_expf_fast_math \
   t_expm1 \
   t_fctptr \
   t_fesetenv \
@@ -248,6 +249,7 @@ endif
 # For C++ targets, we have to explicitly specify source files so that
 # Automake does not assume .c extension.
 t_cpp_dtor_atexit_order_SOURCES = t_cpp_dtor_atexit_order.cpp
+t_expf_fast_math_SOURCES = t_expf_fast_math.cpp
 t_intrin_cpp_SOURCES = t_intrin_cpp.cpp
 t_iostream_SOURCES = t_iostream.cpp
 t_isfine_SOURCES = t_isfine.cpp
@@ -259,6 +261,7 @@ t_trycatch_SOURCES = t_trycatch.cpp
 # On arm64ec, link all C++ tests statically; the toolchain (and the C++ DLL in
 # PATH) may be regular native aarch64, but we build and run arm64ec binaries.
 t_cpp_dtor_atexit_order_LDFLAGS = $(AM_LDFLAGS)
+t_expf_fast_math_LDFLAGS = $(AM_LDFLAGS)
 t_intrin_cpp_LDFLAGS = $(AM_LDFLAGS)
 t_iostream_LDFLAGS = $(AM_LDFLAGS)
 t_isfine_LDFLAGS = $(AM_LDFLAGS)
@@ -269,6 +272,7 @@ t_trycatch_LDFLAGS = $(AM_LDFLAGS)
 
 if ARM64EC
 t_cpp_dtor_atexit_order_LDFLAGS += -static
+t_expf_fast_math_LDFLAGS += -static
 t_intrin_cpp_LDFLAGS += -static
 t_iostream_LDFLAGS += -static
 t_isfine_LDFLAGS += -static
@@ -297,6 +301,9 @@ t_tls_ansi_CFLAGS = -std=c89 $(AM_CFLAGS)
 
 # Compile t_tls_c11 in C11 mode
 t_tls_c11_CFLAGS = -std=c11 $(AM_CFLAGS)
+
+# Make a recursive wrapper fail with a stack overflow instead of looping.
+t_expf_fast_math_CXXFLAGS = $(AM_CXXFLAGS) -ffast-math -fno-optimize-sibling-calls
 
 # Compile t_matherr without math builtin functions (needed for _matherr)
 t_matherr_CFLAGS = -fno-builtin $(AM_CFLAGS)
