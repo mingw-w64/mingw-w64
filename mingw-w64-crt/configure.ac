@@ -331,6 +331,19 @@ AC_ARG_ENABLE([tests-unicode],
 AM_CONDITIONAL([ENABLE_TESTS_UNICODE],[test x$enable_tests_unicode = xyes])
 AC_MSG_RESULT([$enable_tests_unicode])
 
+AC_MSG_CHECKING([whether the compiler supports -fno-auto-import])
+saved_CFLAGS="$CFLAGS"
+CFLAGS="$CFLAGS -fno-auto-import"
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+    [cc_supports_noautoimport=yes],[cc_supports_noautoimport=no])
+CFLAGS="$saved_CFLAGS"
+AC_MSG_RESULT([$cc_supports_noautoimport])
+AS_CASE([$cc_supports_noautoimport],
+  [yes],[AS_VAR_SET([NOAUTOIMPORT_CFLAGS],["-fno-auto-import"]) AS_VAR_SET([NOAUTOIMPORT_CFLAGS64])],
+  [AS_VAR_SET([NOAUTOIMPORT_CFLAGS]) AS_VAR_SET([NOAUTOIMPORT_CFLAGS64],["-mcmodel=small"])])
+AC_SUBST([NOAUTOIMPORT_CFLAGS])
+AC_SUBST([NOAUTOIMPORT_CFLAGS64])
+
 # Checks for libraries.
 
 # Checks for header files.
