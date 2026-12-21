@@ -20,11 +20,13 @@
  * This would result in `assert` macro silently terminating the process without
  * producing any output.
  *
- * CRT function `_wassert` is available since msvcr80.dll, and msvcrt.dll
- * since Windows Vista. Only attempt to set `stderr` to Unicode translation
- * mode with msvcrt.dll, or msvcr80.dll and later.
+ * `_wassert` function in msvcr80.dll does not print anything to stderr if it
+ * points to non-console output (e.g. file or pipe) and the `_O_U8TEXT` is set.
+ *
+ * So skip setting the `stderr` to UTF-8 translation via `_O_U8TEXT` for
+ * crtdll.dll, msvcrt20.dll, msvcrt40.dll and msvcr80.dll.
  */
-#if __MSVCRT_VERSION__ == 0x0600 || __MSVCRT_VERSION__ >= 0x0800
+#if __MSVCRT_VERSION__ == 0x0100 || (__MSVCRT_VERSION__ >= 0x0600 && __MSVCRT_VERSION__ < 0x0800) || __MSVCRT_VERSION__ >= 0x0900
 #define TEST_UNICODE_MODE
 #endif
 
@@ -67,7 +69,9 @@ int main(int argc, char *argv[]) {
             size += read(pipefd[0], &buf[size], sizeof(buf) - size);
         }
         close(pipefd[0]);
+        write(STDOUT_FILENO, "=== CHILD STDERR BEGIN ===\n", 27);
         write(STDOUT_FILENO, buf, size);
+        write(STDOUT_FILENO, "=== CHILD STDERR END ===\n", 25);
 
         return 0;
     }
