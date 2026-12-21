@@ -31,6 +31,11 @@ static void __cdecl mingw_test_invalid_parameter_handler (
   unsigned int line,
   uintptr_t pReserved
 ) {
+  /* Calling fprintf() function may trigger invalid_parameter_handler, so prevent infinite recursion */
+  static int called = 0;
+  if (called)
+    _exit(3);
+  called = 1;
   fprintf(stderr, "Invalid parameter: %ls", expression);
   /* Additional arguments are non-NULL only for debug CRT DLLs */
   if (function)
