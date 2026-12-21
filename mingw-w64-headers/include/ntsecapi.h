@@ -1749,11 +1749,15 @@ typedef enum _SE_ADT_PARAMETER_TYPE {
     PUCHAR SubAuthReturnBuffer;
   } MSV1_0_SUBAUTH_RESPONSE,*PMSV1_0_SUBAUTH_RESPONSE;
 
+#if _WIN32_WINNT >= 0x0501
 #define RtlGenRandom SystemFunction036
+#endif
 #define RtlEncryptMemory SystemFunction040
 #define RtlDecryptMemory SystemFunction041
 
+#if _WIN32_WINNT >= 0x0501
   BOOLEAN WINAPI RtlGenRandom(PVOID RandomBuffer,ULONG RandomBufferLength);
+#endif
 
 #define RTL_ENCRYPT_MEMORY_SIZE 8
 #define RTL_ENCRYPT_OPTION_CROSS_PROCESS 0x01
