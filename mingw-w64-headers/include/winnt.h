@@ -2531,6 +2531,43 @@ extern "C" {
 #define PF_TEMPORAL_LEVEL_3 2
 #define PF_NON_TEMPORAL_LEVEL_ALL 3
 
+/*
+ * Define coprocessor access intrinsics.  Coprocessor 15 contains
+ * registers for the MMU, cache, TLB, feature bits, core
+ * identification and performance counters.
+ */
+
+/* op0=2/3 encodings, use with _Read/WriteStatusReg */
+#define ARM64_SYSREG(op0, op1, crn, crm, op2) \
+        ( ((op0 & 1) << 14) | \
+          ((op1 & 7) << 11) | \
+          ((crn & 15) << 7) | \
+          ((crm & 15) << 3) | \
+          ((op2 & 7) << 0) )
+
+/* op0=1 encodings, use with __sys */
+#define ARM64_SYSINSTR(op0, op1, crn, crm, op2) \
+        ( ((op1 & 7) << 11) | \
+          ((crn & 15) << 7) | \
+          ((crm & 15) << 3) | \
+          ((op2 & 7) << 0) )
+
+#define ARM64_SYSREG_OP1(_Reg_) (((_Reg_) >> 11) & 7)
+#define ARM64_SYSREG_CRN(_Reg_) (((_Reg_) >> 7) & 15)
+#define ARM64_SYSREG_CRM(_Reg_) (((_Reg_) >> 3) & 15)
+#define ARM64_SYSREG_OP2(_Reg_) ((_Reg_) & 7)
+
+#define ARM64_CNTVCT            ARM64_SYSREG(3,3,14, 0,2)  /* Generic Timer counter register */
+#define ARM64_CNTVCT_EL0        ARM64_SYSREG(3,3,14, 0,2)  /* Generic Timer counter register */
+#define ARM64_CNTFRQ_EL0        ARM64_SYSREG(3,3,14, 0,0)  /* Counter-timer Frequency register */
+#define ARM64_PMCCNTR_EL0       ARM64_SYSREG(3,3, 9,13,0)  /* Cycle Count Register [CP15_PMCCNTR] */
+#define ARM64_PMSELR_EL0        ARM64_SYSREG(3,3, 9,12,5)  /* Event Counter Selection Register [CP15_PMSELR] */
+#define ARM64_PMXEVCNTR_EL0     ARM64_SYSREG(3,3, 9,13,2)  /* Event Count Register [CP15_PMXEVCNTR] */
+#define ARM64_PMXEVCNTRn_EL0(n) ARM64_SYSREG(3,3,14, 8+((n)/8), (n)%8)    /* Direct Event Count Register [n/a] */
+#define ARM64_TPIDR_EL0         ARM64_SYSREG(3,3,13, 0,2)  /* Thread ID Register, User Read/Write [CP15_TPIDRURW] */
+#define ARM64_TPIDRRO_EL0       ARM64_SYSREG(3,3,13, 0,3)  /* Thread ID Register, User Read Only [CP15_TPIDRURO] */
+#define ARM64_TPIDR_EL1         ARM64_SYSREG(3,0,13, 0,4)  /* Thread ID Register, Privileged Only [CP15_TPIDRPRW] */
+
 #ifdef __cplusplus
   }
 #endif
