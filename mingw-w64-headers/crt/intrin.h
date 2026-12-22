@@ -250,8 +250,8 @@ _CRT_BEGIN_C_HEADER
     __MACHINEX86_ANY(unsigned short __cdecl outpw(unsigned short,unsigned short))
     __MACHINEARM_ANY(void __cdecl __prefetch(const void *addr))
     __MACHINEARM32(int _ReadStatusReg(int))
-    __MACHINEX86_ANY(void *_ReturnAddress(void))
-    __MACHINEARM32(void *_ReturnAddress(void))
+    __MACHINEARM64(__int64 _ReadStatusReg(int))
+    __MACHINE(void *_ReturnAddress(void))
 #pragma push_macro ("_rotl")
 #undef _rotl
     __MACHINE(unsigned int __cdecl _rotl(unsigned int,int))
@@ -277,6 +277,7 @@ _CRT_BEGIN_C_HEADER
     __MACHINEARM32(int __swi(unsigned,...))
     __MACHINEX86_ANY(__MINGW_EXTENSION unsigned __int64 __ull_rshift(unsigned __int64,int))
     __MACHINEARM32(void _WriteStatusReg(int,int,int))
+    __MACHINEARM64(void _WriteStatusReg(int, __int64))
     __MACHINEX86_ANY(void *_AddressOfReturnAddress(void))
 
 #if !defined(__GNUC__) || (!defined(__MMX__) && !defined(__MINGW_FORCE_SYS_INTRINS))
