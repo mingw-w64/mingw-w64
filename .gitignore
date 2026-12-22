@@ -1,6 +1,7 @@
 # Temporary files
 *~
 .*
+!.github/
 
 # Compiled files
 *.o
