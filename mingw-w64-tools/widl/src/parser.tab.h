@@ -53,7 +53,7 @@
 extern int parser_debug;
 #endif
 /* "%code requires" blocks.  */
-#line 111 "tools/widl/parser.y"
+#line 112 "tools/widl/parser.y"
 
 
 #define PARSER_LTYPE struct location
@@ -290,7 +290,7 @@ extern int parser_debug;
 #if ! defined PARSER_STYPE && ! defined PARSER_STYPE_IS_DECLARED
 union PARSER_STYPE
 {
-#line 135 "tools/widl/parser.y"
+#line 136 "tools/widl/parser.y"
 
 	attr_t *attr;
 	attr_list_t *attr_list;
@@ -350,7 +350,7 @@ struct PARSER_LTYPE
 int parser_parse (void);
 
 /* "%code provides" blocks.  */
-#line 118 "tools/widl/parser.y"
+#line 119 "tools/widl/parser.y"
 
 
 int parser_lex( PARSER_STYPE *yylval, PARSER_LTYPE *yylloc );
