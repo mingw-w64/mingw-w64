@@ -154,7 +154,7 @@ static inline int GetDigit (STRTOINT_IMPL_CHARTYPE c) {
 
 STRTOINT_IMPL_TYPE STRTOINT_IMPL_FUNCNAME (
   const STRTOINT_IMPL_CHARTYPE *__restrict__ str,
-  STRTOINT_IMPL_CHARTYPE **__restrict__ ptr,
+  STRTOINT_IMPL_CHARTYPE **__restrict__ endptr,
   int base
 ) {
   /**
@@ -211,7 +211,7 @@ STRTOINT_IMPL_TYPE STRTOINT_IMPL_FUNCNAME (
 
   /**
    * If `str` does not contain valid subject sequence, no conversion can be
-   * performed; if `ptr` is non-NULL, we must store `str` as-is in there.
+   * performed; if `endptr` is non-NULL, we must store `str` as-is in there.
    */
   int digit = GetDigit (next[0]);
 
@@ -228,7 +228,7 @@ STRTOINT_IMPL_TYPE STRTOINT_IMPL_FUNCNAME (
    */
   STRTOINT_IMPL_UNSIGNED STRTOINT_IMPL_TYPE value = 0;
   /**
-   * This is set to `1` if overflow has occurred; when `ptr` is non-NULL,
+   * This is set to `1` if overflow has occurred; when `endptr` is non-NULL,
    * we must continue processing until we reach the end of subject sequence.
    */
   int overflow = 0;
@@ -240,8 +240,8 @@ STRTOINT_IMPL_TYPE STRTOINT_IMPL_FUNCNAME (
     digit = GetDigit (next[0]);
 
     if (!(digit >= 0 && digit < base)) {
-      if (ptr != NULL) {
-        *ptr = (STRTOINT_IMPL_CHARTYPE *) next;
+      if (endptr != NULL) {
+        *endptr = (STRTOINT_IMPL_CHARTYPE *) next;
       }
 
       break;
@@ -250,7 +250,7 @@ STRTOINT_IMPL_TYPE STRTOINT_IMPL_FUNCNAME (
     if (!overflow && __builtin_mul_overflow (value, base, &value)) {
       overflow = 1;
 
-      if (ptr == NULL) {
+      if (endptr == NULL) {
         break;
       }
     }
@@ -258,7 +258,7 @@ STRTOINT_IMPL_TYPE STRTOINT_IMPL_FUNCNAME (
     if (!overflow && __builtin_add_overflow (value, digit, &value)) {
       overflow = 1;
 
-      if (ptr == NULL) {
+      if (endptr == NULL) {
         break;
       }
     }
@@ -293,8 +293,8 @@ STRTOINT_IMPL_TYPE STRTOINT_IMPL_FUNCNAME (
 einval:
   errno = EINVAL;
 
-  if (ptr != NULL) {
-    *ptr = (STRTOINT_IMPL_CHARTYPE *) str;
+  if (endptr != NULL) {
+    *endptr = (STRTOINT_IMPL_CHARTYPE *) str;
   }
 
   return 0;
