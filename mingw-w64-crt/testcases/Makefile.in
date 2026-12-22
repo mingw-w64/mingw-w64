@@ -216,8 +216,11 @@ am__EXEEXT_2 = t_intrin$(EXEEXT) t_intrin_cpp$(EXEEXT) \
 @ENABLE_TESTS_UNICODE_TRUE@	t_tmain$(EXEEXT)
 am__EXEEXT_6 = t__fstat_all$(EXEEXT) t__stat_all$(EXEEXT) \
 	t__sys_errlist$(EXEEXT) t_aligned_alloc$(EXEEXT) \
-	t_ansi_io$(EXEEXT) t_assert$(EXEEXT) t_btowc$(EXEEXT) \
-	t_char16_t$(EXEEXT) t_cpp_dtor_atexit_order$(EXEEXT) \
+	t_ansi_io$(EXEEXT) t_assert$(EXEEXT) t_atoi$(EXEEXT) \
+	t_wtoi$(EXEEXT) t_atol$(EXEEXT) t_wtol$(EXEEXT) \
+	t_atoll$(EXEEXT) t_wtoll$(EXEEXT) t_atoi64$(EXEEXT) \
+	t_wtoi64$(EXEEXT) t_btowc$(EXEEXT) t_char16_t$(EXEEXT) \
+	t_cpp_dtor_atexit_order$(EXEEXT) \
 	t_crtxp_callback_order$(EXEEXT) t_ctype$(EXEEXT) \
 	t_excpt_gcc_cpp$(EXEEXT) t_excpt_int_divzero$(EXEEXT) \
 	t_excpt_int_divzero_thrd$(EXEEXT) \
@@ -550,6 +553,22 @@ t_assert_SOURCES = t_assert.c
 t_assert_OBJECTS = t_assert.$(OBJEXT)
 t_assert_LDADD = $(LDADD)
 t_assert_DEPENDENCIES = $(builddir)/libtest.a
+t_atoi_SOURCES = t_atoi.c
+t_atoi_OBJECTS = t_atoi.$(OBJEXT)
+t_atoi_LDADD = $(LDADD)
+t_atoi_DEPENDENCIES = $(builddir)/libtest.a
+t_atoi64_SOURCES = t_atoi64.c
+t_atoi64_OBJECTS = t_atoi64.$(OBJEXT)
+t_atoi64_LDADD = $(LDADD)
+t_atoi64_DEPENDENCIES = $(builddir)/libtest.a
+t_atol_SOURCES = t_atol.c
+t_atol_OBJECTS = t_atol.$(OBJEXT)
+t_atol_LDADD = $(LDADD)
+t_atol_DEPENDENCIES = $(builddir)/libtest.a
+t_atoll_SOURCES = t_atoll.c
+t_atoll_OBJECTS = t_atoll.$(OBJEXT)
+t_atoll_LDADD = $(LDADD)
+t_atoll_DEPENDENCIES = $(builddir)/libtest.a
 t_btowc_SOURCES = t_btowc.c
 t_btowc_OBJECTS = t_btowc.$(OBJEXT)
 t_btowc_LDADD = $(LDADD)
@@ -1111,6 +1130,22 @@ t_wreaddir_SOURCES = t_wreaddir.c
 t_wreaddir_OBJECTS = t_wreaddir.$(OBJEXT)
 t_wreaddir_LDADD = $(LDADD)
 t_wreaddir_DEPENDENCIES = $(builddir)/libtest.a
+t_wtoi_SOURCES = t_wtoi.c
+t_wtoi_OBJECTS = t_wtoi.$(OBJEXT)
+t_wtoi_LDADD = $(LDADD)
+t_wtoi_DEPENDENCIES = $(builddir)/libtest.a
+t_wtoi64_SOURCES = t_wtoi64.c
+t_wtoi64_OBJECTS = t_wtoi64.$(OBJEXT)
+t_wtoi64_LDADD = $(LDADD)
+t_wtoi64_DEPENDENCIES = $(builddir)/libtest.a
+t_wtol_SOURCES = t_wtol.c
+t_wtol_OBJECTS = t_wtol.$(OBJEXT)
+t_wtol_LDADD = $(LDADD)
+t_wtol_DEPENDENCIES = $(builddir)/libtest.a
+t_wtoll_SOURCES = t_wtoll.c
+t_wtoll_OBJECTS = t_wtoll.$(OBJEXT)
+t_wtoll_LDADD = $(LDADD)
+t_wtoll_DEPENDENCIES = $(builddir)/libtest.a
 am__tests32_cabs_SOURCES_DIST = complex/main.c
 @LIB32_TRUE@am_tests32_cabs_OBJECTS =  \
 @LIB32_TRUE@	complex/tests32_cabs-main.$(OBJEXT)
@@ -1483,7 +1518,9 @@ am__depfiles_remade = ./$(DEPDIR)/libtest.Po \
 	./$(DEPDIR)/t__sys_errlist.Po \
 	./$(DEPDIR)/t__wstat_all-t__wstat_all.Po \
 	./$(DEPDIR)/t_aligned_alloc.Po ./$(DEPDIR)/t_ansi_io.Po \
-	./$(DEPDIR)/t_assert.Po ./$(DEPDIR)/t_btowc.Po \
+	./$(DEPDIR)/t_assert.Po ./$(DEPDIR)/t_atoi.Po \
+	./$(DEPDIR)/t_atoi64.Po ./$(DEPDIR)/t_atol.Po \
+	./$(DEPDIR)/t_atoll.Po ./$(DEPDIR)/t_btowc.Po \
 	./$(DEPDIR)/t_char16_t.Po \
 	./$(DEPDIR)/t_cpp_dtor_atexit_order.Po \
 	./$(DEPDIR)/t_crtxp_callback_order.Po ./$(DEPDIR)/t_ctype.Po \
@@ -1557,8 +1594,9 @@ am__depfiles_remade = ./$(DEPDIR)/libtest.Po \
 	./$(DEPDIR)/t_wcsrtombs.Po ./$(DEPDIR)/t_wcstok_s.Po \
 	./$(DEPDIR)/t_wctob.Po ./$(DEPDIR)/t_wctype.Po \
 	./$(DEPDIR)/t_winmain.Po ./$(DEPDIR)/t_winmain_assert.Po \
-	./$(DEPDIR)/t_wreaddir.Po \
-	complex/$(DEPDIR)/tests32_cabs-main.Po \
+	./$(DEPDIR)/t_wreaddir.Po ./$(DEPDIR)/t_wtoi.Po \
+	./$(DEPDIR)/t_wtoi64.Po ./$(DEPDIR)/t_wtol.Po \
+	./$(DEPDIR)/t_wtoll.Po complex/$(DEPDIR)/tests32_cabs-main.Po \
 	complex/$(DEPDIR)/tests32_cacos-main.Po \
 	complex/$(DEPDIR)/tests32_cacosh-main.Po \
 	complex/$(DEPDIR)/tests32_carg-main.Po \
@@ -1771,18 +1809,18 @@ SOURCES = $(libtest_a_SOURCES) $(tests32_libnewcomplextests_a_SOURCES) \
 	$(tests64_libnewcomplextestsf_a_SOURCES) \
 	$(tests64_libnewcomplextestsld_a_SOURCES) t__fstat_all.c \
 	t__stat_all.c t__sys_errlist.c t__wstat_all.c \
-	t_aligned_alloc.c t_ansi_io.c t_assert.c t_btowc.c \
-	t_char16_t.c $(t_cpp_dtor_atexit_order_SOURCES) \
-	t_crtxp_callback_order.c t_ctype.c t_excpt_gcc_cpp.c \
-	t_excpt_int_divzero.c t_excpt_int_divzero_thrd.c \
-	t_excpt_int_overflow.c t_excpt_int_overflow_thrd.c \
-	t_exp_denormal.c t_expm1.c t_fctptr.c t_fesetenv.c \
-	t_fesetenv_fp10.c t_fesetenv_fp4.c t_fesetenv_fp8.c \
-	t_findfirst.c t_float.c t_fmod.c t_format_Z.c t_format_Z0.c \
-	t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c t_fseeko64.c \
-	t_fstat.c t_fstat_f64.c t_fstat_t64.c t_fstat_t64_f64.c \
-	t_global_ctors.c t_i64toa.c t_i64tow.c t_imagebase.c \
-	t_intrin.c $(t_intrin_cpp_SOURCES) t_intrinc.c \
+	t_aligned_alloc.c t_ansi_io.c t_assert.c t_atoi.c t_atoi64.c \
+	t_atol.c t_atoll.c t_btowc.c t_char16_t.c \
+	$(t_cpp_dtor_atexit_order_SOURCES) t_crtxp_callback_order.c \
+	t_ctype.c t_excpt_gcc_cpp.c t_excpt_int_divzero.c \
+	t_excpt_int_divzero_thrd.c t_excpt_int_overflow.c \
+	t_excpt_int_overflow_thrd.c t_exp_denormal.c t_expm1.c \
+	t_fctptr.c t_fesetenv.c t_fesetenv_fp10.c t_fesetenv_fp4.c \
+	t_fesetenv_fp8.c t_findfirst.c t_float.c t_fmod.c t_format_Z.c \
+	t_format_Z0.c t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c \
+	t_fseeko64.c t_fstat.c t_fstat_f64.c t_fstat_t64.c \
+	t_fstat_t64_f64.c t_global_ctors.c t_i64toa.c t_i64tow.c \
+	t_imagebase.c t_intrin.c $(t_intrin_cpp_SOURCES) t_intrinc.c \
 	$(t_iostream_SOURCES) $(t_isfine_SOURCES) t_iswctype.c \
 	t_itoa.c t_itow.c t_ivma.c t_lfs.c t_longjmp_nounwind.c \
 	t_longjmp_unwind.c t_lseeki64.c t_ltoa.c t_ltow.c t_main.c \
@@ -1807,29 +1845,30 @@ SOURCES = $(libtest_a_SOURCES) $(tests32_libnewcomplextests_a_SOURCES) \
 	$(t_trycatch_SOURCES) t_tsearch.c t_ui64toa.c t_ui64tow.c \
 	t_ultoa.c t_ultow.c t_utime.c t_vsscanf.c t_wassert.c \
 	t_wcrtomb.c t_wcsrtombs.c t_wcstok_s.c t_wctob.c t_wctype.c \
-	t_winmain.c t_winmain_assert.c t_wreaddir.c \
-	$(tests32_cabs_SOURCES) $(tests32_cacos_SOURCES) \
-	$(tests32_cacosh_SOURCES) $(tests32_carg_SOURCES) \
-	$(tests32_casin_SOURCES) $(tests32_casinh_SOURCES) \
-	$(tests32_catan_SOURCES) $(tests32_catanh_SOURCES) \
-	$(tests32_ccos_SOURCES) $(tests32_ccosh_SOURCES) \
-	$(tests32_cexp_SOURCES) $(tests32_cimag_SOURCES) \
-	$(tests32_clog_SOURCES) $(tests32_conj_SOURCES) \
-	$(tests32_cpow_SOURCES) $(tests32_cproj_SOURCES) \
-	$(tests32_creal_SOURCES) $(tests32_csin_SOURCES) \
-	$(tests32_csinh_SOURCES) $(tests32_csqrt_SOURCES) \
-	$(tests32_ctan_SOURCES) $(tests32_ctanh_SOURCES) \
-	$(tests64_cabs_SOURCES) $(tests64_cacos_SOURCES) \
-	$(tests64_cacosh_SOURCES) $(tests64_carg_SOURCES) \
-	$(tests64_casin_SOURCES) $(tests64_casinh_SOURCES) \
-	$(tests64_catan_SOURCES) $(tests64_catanh_SOURCES) \
-	$(tests64_ccos_SOURCES) $(tests64_ccosh_SOURCES) \
-	$(tests64_cexp_SOURCES) $(tests64_cimag_SOURCES) \
-	$(tests64_clog_SOURCES) $(tests64_conj_SOURCES) \
-	$(tests64_cpow_SOURCES) $(tests64_cproj_SOURCES) \
-	$(tests64_creal_SOURCES) $(tests64_csin_SOURCES) \
-	$(tests64_csinh_SOURCES) $(tests64_csqrt_SOURCES) \
-	$(tests64_ctan_SOURCES) $(tests64_ctanh_SOURCES)
+	t_winmain.c t_winmain_assert.c t_wreaddir.c t_wtoi.c \
+	t_wtoi64.c t_wtol.c t_wtoll.c $(tests32_cabs_SOURCES) \
+	$(tests32_cacos_SOURCES) $(tests32_cacosh_SOURCES) \
+	$(tests32_carg_SOURCES) $(tests32_casin_SOURCES) \
+	$(tests32_casinh_SOURCES) $(tests32_catan_SOURCES) \
+	$(tests32_catanh_SOURCES) $(tests32_ccos_SOURCES) \
+	$(tests32_ccosh_SOURCES) $(tests32_cexp_SOURCES) \
+	$(tests32_cimag_SOURCES) $(tests32_clog_SOURCES) \
+	$(tests32_conj_SOURCES) $(tests32_cpow_SOURCES) \
+	$(tests32_cproj_SOURCES) $(tests32_creal_SOURCES) \
+	$(tests32_csin_SOURCES) $(tests32_csinh_SOURCES) \
+	$(tests32_csqrt_SOURCES) $(tests32_ctan_SOURCES) \
+	$(tests32_ctanh_SOURCES) $(tests64_cabs_SOURCES) \
+	$(tests64_cacos_SOURCES) $(tests64_cacosh_SOURCES) \
+	$(tests64_carg_SOURCES) $(tests64_casin_SOURCES) \
+	$(tests64_casinh_SOURCES) $(tests64_catan_SOURCES) \
+	$(tests64_catanh_SOURCES) $(tests64_ccos_SOURCES) \
+	$(tests64_ccosh_SOURCES) $(tests64_cexp_SOURCES) \
+	$(tests64_cimag_SOURCES) $(tests64_clog_SOURCES) \
+	$(tests64_conj_SOURCES) $(tests64_cpow_SOURCES) \
+	$(tests64_cproj_SOURCES) $(tests64_creal_SOURCES) \
+	$(tests64_csin_SOURCES) $(tests64_csinh_SOURCES) \
+	$(tests64_csqrt_SOURCES) $(tests64_ctan_SOURCES) \
+	$(tests64_ctanh_SOURCES)
 DIST_SOURCES = $(libtest_a_SOURCES) \
 	$(am__tests32_libnewcomplextests_a_SOURCES_DIST) \
 	$(am__tests32_libnewcomplextestsf_a_SOURCES_DIST) \
@@ -1838,18 +1877,18 @@ DIST_SOURCES = $(libtest_a_SOURCES) \
 	$(am__tests64_libnewcomplextestsf_a_SOURCES_DIST) \
 	$(am__tests64_libnewcomplextestsld_a_SOURCES_DIST) \
 	t__fstat_all.c t__stat_all.c t__sys_errlist.c t__wstat_all.c \
-	t_aligned_alloc.c t_ansi_io.c t_assert.c t_btowc.c \
-	t_char16_t.c $(t_cpp_dtor_atexit_order_SOURCES) \
-	t_crtxp_callback_order.c t_ctype.c t_excpt_gcc_cpp.c \
-	t_excpt_int_divzero.c t_excpt_int_divzero_thrd.c \
-	t_excpt_int_overflow.c t_excpt_int_overflow_thrd.c \
-	t_exp_denormal.c t_expm1.c t_fctptr.c t_fesetenv.c \
-	t_fesetenv_fp10.c t_fesetenv_fp4.c t_fesetenv_fp8.c \
-	t_findfirst.c t_float.c t_fmod.c t_format_Z.c t_format_Z0.c \
-	t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c t_fseeko64.c \
-	t_fstat.c t_fstat_f64.c t_fstat_t64.c t_fstat_t64_f64.c \
-	t_global_ctors.c t_i64toa.c t_i64tow.c t_imagebase.c \
-	t_intrin.c $(t_intrin_cpp_SOURCES) t_intrinc.c \
+	t_aligned_alloc.c t_ansi_io.c t_assert.c t_atoi.c t_atoi64.c \
+	t_atol.c t_atoll.c t_btowc.c t_char16_t.c \
+	$(t_cpp_dtor_atexit_order_SOURCES) t_crtxp_callback_order.c \
+	t_ctype.c t_excpt_gcc_cpp.c t_excpt_int_divzero.c \
+	t_excpt_int_divzero_thrd.c t_excpt_int_overflow.c \
+	t_excpt_int_overflow_thrd.c t_exp_denormal.c t_expm1.c \
+	t_fctptr.c t_fesetenv.c t_fesetenv_fp10.c t_fesetenv_fp4.c \
+	t_fesetenv_fp8.c t_findfirst.c t_float.c t_fmod.c t_format_Z.c \
+	t_format_Z0.c t_format_Z1.c t_fseeki64.c t_fseeki64_ftelli64.c \
+	t_fseeko64.c t_fstat.c t_fstat_f64.c t_fstat_t64.c \
+	t_fstat_t64_f64.c t_global_ctors.c t_i64toa.c t_i64tow.c \
+	t_imagebase.c t_intrin.c $(t_intrin_cpp_SOURCES) t_intrinc.c \
 	$(t_iostream_SOURCES) $(t_isfine_SOURCES) t_iswctype.c \
 	t_itoa.c t_itow.c t_ivma.c t_lfs.c t_longjmp_nounwind.c \
 	t_longjmp_unwind.c t_lseeki64.c t_ltoa.c t_ltow.c t_main.c \
@@ -1874,8 +1913,8 @@ DIST_SOURCES = $(libtest_a_SOURCES) \
 	$(t_trycatch_SOURCES) t_tsearch.c t_ui64toa.c t_ui64tow.c \
 	t_ultoa.c t_ultow.c t_utime.c t_vsscanf.c t_wassert.c \
 	t_wcrtomb.c t_wcsrtombs.c t_wcstok_s.c t_wctob.c t_wctype.c \
-	t_winmain.c t_winmain_assert.c t_wreaddir.c \
-	$(am__tests32_cabs_SOURCES_DIST) \
+	t_winmain.c t_winmain_assert.c t_wreaddir.c t_wtoi.c \
+	t_wtoi64.c t_wtol.c t_wtoll.c $(am__tests32_cabs_SOURCES_DIST) \
 	$(am__tests32_cacos_SOURCES_DIST) \
 	$(am__tests32_cacosh_SOURCES_DIST) \
 	$(am__tests32_carg_SOURCES_DIST) \
@@ -2305,7 +2344,8 @@ testcase_compile_only = t_intrin t_intrin_cpp t_scrnsave t_winmain \
 # Note that this list is usually sorted in alphabetical order.
 # An exception is when variants of the same test are grouped together.
 testcase_progs = t__fstat_all t__stat_all t__sys_errlist \
-	t_aligned_alloc t_ansi_io t_assert t_btowc t_char16_t \
+	t_aligned_alloc t_ansi_io t_assert t_atoi t_wtoi t_atol t_wtol \
+	t_atoll t_wtoll t_atoi64 t_wtoi64 t_btowc t_char16_t \
 	t_cpp_dtor_atexit_order t_crtxp_callback_order t_ctype \
 	t_excpt_gcc_cpp t_excpt_int_divzero t_excpt_int_divzero_thrd \
 	t_excpt_int_overflow t_excpt_int_overflow_thrd t_exp_denormal \
@@ -2696,6 +2736,7 @@ complex_inc = -I$(top_srcdir)/complex
 # Include the complex math testcase fragment.
 EXTRA_DIST = \
   t_inttostr-common.c \
+  t_str10toint-common.c \
   t_snprintf_tmpl.h \
   t_snwprintf_tmpl.h \
   t_stprintf_tmpl.h \
@@ -3100,6 +3141,22 @@ t_ansi_io$(EXEEXT): $(t_ansi_io_OBJECTS) $(t_ansi_io_DEPENDENCIES) $(EXTRA_t_ans
 t_assert$(EXEEXT): $(t_assert_OBJECTS) $(t_assert_DEPENDENCIES) $(EXTRA_t_assert_DEPENDENCIES) 
 	@rm -f t_assert$(EXEEXT)
 	$(AM_V_CCLD)$(LINK) $(t_assert_OBJECTS) $(t_assert_LDADD) $(LIBS)
+
+t_atoi$(EXEEXT): $(t_atoi_OBJECTS) $(t_atoi_DEPENDENCIES) $(EXTRA_t_atoi_DEPENDENCIES) 
+	@rm -f t_atoi$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_atoi_OBJECTS) $(t_atoi_LDADD) $(LIBS)
+
+t_atoi64$(EXEEXT): $(t_atoi64_OBJECTS) $(t_atoi64_DEPENDENCIES) $(EXTRA_t_atoi64_DEPENDENCIES) 
+	@rm -f t_atoi64$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_atoi64_OBJECTS) $(t_atoi64_LDADD) $(LIBS)
+
+t_atol$(EXEEXT): $(t_atol_OBJECTS) $(t_atol_DEPENDENCIES) $(EXTRA_t_atol_DEPENDENCIES) 
+	@rm -f t_atol$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_atol_OBJECTS) $(t_atol_LDADD) $(LIBS)
+
+t_atoll$(EXEEXT): $(t_atoll_OBJECTS) $(t_atoll_DEPENDENCIES) $(EXTRA_t_atoll_DEPENDENCIES) 
+	@rm -f t_atoll$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_atoll_OBJECTS) $(t_atoll_LDADD) $(LIBS)
 
 t_btowc$(EXEEXT): $(t_btowc_OBJECTS) $(t_btowc_DEPENDENCIES) $(EXTRA_t_btowc_DEPENDENCIES) 
 	@rm -f t_btowc$(EXEEXT)
@@ -3624,6 +3681,22 @@ t_winmain_assert$(EXEEXT): $(t_winmain_assert_OBJECTS) $(t_winmain_assert_DEPEND
 t_wreaddir$(EXEEXT): $(t_wreaddir_OBJECTS) $(t_wreaddir_DEPENDENCIES) $(EXTRA_t_wreaddir_DEPENDENCIES) 
 	@rm -f t_wreaddir$(EXEEXT)
 	$(AM_V_CCLD)$(LINK) $(t_wreaddir_OBJECTS) $(t_wreaddir_LDADD) $(LIBS)
+
+t_wtoi$(EXEEXT): $(t_wtoi_OBJECTS) $(t_wtoi_DEPENDENCIES) $(EXTRA_t_wtoi_DEPENDENCIES) 
+	@rm -f t_wtoi$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_wtoi_OBJECTS) $(t_wtoi_LDADD) $(LIBS)
+
+t_wtoi64$(EXEEXT): $(t_wtoi64_OBJECTS) $(t_wtoi64_DEPENDENCIES) $(EXTRA_t_wtoi64_DEPENDENCIES) 
+	@rm -f t_wtoi64$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_wtoi64_OBJECTS) $(t_wtoi64_LDADD) $(LIBS)
+
+t_wtol$(EXEEXT): $(t_wtol_OBJECTS) $(t_wtol_DEPENDENCIES) $(EXTRA_t_wtol_DEPENDENCIES) 
+	@rm -f t_wtol$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_wtol_OBJECTS) $(t_wtol_LDADD) $(LIBS)
+
+t_wtoll$(EXEEXT): $(t_wtoll_OBJECTS) $(t_wtoll_DEPENDENCIES) $(EXTRA_t_wtoll_DEPENDENCIES) 
+	@rm -f t_wtoll$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(t_wtoll_OBJECTS) $(t_wtoll_LDADD) $(LIBS)
 complex/tests32_cabs-main.$(OBJEXT): complex/$(am__dirstamp) \
 	complex/$(DEPDIR)/$(am__dirstamp)
 
@@ -3904,6 +3977,10 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_aligned_alloc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_ansi_io.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_assert.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_atoi.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_atoi64.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_atol.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_atoll.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_btowc.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_char16_t.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_cpp_dtor_atexit_order.Po@am__quote@ # am--include-marker
@@ -4035,6 +4112,10 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_winmain.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_winmain_assert.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_wreaddir.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_wtoi.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_wtoi64.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_wtol.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/t_wtoll.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@complex/$(DEPDIR)/tests32_cabs-main.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@complex/$(DEPDIR)/tests32_cacos-main.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@complex/$(DEPDIR)/tests32_cacosh-main.Po@am__quote@ # am--include-marker
@@ -7061,6 +7142,62 @@ t_assert.log: t_assert$(EXEEXT)
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
 	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_atoi.log: t_atoi$(EXEEXT)
+	@p='t_atoi$(EXEEXT)'; \
+	b='t_atoi'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_wtoi.log: t_wtoi$(EXEEXT)
+	@p='t_wtoi$(EXEEXT)'; \
+	b='t_wtoi'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_atol.log: t_atol$(EXEEXT)
+	@p='t_atol$(EXEEXT)'; \
+	b='t_atol'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_wtol.log: t_wtol$(EXEEXT)
+	@p='t_wtol$(EXEEXT)'; \
+	b='t_wtol'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_atoll.log: t_atoll$(EXEEXT)
+	@p='t_atoll$(EXEEXT)'; \
+	b='t_atoll'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_wtoll.log: t_wtoll$(EXEEXT)
+	@p='t_wtoll$(EXEEXT)'; \
+	b='t_wtoll'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_atoi64.log: t_atoi64$(EXEEXT)
+	@p='t_atoi64$(EXEEXT)'; \
+	b='t_atoi64'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
+t_wtoi64.log: t_wtoi64$(EXEEXT)
+	@p='t_wtoi64$(EXEEXT)'; \
+	b='t_wtoi64'; \
+	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
+	--log-file $$b.log --trs-file $$b.trs \
+	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
+	"$$tst" $(AM_TESTS_FD_REDIRECT)
 t_btowc.log: t_btowc$(EXEEXT)
 	@p='t_btowc$(EXEEXT)'; \
 	b='t_btowc'; \
@@ -8363,6 +8500,10 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/t_aligned_alloc.Po
 	-rm -f ./$(DEPDIR)/t_ansi_io.Po
 	-rm -f ./$(DEPDIR)/t_assert.Po
+	-rm -f ./$(DEPDIR)/t_atoi.Po
+	-rm -f ./$(DEPDIR)/t_atoi64.Po
+	-rm -f ./$(DEPDIR)/t_atol.Po
+	-rm -f ./$(DEPDIR)/t_atoll.Po
 	-rm -f ./$(DEPDIR)/t_btowc.Po
 	-rm -f ./$(DEPDIR)/t_char16_t.Po
 	-rm -f ./$(DEPDIR)/t_cpp_dtor_atexit_order.Po
@@ -8494,6 +8635,10 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/t_winmain.Po
 	-rm -f ./$(DEPDIR)/t_winmain_assert.Po
 	-rm -f ./$(DEPDIR)/t_wreaddir.Po
+	-rm -f ./$(DEPDIR)/t_wtoi.Po
+	-rm -f ./$(DEPDIR)/t_wtoi64.Po
+	-rm -f ./$(DEPDIR)/t_wtol.Po
+	-rm -f ./$(DEPDIR)/t_wtoll.Po
 	-rm -f complex/$(DEPDIR)/tests32_cabs-main.Po
 	-rm -f complex/$(DEPDIR)/tests32_cacos-main.Po
 	-rm -f complex/$(DEPDIR)/tests32_cacosh-main.Po
@@ -8723,6 +8868,10 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/t_aligned_alloc.Po
 	-rm -f ./$(DEPDIR)/t_ansi_io.Po
 	-rm -f ./$(DEPDIR)/t_assert.Po
+	-rm -f ./$(DEPDIR)/t_atoi.Po
+	-rm -f ./$(DEPDIR)/t_atoi64.Po
+	-rm -f ./$(DEPDIR)/t_atol.Po
+	-rm -f ./$(DEPDIR)/t_atoll.Po
 	-rm -f ./$(DEPDIR)/t_btowc.Po
 	-rm -f ./$(DEPDIR)/t_char16_t.Po
 	-rm -f ./$(DEPDIR)/t_cpp_dtor_atexit_order.Po
@@ -8854,6 +9003,10 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/t_winmain.Po
 	-rm -f ./$(DEPDIR)/t_winmain_assert.Po
 	-rm -f ./$(DEPDIR)/t_wreaddir.Po
+	-rm -f ./$(DEPDIR)/t_wtoi.Po
+	-rm -f ./$(DEPDIR)/t_wtoi64.Po
+	-rm -f ./$(DEPDIR)/t_wtol.Po
+	-rm -f ./$(DEPDIR)/t_wtoll.Po
 	-rm -f complex/$(DEPDIR)/tests32_cabs-main.Po
 	-rm -f complex/$(DEPDIR)/tests32_cacos-main.Po
 	-rm -f complex/$(DEPDIR)/tests32_cacosh-main.Po
