@@ -650,6 +650,8 @@ LIBOBJS
 ADD_C_CXX_WARNING_FLAGS
 ADD_C_ONLY_WARNING_FLAGS
 IMAGEBASE_CFLAGS
+NOAUTOIMPORT_CFLAGS64
+NOAUTOIMPORT_CFLAGS
 ENABLE_TESTS_UNICODE_FALSE
 ENABLE_TESTS_UNICODE_TRUE
 ENABLE_PRINTF128_FALSE
@@ -6915,6 +6917,41 @@ fi
 
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $enable_tests_unicode" >&5
 printf "%s\n" "$enable_tests_unicode" >&6; }
+
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether the compiler supports -fno-auto-import" >&5
+printf %s "checking whether the compiler supports -fno-auto-import... " >&6; }
+saved_CFLAGS="$CFLAGS"
+CFLAGS="$CFLAGS -fno-auto-import"
+cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+int
+main (void)
+{
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  cc_supports_noautoimport=yes
+else case e in #(
+  e) cc_supports_noautoimport=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+CFLAGS="$saved_CFLAGS"
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $cc_supports_noautoimport" >&5
+printf "%s\n" "$cc_supports_noautoimport" >&6; }
+case $cc_supports_noautoimport in #(
+  yes) :
+    NOAUTOIMPORT_CFLAGS="-fno-auto-import" NOAUTOIMPORT_CFLAGS64= ;; #(
+  *) :
+    NOAUTOIMPORT_CFLAGS= NOAUTOIMPORT_CFLAGS64="-mcmodel=small" ;;
+esac
+
+
 
 # Checks for libraries.
 
