@@ -1626,6 +1626,7 @@ fread_s
 
 ; Include symbol aliases for compatibility with msvcrt.dll
 #define NO_TMPFILE_ALIAS
+#define WITH_QUERY_APP_TYPE_ALIAS
 #define WITH_NEXTAFTER_ALIAS
 #define WITH_ATOLL_ALIAS
 #define WITH_ATOLL_L_ALIAS
