@@ -83,6 +83,9 @@ static int _has_sse = 0;
 #endif
 
 #ifdef TEST_X87
+
+#define CW_TEST_MASK 0x1f3f /* ignore reserved CW bits 6,7,13,14,15 */
+
 static unsigned short get_x87_cw (void) {
   unsigned short cw;
 #if defined(__GNUC__) || defined(__clang__)
@@ -176,7 +179,7 @@ static void check_inherited (void) {
   assert (got.enabled == expected.enabled);
   assert (got.raised == expected.raised);
 #ifdef TEST_X87
-  assert (got.x87_cw == expected.x87_cw);
+  assert ((got.x87_cw & CW_TEST_MASK) == (expected.x87_cw & CW_TEST_MASK));
 #endif
 #ifdef TEST_SSE
   assert (got.mxcsr == expected.mxcsr);
@@ -189,7 +192,7 @@ static void check_inherited (void) {
   assert (got.enabled == expected.enabled);
   assert (got.raised == expected.raised);
 #ifdef TEST_X87
-  assert (got.x87_cw == expected.x87_cw);
+  assert ((got.x87_cw & CW_TEST_MASK) == (expected.x87_cw & CW_TEST_MASK));
 #endif
 #ifdef TEST_SSE
   assert (got.mxcsr == expected.mxcsr);
