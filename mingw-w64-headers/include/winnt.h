@@ -8852,6 +8852,60 @@ DEFINE_ENUM_FLAG_OPERATORS(JOB_OBJECT_IO_RATE_CONTROL_FLAGS)
     typedef PIMAGE_LOAD_CONFIG_DIRECTORY32 PIMAGE_LOAD_CONFIG_DIRECTORY;
 #endif /* _WIN64 */
 
+/* Module performs control flow integrity checks using system-supplied support */
+#define IMAGE_GUARD_CF_INSTRUMENTED                    0x00000100
+/* Module performs control flow and write integrity checks */
+#define IMAGE_GUARD_CFW_INSTRUMENTED                   0x00000200
+/* Module contains valid control flow target metadata */
+#define IMAGE_GUARD_CF_FUNCTION_TABLE_PRESENT          0x00000400
+/* Module does not make use of the /GS security cookie */
+#define IMAGE_GUARD_SECURITY_COOKIE_UNUSED             0x00000800
+/* Module supports protection of delay load IAT */
+#define IMAGE_GUARD_PROTECT_DELAYLOAD_IAT              0x00001000
+/* Delayload import table in its own .didat section (with nothing else in it) that can be freely reprotected */
+#define IMAGE_GUARD_DELAYLOAD_IAT_IN_ITS_OWN_SECTION   0x00002000
+/* Module contains suppressed export information. This also infers that the address taken IAT table is also present in the load config. */
+#define IMAGE_GUARD_CF_EXPORT_SUPPRESSION_INFO_PRESENT 0x00004000
+/* Module enables suppression of exports */
+#define IMAGE_GUARD_CF_ENABLE_EXPORT_SUPPRESSION       0x00008000
+/* Module contains longjmp target information */
+#define IMAGE_GUARD_CF_LONGJUMP_TABLE_PRESENT          0x00010000
+/* Module contains return flow instrumentation and metadata */
+#define IMAGE_GUARD_RF_INSTRUMENTED                    0x00020000
+/* Module requests that the OS enable return flow protection */
+#define IMAGE_GUARD_RF_ENABLE                          0x00040000
+/* Module requests that the OS enable return flow protection in strict mode */
+#define IMAGE_GUARD_RF_STRICT                          0x00080000
+/* Module was built with retpoline support */
+#define IMAGE_GUARD_RETPOLINE_PRESENT                  0x00100000
+/* Was EHCont flag on VB (20H1) */
+/* DO_NOT_USE                                          0x00200000 */
+/* Module contains EH continuation target information */
+#define IMAGE_GUARD_EH_CONTINUATION_TABLE_PRESENT      0x00400000
+/* Module was built with xfg (deprecated) */
+#define IMAGE_GUARD_XFG_ENABLED                        0x00800000
+/* Module has CastGuard instrumentation present */
+#define IMAGE_GUARD_CASTGUARD_PRESENT                  0x01000000
+/* Module has Guarded Memcpy instrumentation present */
+#define IMAGE_GUARD_MEMCPY_PRESENT                     0x02000000
+
+/* Stride of Guard CF function table encoded in these bits (additional count of bytes per element) */
+#define IMAGE_GUARD_CF_FUNCTION_TABLE_SIZE_MASK        0xF0000000
+/* Shift to right-justify Guard CF function table stride */
+#define IMAGE_GUARD_CF_FUNCTION_TABLE_SIZE_SHIFT       28
+
+
+/*
+ * GFIDS table entry flags.
+ */
+
+/* The containing GFID entry is suppressed */
+#define IMAGE_GUARD_FLAG_FID_SUPPRESSED               0x01
+/* The containing GFID entry is export suppressed */
+#define IMAGE_GUARD_FLAG_EXPORT_SUPPRESSED            0x02
+#define IMAGE_GUARD_FLAG_FID_LANGEXCPTHANDLER         0x04
+#define IMAGE_GUARD_FLAG_FID_XFG                      0x08
+
     typedef struct _IMAGE_CE_RUNTIME_FUNCTION_ENTRY {
       DWORD FuncStart;
       DWORD PrologLen : 8;
